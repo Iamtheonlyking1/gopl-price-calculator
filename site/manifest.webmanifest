@@ -1,0 +1,3 @@
+{ "name": "GOPL Price Calculator", "short_name": "GOPL Prices", "start_url": ".", "display": "standalone",
+  "background_color": "#0f2a4a", "theme_color": "#0f2a4a",
+  "icons": [{ "src": "assets/logo.jpg", "sizes": "251x285", "type": "image/jpeg" }] }

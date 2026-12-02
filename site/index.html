@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOPL Price Calculator</title>
+<meta name="description" content="Price calculator and quotation builder for Globe Overseas material handling equipment.">
+<meta name="theme-color" content="#0f2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="GOPL Price Calculator, home">
+    <img src="assets/logo.jpg" alt="" width="36" height="36">
+    <span>GOPL<small>Price Calculator</small></span>
+  </a>
+  <div class="search" role="search">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search: RB1, 2 ton 6m, wire rope 5t" autocomplete="off" enterkeyhint="search"
+           aria-label="Search products" aria-controls="results" aria-expanded="false" role="combobox">
+    <div id="results" class="results" role="listbox" hidden></div>
+  </div>
+  <nav class="bottomnav" id="nav" aria-label="Main"></nav>
+  <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark theme"></button>
+</header>
+<div class="banner" id="status" role="status"></div>
+<main id="view" tabindex="-1"><div class="skeleton"></div></main>
+<footer class="site"><span id="updated"></span><button type="button" id="checks">Data checks</button></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="print-sheet" aria-hidden="true"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

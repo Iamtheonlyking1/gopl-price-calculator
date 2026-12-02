@@ -1,0 +1,201 @@
+import copy
+import datetime as dt
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "sync"))
+
+import build_prices
+import catalog
+from fg_parser import Block, parse_fg
+
+# Obviously fake test values. Real markups are private (GitHub secret) and must never be committed.
+MARKUPS = {"cpb": 0.10, "trolley": 0.10, "worm": 0.10, "crab": 0.10, "hcw": 0.10,
+           "hydraulic": 0.20, "ech": 0.25, "ewrh": 0.25, "ewm": 0.25}
+LEAK = [7777.77, 8888.88, 6543.21, 111.11, 2222.22]  # fake MSPs: must never appear in output
+
+
+def sheet(n=120, width=30):
+    return [[None] * width for _ in range(n)]
+
+
+def put(rows, r, c, v):
+    rows[r][c] = v
+
+
+def block(rows, r, c, title, msp, extra=None, addons=()):
+    put(rows, r, c, title)
+    put(rows, r + 5, c + 2, "Total Raw Material + Process Cost")
+    put(rows, r + 10, c + 2, "Minimum Selling Price (MSP)")
+    put(rows, r + 10, c + 5, msp)
+    if extra is not None:
+        put(rows, r + 12, c + 2, "OH + P & Margin  (MSP)")
+        put(rows, r + 12, c + 5, extra)
+    for i, a in enumerate(addons):
+        put(rows, r + 14 + i, c + 2, "Add ons (Fabrication-Assembly, OH & PM Cost)")
+        put(rows, r + 14 + i, c + 5, a)
+
+
+def doc_from(rows, static=None):
+    return build_prices.build_document(parse_fg(rows), MARKUPS, static or [],
+                                       now=dt.datetime(2026, 12, 2, tzinfo=dt.timezone.utc))
+
+
+class ParserTests(unittest.TestCase):
+    def test_finds_side_by_side_blocks_by_label(self):
+        rows = sheet()
+        block(rows, 2, 0, "Chain Pulley Block (Robo) 1 Ton (RB1/1T) - (Part No. AM101TCPR)", 100.0, 5.0)
+        block(rows, 2, 8, "Spark Proof - Chain Pulley Block (Robo) 1 Ton (Part No. AM101TCPRS)", 200.0)
+        block(rows, 2, 15, "Chain Pulley Block (Robo) 1 Ton (Part No. AM101TCPRWC)", 300.0)
+        res = parse_fg(rows)
+        got = {b.part_no: (b.msp, b.extra_msp) for b in res.blocks}
+        self.assertEqual(got, {"AM101TCPR": (100.0, 5.0), "AM101TCPRS": (200.0, None), "AM101TCPRWC": (300.0, None)})
+
+    def test_repeated_part_number_is_kept_with_unique_key(self):
+        rows = sheet()
+        block(rows, 2, 0, "Monorail Travelling Trolley -15T (Part No. AM115TGBT)", 100.0)
+        block(rows, 2, 8, "Monorail Travelling Trolley -15T (Part No. AM115TGBT)", 150.0)
+        res = parse_fg(rows)
+        self.assertEqual(sorted(b.key for b in res.blocks), ["AM115TGBT", "AM115TGBT#8"])
+
+    def test_truncated_part_number_is_reported_not_guessed(self):
+        rows = sheet()
+        put(rows, 2, 0, "ELECTRIC WINCH MACHINE 3Ton (PART No. AM")
+        res = parse_fg(rows)
+        self.assertEqual(res.blocks, [])
+        self.assertTrue(any("no complete part number" in n for n in res.notes))
+
+    def test_block_without_msp_row_is_skipped_with_reason(self):
+        rows = sheet()
+        put(rows, 2, 0, "Chain Pulley Block (Classic) CL1/1 Ton (Part No. AM101TCPB)")
+        res = parse_fg(rows)
+        self.assertEqual(res.blocks, [])
+        self.assertTrue(any("no 'Minimum Selling Price" in n for n in res.notes))
+
+
+class CatalogTests(unittest.TestCase):
+    def classify(self, title, part, key=None):
+        b = Block(part_no=part, title=title, row=1, col=0, key=key or part)
+        return catalog.classify(b)
+
+    def test_robo_variants(self):
+        e, _ = self.classify("Chain Pulley Block (Robo) RB1/2 Ton (Part No. AM102TCPRS)", "AM102TCPRS")
+        self.assertEqual((e.model, e.capacity, e.choice_id), ("RB1", 2.0, "spark"))
+
+    def test_classic_names_follow_the_price_list(self):
+        e, _ = self.classify("Chain Pulley Block (Classic) 3 Ton-2Fall (Part No. AM203TCPB)", "AM203TCPB")
+        self.assertEqual(e.model, "CL2D")
+
+    def test_unknown_part_number_is_rejected(self):
+        e, why = self.classify("ELECTRIC WINCH MACHINE 8Ton (PART No. AM575TEWM", "AM575TEWM")
+        self.assertIsNone(e)
+        self.assertIn("not recognised", why)
+
+    def test_wire_rope_hoist_lift_and_drive(self):
+        e, _ = self.classify("Electric Wire Rope Hoist (EWRH)-M2/3T/9Mtr/Fix Type/2 way Std. Panel (Part No. AM203TEWHFB)",
+                             "AM203TEWHFB")
+        self.assertEqual((e.model, e.capacity, e.tier, e.choice_id), ("M2", 3.0, 9.0, "fix"))
+
+
+class BuildTests(unittest.TestCase):
+    def make(self, addons=(720, 1440, 360, 100, 200, 300, 400, 72)):
+        rows = sheet(300)
+        block(rows, 2, 0, "Chain Pulley Block (Classic) CL1/1 Ton (Part No. AM101TCPB)", 6543.21, 111.11)
+        block(rows, 2, 15, "Chain Pulley Block (Classic) CL1/1 Ton (Part No. AM101TCPB) - ISI Marked", 8888.88)
+        block(rows, 40, 0, "Electric Chain Hoist (ECH)-MC1/1T/3Mtr/Hook (Part No. AMC101TECH)", 7777.77, 2222.22)
+        block(rows, 80, 0, "Electric Wire Rope Hoist (EWRH)-M1/1T/6Mtr/AOE/4 Way (Part No. AM101TEWHEA)", 9000.0)
+        block(rows, 80, 8, "Electric Wire Rope Hoist (EWRH)-M1/1T/6Mtr/Fix Type/2 Way (Part No. AM101TEWHFA)", 8000.0)
+        block(rows, 120, 0, "Electric Wire Rope Hoist (EWRH)-M1/1T/12Mtr/AOE/4 Way (Part No. AM101TEWHEC)", 9500.0,
+              addons=list(addons))
+        return rows
+
+    def test_list_price_is_msp_over_one_minus_markup(self):
+        self.assertEqual(build_prices.list_price(8000, 0.20), 10000)
+        self.assertEqual(build_prices.list_price(7500.4, 0.25), 10001)
+        self.assertIsNone(build_prices.list_price(0, 0.3))
+        self.assertIsNone(build_prices.list_price(None, 0.3))
+
+    def test_output_never_contains_an_msp(self):
+        doc, _ = doc_from(self.make())
+        text = json.dumps(doc)
+        for fake in LEAK + [9000.0, 8000.0, 9500.0]:
+            self.assertNotIn(str(fake), text)
+            self.assertNotIn(str(int(fake)) + ",", text.replace(" ", ""))
+        self.assertNotIn("msp", text.lower())
+
+    def test_ech_all_operation_uses_wire_rope_difference(self):
+        doc, _ = doc_from(self.make())
+        ech = next(i for f in doc["families"] for i in f["items"] if i["id"] == "ech-mc1-1t")
+        by = {c["id"]: c for c in ech["choices"]}
+        self.assertEqual(by["fix"]["price"], build_prices.list_price(7777.77, 0.25))
+        # no EWRH 6 m reference in this fixture for AOE+Fix at capacity 1 -> derived price present only if both exist
+        self.assertIn("aoe", by)
+        self.assertEqual(by["aoe"]["price"], build_prices.list_price(7777.77 + (9000.0 - 8000.0), 0.25))
+
+    def test_ewrh_tiers_and_addons(self):
+        doc, _ = doc_from(self.make())
+        item = next(i for f in doc["families"] for i in f["items"] if i["id"] == "ewrh-m1-1t")
+        self.assertEqual(sorted(item["choices"][0].keys() & {"tiers"}), ["tiers"])
+        self.assertEqual(len(item["addons"]), 8)
+        self.assertEqual(item["addons"][0]["appliesTo"], ["fix", "aoe", "aoe-fp"])
+
+    def test_wrong_number_of_addon_rows_skips_addons_with_warning(self):
+        doc, warnings = doc_from(self.make(addons=[1, 2]))
+        item = next(i for f in doc["families"] for i in f["items"] if i["id"] == "ewrh-m1-1t")
+        self.assertEqual(item["addons"], [])
+        self.assertTrue(any("add-on rows" in w for w in warnings))
+
+    def test_unpriced_static_items_are_price_on_request(self):
+        static = [{"id": "gantry-x", "family": "gantry-crane", "series": "Fixed", "model": "X", "capacity": 1,
+                   "name": "X, 1 Ton", "specs": []}]
+        doc, _ = doc_from(self.make(), static)
+        item = next(i for f in doc["families"] for i in f["items"] if i["id"] == "gantry-x")
+        self.assertTrue(item["priceOnRequest"])
+        self.assertEqual(item["choices"], [])
+
+    def test_missing_markup_group_fails_loudly(self):
+        with self.assertRaises(build_prices.BuildError):
+            build_prices.build_document(parse_fg(self.make()), {"cpb": 0.1}, [])
+
+
+class GuardTests(unittest.TestCase):
+    def setUp(self):
+        rows = BuildTests().make()
+        self.prev, _ = doc_from(rows)
+
+    def edit(self, factor):
+        rows = BuildTests().make()
+        rows[12][5] = rows[12][5] * factor  # CL1 standard MSP
+        doc, _ = doc_from(rows)
+        return doc
+
+    def price(self, doc, item="cpb-classic-1t", choice="standard"):
+        it = next(i for f in doc["families"] for i in f["items"] if i["id"] == item)
+        return next(c for c in it["choices"] if c["id"] == choice)["price"]
+
+    def test_small_change_is_accepted_and_logged(self):
+        new = self.edit(1.05)
+        hard, changes = build_prices.guard_against_previous(new, self.prev, "2026-12-02")
+        self.assertEqual(hard, [])
+        self.assertTrue(any(c["new"] == self.price(new) for c in changes))
+        self.assertNotEqual(self.price(new), self.price(self.prev))
+
+    def test_jump_over_25_percent_is_held_back(self):
+        new = self.edit(1.40)
+        hard, _ = build_prices.guard_against_previous(new, self.prev, "2026-12-02")
+        self.assertTrue(hard)
+        self.assertEqual(self.price(new), self.price(self.prev))
+
+    def test_vanished_product_is_restored(self):
+        new = copy.deepcopy(self.prev)
+        fam = next(f for f in new["families"] if f["id"] == "electric-chain-hoist")
+        fam["items"] = []
+        hard, _ = build_prices.guard_against_previous(new, self.prev, "2026-12-02")
+        self.assertTrue(any("missing from the sheet" in h for h in hard))
+        self.assertTrue(fam["items"])
+
+
+if __name__ == "__main__":
+    unittest.main()

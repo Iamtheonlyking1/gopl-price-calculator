@@ -1,0 +1,6 @@
+{
+  "name": "gopl-price-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/web.test.js && python3 -m unittest discover -s tests" }
+}

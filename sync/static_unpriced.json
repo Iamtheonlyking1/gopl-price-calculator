@@ -1,0 +1,2020 @@
+[
+ {
+  "id": "gantry-ef1s1h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S1H1",
+  "capacity": 1,
+  "name": "EF1S1H1, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s1h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S1H2",
+  "capacity": 1,
+  "name": "EF1S1H2, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s1h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S1H3",
+  "capacity": 1,
+  "name": "EF1S1H3, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s1h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S1H4",
+  "capacity": 1,
+  "name": "EF1S1H4, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s2h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S2H1",
+  "capacity": 1,
+  "name": "EF1S2H1, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s2h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S2H2",
+  "capacity": 1,
+  "name": "EF1S2H2, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s2h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S2H3",
+  "capacity": 1,
+  "name": "EF1S2H3, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s2h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S2H4",
+  "capacity": 1,
+  "name": "EF1S2H4, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s3h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S3H1",
+  "capacity": 1,
+  "name": "EF1S3H1, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s3h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S3H2",
+  "capacity": 1,
+  "name": "EF1S3H2, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s3h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S3H3",
+  "capacity": 1,
+  "name": "EF1S3H3, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef1s3h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF1S3H4",
+  "capacity": 1,
+  "name": "EF1S3H4, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s1h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S1H1",
+  "capacity": 2,
+  "name": "EF2S1H1, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s1h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S1H2",
+  "capacity": 2,
+  "name": "EF2S1H2, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s1h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S1H3",
+  "capacity": 2,
+  "name": "EF2S1H3, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s1h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S1H4",
+  "capacity": 2,
+  "name": "EF2S1H4, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s2h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S2H1",
+  "capacity": 2,
+  "name": "EF2S2H1, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s2h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S2H2",
+  "capacity": 2,
+  "name": "EF2S2H2, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s2h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S2H3",
+  "capacity": 2,
+  "name": "EF2S2H3, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s2h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S2H4",
+  "capacity": 2,
+  "name": "EF2S2H4, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s3h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S3H1",
+  "capacity": 2,
+  "name": "EF2S3H1, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s3h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S3H2",
+  "capacity": 2,
+  "name": "EF2S3H2, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s3h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S3H3",
+  "capacity": 2,
+  "name": "EF2S3H3, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef2s3h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF2S3H4",
+  "capacity": 2,
+  "name": "EF2S3H4, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s1h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S1H1",
+  "capacity": 3,
+  "name": "EF3S1H1, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s1h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S1H2",
+  "capacity": 3,
+  "name": "EF3S1H2, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s1h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S1H3",
+  "capacity": 3,
+  "name": "EF3S1H3, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s1h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S1H4",
+  "capacity": 3,
+  "name": "EF3S1H4, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s2h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S2H1",
+  "capacity": 3,
+  "name": "EF3S2H1, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s2h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S2H2",
+  "capacity": 3,
+  "name": "EF3S2H2, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s2h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S2H3",
+  "capacity": 3,
+  "name": "EF3S2H3, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s2h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S2H4",
+  "capacity": 3,
+  "name": "EF3S2H4, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s3h1",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S3H1",
+  "capacity": 3,
+  "name": "EF3S3H1, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "2300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s3h2",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S3H2",
+  "capacity": 3,
+  "name": "EF3S3H2, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "3300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s3h3",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S3H3",
+  "capacity": 3,
+  "name": "EF3S3H3, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "4300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ef3s3h4",
+  "family": "gantry-crane",
+  "series": "Fixed Height",
+  "model": "EF3S3H4",
+  "capacity": 3,
+  "name": "EF3S3H4, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Fixed Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "5300 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s1h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S1H1",
+  "capacity": 1,
+  "name": "EA1S1H1, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "3100 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s1h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S1H2",
+  "capacity": 1,
+  "name": "EA1S1H2, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "4200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s1h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S1H3",
+  "capacity": 1,
+  "name": "EA1S1H3, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "5200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s2h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S2H1",
+  "capacity": 1,
+  "name": "EA1S2H1, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "3100 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s2h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S2H2",
+  "capacity": 1,
+  "name": "EA1S2H2, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "4200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s2h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S2H3",
+  "capacity": 1,
+  "name": "EA1S2H3, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "5200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s3h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S3H1",
+  "capacity": 1,
+  "name": "EA1S3H1, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "3100 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s3h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S3H2",
+  "capacity": 1,
+  "name": "EA1S3H2, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "4200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea1s3h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA1S3H3",
+  "capacity": 1,
+  "name": "EA1S3H3, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "5200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s1h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S1H1",
+  "capacity": 2,
+  "name": "EA2S1H1, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "3100 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s1h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S1H2",
+  "capacity": 2,
+  "name": "EA2S1H2, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "4200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s1h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S1H3",
+  "capacity": 2,
+  "name": "EA2S1H3, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "5200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s2h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S2H1",
+  "capacity": 2,
+  "name": "EA2S2H1, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "3100 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s2h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S2H2",
+  "capacity": 2,
+  "name": "EA2S2H2, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "4200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s2h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S2H3",
+  "capacity": 2,
+  "name": "EA2S2H3, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "5200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s3h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S3H1",
+  "capacity": 2,
+  "name": "EA2S3H1, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "3100 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s3h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S3H2",
+  "capacity": 2,
+  "name": "EA2S3H2, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "4200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea2s3h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA2S3H3",
+  "capacity": 2,
+  "name": "EA2S3H3, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "5200 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s1h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S1H1",
+  "capacity": 3,
+  "name": "EA3S1H1, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "3650 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s1h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S1H2",
+  "capacity": 3,
+  "name": "EA3S1H2, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "4750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s1h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S1H3",
+  "capacity": 3,
+  "name": "EA3S1H3, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "3000 mm"
+   ],
+   [
+    "Under beam height",
+    "5750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s2h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S2H1",
+  "capacity": 3,
+  "name": "EA3S2H1, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "3650 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s2h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S2H2",
+  "capacity": 3,
+  "name": "EA3S2H2, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "4750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s2h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S2H3",
+  "capacity": 3,
+  "name": "EA3S2H3, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "4500 mm"
+   ],
+   [
+    "Under beam height",
+    "5750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s3h1",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S3H1",
+  "capacity": 3,
+  "name": "EA3S3H1, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "3650 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s3h2",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S3H2",
+  "capacity": 3,
+  "name": "EA3S3H2, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "4750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "gantry-ea3s3h3",
+  "family": "gantry-crane",
+  "series": "Adjustable Height",
+  "model": "EA3S3H3",
+  "capacity": 3,
+  "name": "EA3S3H3, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Adjustable Height"
+   ],
+   [
+    "Clear span",
+    "6000 mm"
+   ],
+   [
+    "Under beam height",
+    "5750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st1a",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST1A",
+  "capacity": 1,
+  "name": "ST1A, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "2800 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st1b",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST1B",
+  "capacity": 1,
+  "name": "ST1B, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "4700 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st1c",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST1C",
+  "capacity": 1,
+  "name": "ST1C, 1 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "5500 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st2a",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST2A",
+  "capacity": 2,
+  "name": "ST2A, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "2850 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st2b",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST2B",
+  "capacity": 2,
+  "name": "ST2B, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "4750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st2c",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST2C",
+  "capacity": 2,
+  "name": "ST2C, 2 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "5550 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st3a",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST3A",
+  "capacity": 3,
+  "name": "ST3A, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "2850 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st3b",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST3B",
+  "capacity": 3,
+  "name": "ST3B, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "4750 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st3c",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST3C",
+  "capacity": 3,
+  "name": "ST3C, 3 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "3 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "5550 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st5a",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST5A",
+  "capacity": 5,
+  "name": "ST5A, 5 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "5 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "4800 mm"
+   ]
+  ]
+ },
+ {
+  "id": "tripod-st5b",
+  "family": "tripod",
+  "series": "Chain Pulley Stand",
+  "model": "ST5B",
+  "capacity": 5,
+  "name": "ST5B, 5 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "5 Ton"
+   ],
+   [
+    "Type",
+    "Chain Pulley Stand"
+   ],
+   [
+    "Total height",
+    "5600 mm"
+   ]
+  ]
+ },
+ {
+  "id": "pallet-hpt1.5a",
+  "family": "pallet-truck",
+  "series": "Pallet Truck",
+  "model": "HPT1.5A",
+  "capacity": 1.5,
+  "name": "HPT1.5A, 1.5 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1.5 Ton"
+   ],
+   [
+    "Fork outside width",
+    "550 mm"
+   ]
+  ]
+ },
+ {
+  "id": "pallet-hpt1.5b",
+  "family": "pallet-truck",
+  "series": "Pallet Truck",
+  "model": "HPT1.5B",
+  "capacity": 1.5,
+  "name": "HPT1.5B, 1.5 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "1.5 Ton"
+   ],
+   [
+    "Fork outside width",
+    "685 mm"
+   ]
+  ]
+ },
+ {
+  "id": "pallet-hpt2.5a",
+  "family": "pallet-truck",
+  "series": "Pallet Truck",
+  "model": "HPT2.5A",
+  "capacity": 2.5,
+  "name": "HPT2.5A, 2.5 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2.5 Ton"
+   ],
+   [
+    "Fork outside width",
+    "550 mm"
+   ]
+  ]
+ },
+ {
+  "id": "pallet-hpt2.5b",
+  "family": "pallet-truck",
+  "series": "Pallet Truck",
+  "model": "HPT2.5B",
+  "capacity": 2.5,
+  "name": "HPT2.5B, 2.5 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "2.5 Ton"
+   ],
+   [
+    "Fork outside width",
+    "685 mm"
+   ]
+  ]
+ },
+ {
+  "id": "ewrh-m0-0.5t",
+  "family": "wire-rope-hoist",
+  "series": "M series",
+  "model": "M0",
+  "capacity": 0.5,
+  "name": "M0, 0.5 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "0.5 Ton"
+   ],
+   [
+    "Series",
+    "M series"
+   ],
+   [
+    "Lift options",
+    "5 m"
+   ]
+  ]
+ },
+ {
+  "id": "ewrh-m5-10t",
+  "family": "wire-rope-hoist",
+  "series": "M series",
+  "model": "M5",
+  "capacity": 10,
+  "name": "M5, 10 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "10 Ton"
+   ],
+   [
+    "Series",
+    "M series"
+   ],
+   [
+    "Lift options",
+    "6 / 9 / 12 m"
+   ]
+  ]
+ },
+ {
+  "id": "ewrh-m5-15t",
+  "family": "wire-rope-hoist",
+  "series": "M series",
+  "model": "M5",
+  "capacity": 15,
+  "name": "M5, 15 Ton",
+  "specs": [
+   [
+    "Capacity",
+    "15 Ton"
+   ],
+   [
+    "Series",
+    "M series"
+   ],
+   [
+    "Lift options",
+    "6 / 9 / 12 m"
+   ]
+  ]
+ }
+]

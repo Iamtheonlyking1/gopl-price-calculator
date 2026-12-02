@@ -1,0 +1,7 @@
+sync/markups.local.json
+*.xlsx
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+.code-review-graph/

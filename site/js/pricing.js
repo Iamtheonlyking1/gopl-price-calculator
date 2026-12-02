@@ -1,0 +1,83 @@
+// Pure pricing rules. No DOM, no storage: everything here is unit-tested.
+import { round2 } from "./format.js";
+
+export const choiceOf = (item, id) => item.choices.find((c) => c.id === id) || item.choices[0];
+
+/** What lift controls does this item + choice offer? */
+export function liftOptions(item, choice) {
+  const cfg = item.lift;
+  if (!cfg || !choice) return { mode: "none" };
+  if (cfg.mode === "tiers") {
+    const tiers = cfg.tiers.map((t) => ({ value: t, available: choice.tiers?.[String(t)] != null }));
+    return { mode: "tiers", tiers };
+  }
+  if (choice.extraPerM) {
+    return { mode: "perMetre", included: choice.includedLift ?? cfg.included, min: cfg.min, max: cfg.max, presets: cfg.presets, extraPerM: choice.extraPerM };
+  }
+  return { mode: "fixed", included: choice.includedLift ?? null };
+}
+
+export const defaultLift = (item, choice) => {
+  const o = liftOptions(item, choice);
+  if (o.mode === "tiers") return (o.tiers.find((t) => t.available) || o.tiers[0]).value;
+  if (o.mode === "perMetre") return o.included;
+  return null;
+};
+
+export const addonsFor = (item, choice) => item.addons.filter((a) => !a.appliesTo || a.appliesTo.includes(choice.id));
+
+/**
+ * Price one configured product.
+ * sel = { choiceId, lift, addons: [ids], qty, discountPct }
+ * Returns { ok, reason, unit, base, liftExtra, addons, qty, gross, discountPct, discountAmt, net }
+ */
+export function priceLine(item, sel, rules) {
+  if (item.priceOnRequest || !item.choices.length) return { ok: false, reason: "Price on request" };
+  const choice = choiceOf(item, sel.choiceId);
+  const opts = liftOptions(item, choice);
+  const qty = Math.max(1, Math.floor(Number(sel.qty) || 1));
+  const discountPct = Math.min(rules.maxDiscountPercent, Math.max(0, Number(sel.discountPct) || 0));
+
+  let base, liftExtra = 0, lift = null;
+  if (opts.mode === "tiers") {
+    lift = Number(sel.lift ?? defaultLift(item, choice));
+    base = choice.tiers?.[String(lift)];
+    if (base == null) return { ok: false, reason: lift > 12 ? "Lift above 12 m: price on request" : `${lift} m lift: price on request` };
+  } else {
+    base = choice.price;
+    if (base == null) return { ok: false, reason: "Price on request" };
+    if (opts.mode === "perMetre") {
+      lift = Math.max(opts.min, Number(sel.lift ?? opts.included) || opts.included);
+      liftExtra = round2(Math.max(0, lift - opts.included) * opts.extraPerM);
+    } else if (opts.mode === "fixed") {
+      lift = opts.included;
+    }
+  }
+
+  const chosen = addonsFor(item, choice).filter((a) => (sel.addons || []).includes(a.id));
+  const addonTotal = chosen.reduce((s, a) => s + a.price, 0);
+  const unit = round2(base + liftExtra + addonTotal);
+  const gross = round2(unit * qty);
+  const discountAmt = round2((gross * discountPct) / 100);
+  return {
+    ok: true, unit, base, liftExtra, lift, addons: chosen.map((a) => ({ id: a.id, label: a.label, price: a.price })),
+    qty, gross, discountPct, discountAmt, net: round2(gross - discountAmt), choice,
+  };
+}
+
+/** Quote totals from stored lines ({unit, qty, discountPct}). */
+export function quoteTotals(lines, { packing }, rules) {
+  const subtotal = round2(lines.reduce((s, l) => s + l.unit * l.qty, 0));
+  const discount = round2(lines.reduce((s, l) => s + round2((l.unit * l.qty * (l.discountPct || 0)) / 100), 0));
+  const net = round2(subtotal - discount);
+  const packingAmt = packing ? round2((net * rules.packingPercent) / 100) : 0;
+  const taxable = round2(net + packingAmt);
+  const gst = round2((taxable * rules.gstPercent) / 100);
+  return { subtotal, discount, net, packing: packingAmt, taxable, gst, grand: round2(taxable + gst) };
+}
+
+/** Cheapest list price shown on product cards ("from ₹…"). */
+export function fromPrice(item) {
+  const prices = item.choices.flatMap((c) => (c.price != null ? [c.price] : Object.values(c.tiers || {})));
+  return prices.length ? Math.min(...prices) : null;
+}

@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { amountInWords, financialYear, num, inr } from "../site/js/format.js";
+import { priceLine, quoteTotals, liftOptions } from "../site/js/pricing.js";
+import { buildIndex, search, parseQuery } from "../site/js/search.js";
+
+const RULES = { gstPercent: 18, maxDiscountPercent: 30, packingPercent: 5 };
+const cpb = {
+  id: "cpb-robo-1t", name: "RB1, 1 Ton", model: "RB1", series: "Robo", capacity: 1, priceOnRequest: false, addons: [],
+  lift: { mode: "per-metre", included: 3, min: 1, max: 30, presets: [3, 4.5, 6] },
+  choices: [{ id: "standard", label: "Standard", price: 11302, includedLift: 3, extraPerM: 553 },
+            { id: "spark", label: "Spark proof", price: 39526, includedLift: 3 }],
+};
+const ewrh = {
+  id: "ewrh-m1-1t", name: "M1, 1 Ton", model: "M1", series: "M series", capacity: 1, priceOnRequest: false,
+  lift: { mode: "tiers", tiers: [6, 9, 12], max: 12 },
+  addons: [{ id: "ct", label: "CT brake", price: 8121, appliesTo: ["aoe"] }, { id: "vfd", label: "VFD", price: 27421, appliesTo: ["fix", "aoe"] }],
+  choices: [{ id: "fix", label: "Fixed type", tiers: { 6: 108644, 9: 128703, 12: 134079 } },
+            { id: "aoe", label: "All operation electric", tiers: { 6: 157410, 12: 188814 } }],
+};
+
+test("Indian number format", () => {
+  assert.equal(num(123456), "1,23,456");
+  assert.equal(num(1234.5), "1,234.50");
+  assert.equal(inr(10000000), "₹1,00,00,000");
+});
+test("amount in words, Indian system", () => {
+  assert.equal(amountInWords(123456.78), "Rupees One Lakh Twenty Three Thousand Four Hundred Fifty Six and Paise Seventy Eight Only");
+  assert.equal(amountInWords(10000000), "Rupees One Crore Only");
+  assert.equal(amountInWords(35342), "Rupees Thirty Five Thousand Three Hundred Forty Two Only");
+  assert.equal(amountInWords(0), "Rupees Zero Only");
+});
+test("financial year rolls over on 1 April", () => {
+  assert.equal(financialYear(new Date(2026, 2, 31)), "2025-26");
+  assert.equal(financialYear(new Date(2026, 3, 1)), "2026-27");
+  assert.equal(financialYear(new Date(2026, 11, 2)), "2026-27");
+});
+test("lift up to included length costs nothing extra", () => {
+  const p = priceLine(cpb, { choiceId: "standard", lift: 3, qty: 1 }, RULES);
+  assert.equal(p.unit, 11302);
+  assert.equal(p.liftExtra, 0);
+});
+test("extra lift is charged per metre and included in the total (old app bug)", () => {
+  const p = priceLine(cpb, { choiceId: "standard", lift: 6, qty: 1 }, RULES);
+  assert.equal(p.liftExtra, 1659);
+  assert.equal(p.unit, 11302 + 1659);
+  assert.equal(priceLine(cpb, { choiceId: "standard", lift: 4.5 }, RULES).unit, 11302 + 829.5);
+});
+test("a choice without a per-metre rate has a fixed lift", () => {
+  assert.equal(liftOptions(cpb, cpb.choices[1]).mode, "fixed");
+  assert.equal(priceLine(cpb, { choiceId: "spark", lift: 9 }, RULES).unit, 39526);
+});
+test("wire rope hoist price comes from the lift tier; missing tier is on request", () => {
+  assert.equal(priceLine(ewrh, { choiceId: "fix", lift: 9 }, RULES).unit, 128703);
+  const missing = priceLine(ewrh, { choiceId: "aoe", lift: 9 }, RULES);
+  assert.equal(missing.ok, false);
+  assert.match(missing.reason, /on request/);
+});
+test("add-ons only apply to the choices they are listed for", () => {
+  const fix = priceLine(ewrh, { choiceId: "fix", lift: 6, addons: ["ct", "vfd"] }, RULES);
+  assert.deepEqual(fix.addons.map((a) => a.id), ["vfd"]);
+  assert.equal(fix.unit, 108644 + 27421);
+});
+test("discount is capped at 30% and applies to the line", () => {
+  const p = priceLine(cpb, { choiceId: "standard", lift: 3, qty: 2, discountPct: 80 }, RULES);
+  assert.equal(p.discountPct, 30);
+  assert.equal(p.gross, 22604);
+  assert.equal(p.net, 15822.8);
+});
+test("price on request items cannot be priced", () => {
+  assert.equal(priceLine({ priceOnRequest: true, choices: [] }, {}, RULES).ok, false);
+});
+test("quote totals: discount, packing 5% then GST 18% on the taxable amount", () => {
+  const t = quoteTotals([{ unit: 10000, qty: 2, discountPct: 10 }, { unit: 5000, qty: 1, discountPct: 0 }], { packing: true }, RULES);
+  assert.deepEqual(t, { subtotal: 25000, discount: 2000, net: 23000, packing: 1150, taxable: 24150, gst: 4347, grand: 28497 });
+  assert.equal(quoteTotals([{ unit: 100, qty: 1 }], { packing: false }, RULES).packing, 0);
+});
+
+const prices = { families: [{ id: "a", name: "Chain Pulley Blocks", items: [cpb] }, { id: "b", name: "Electric Wire Rope Hoists", items: [ewrh] }] };
+const idx = buildIndex(prices);
+test("search parses capacity and lift", () => {
+  assert.deepEqual(parseQuery("2 ton 6m rb1"), { tokens: ["rb1"], lift: 6, capacity: 2 });
+});
+test("search finds by model, alias, and capacity", () => {
+  assert.equal(search(idx, "rb1")[0].item.id, "cpb-robo-1t");
+  assert.equal(search(idx, "cpb 1 ton")[0].item.id, "cpb-robo-1t");
+  assert.equal(search(idx, "wire rope 1t 9m")[0].lift, 9);
+  assert.equal(search(idx, "ewrh")[0].item.id, "ewrh-m1-1t");
+  assert.equal(search(idx, "2 ton").length, 0);
+  assert.equal(search(idx, "").length, 0);
+});
