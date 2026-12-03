@@ -85,7 +85,8 @@ def main() -> int:
 
     try:
         parse = parse_lp(rows)
-        doc, warnings = build_prices.build_document(parse, static, discontinued, source_modified=modified)
+        parts = json.loads(Path(__file__).with_name("part_numbers.json").read_text())["parts"]
+        doc, warnings = build_prices.build_document(parse, static, discontinued, source_modified=modified, parts=parts)
     except (build_prices.BuildError, LayoutError) as exc:
         print(f"SYNC FAILED: {exc}", file=sys.stderr)
         return 1

@@ -5,6 +5,7 @@ import { buildIndex, search } from "./search.js";
 import { loadDraft, saveDraft, store } from "./store.js";
 import { actions } from "./actions.js";
 import { termsFor } from "./quote.js";
+import { redescribe } from "./pricing.js";
 import { notFound, renderFamily, renderHistory, renderHome, renderItem, renderQuote, findItem } from "./views.js";
 
 const $ = (s) => document.querySelector(s);
@@ -175,6 +176,8 @@ try {
   ctx.prices = await loadPrices();
   ctx.rules = { ...DEFAULT_RULES, ...ctx.prices.rules };
   ctx.index = buildIndex(ctx.prices);
+  redescribe(ctx.draft.lines, ctx.prices);
+  ctx.persist();
   $("#updated").textContent = `Prices dated ${longDate(ctx.prices.updatedAt)}. Ex-works prices, excluding GST.`;
   ctx.render();
 } catch {

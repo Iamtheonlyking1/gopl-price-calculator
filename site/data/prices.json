@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-03T07:39:24+00:00",
+ "updatedAt": "2026-12-03T08:19:46+00:00",
  "sourceModifiedAt": null,
  "rules": {
   "gstPercent": 18,
@@ -48,20 +48,28 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "CL1S",
+       "listSuffix": "",
        "price": 7547,
+       "partNo": "AM101TCPB",
        "includedLift": 3.0,
        "extraPerM": 474
       },
       {
        "id": "isi",
        "label": "ISI marked",
+       "listName": "CL1/1TON",
+       "listSuffix": " (ISI)",
        "price": 9514,
+       "partNo": "AM101TCPB",
        "includedLift": 3.0,
        "extraPerM": 872
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
+       "listName": "CL1S",
+       "listSuffix": " (Bare Block)",
        "price": 6063
       }
      ],
@@ -102,21 +110,30 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB1/1TON",
+       "listSuffix": "",
        "price": 11302,
+       "partNo": "AM101TCPR",
        "includedLift": 3.0,
        "extraPerM": 553
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "RB1/1TON",
+       "listSuffix": " (Spark Proof)",
        "price": 39526,
+       "partNo": "AM101TCPRS",
        "includedLift": 3.0,
        "extraPerM": 553
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 9603
+       "listName": "RB1/1TON",
+       "listSuffix": " (Bare Block)",
+       "price": 9603,
+       "partNo": "AM101TCPRWC"
       }
      ],
      "addons": [],
@@ -156,20 +173,28 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "CL2S",
+       "listSuffix": "",
        "price": 10779,
+       "partNo": "AM202TCPB",
        "includedLift": 3.0,
        "extraPerM": 553
       },
       {
        "id": "isi",
        "label": "ISI marked",
+       "listName": "CL2/2TON",
+       "listSuffix": " (ISI)",
        "price": 13607,
+       "partNo": "AM202TCPB",
        "includedLift": 3.0,
        "extraPerM": 1166
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
+       "listName": "CL2S",
+       "listSuffix": " (Bare Block)",
        "price": 9062
       }
      ],
@@ -210,21 +235,30 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB1/2TON",
+       "listSuffix": "",
        "price": 11927,
+       "partNo": "AM102TCPR",
        "includedLift": 3.0,
        "extraPerM": 553
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "RB1/2TON",
+       "listSuffix": " (Spark Proof)",
        "price": 42060,
+       "partNo": "AM102TCPRS",
        "includedLift": 3.0,
        "extraPerM": 553
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 11215
+       "listName": "RB1/2TON",
+       "listSuffix": " (Bare Block)",
+       "price": 11215,
+       "partNo": "AM102TCPRWC"
       }
      ],
      "addons": [],
@@ -264,20 +298,28 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "CL2D",
+       "listSuffix": "",
        "price": 13613,
+       "partNo": "AM203TCPB",
        "includedLift": 3.0,
        "extraPerM": 855
       },
       {
        "id": "isi",
        "label": "ISI marked",
+       "listName": "CL2/3TON",
+       "listSuffix": " (ISI)",
        "price": 18506,
+       "partNo": "AM203TCPB",
        "includedLift": 3.0,
        "extraPerM": 2091
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
+       "listName": "CL2D",
+       "listSuffix": " (Bare Block)",
        "price": 10899
       }
      ],
@@ -318,13 +360,18 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "CL3S",
+       "listSuffix": "",
        "price": 14403,
+       "partNo": "AM303TCPB",
        "includedLift": 3.0,
        "extraPerM": 717
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
+       "listName": "CL3S",
+       "listSuffix": " (Bare Block)",
        "price": 12071
       }
      ],
@@ -365,21 +412,30 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB1/3TON",
+       "listSuffix": "",
        "price": 14492,
+       "partNo": "AM103TCPR",
        "includedLift": 3.0,
        "extraPerM": 855
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "RB1/3TON",
+       "listSuffix": " (Spark Proof)",
        "price": 46988,
+       "partNo": "AM103TCPRS",
        "includedLift": 3.0,
        "extraPerM": 855
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 11815
+       "listName": "RB1/3TON",
+       "listSuffix": " (Bare Block)",
+       "price": 11815,
+       "partNo": "AM103TCPRWC"
       }
      ],
      "addons": [],
@@ -419,13 +475,18 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "CL3D",
+       "listSuffix": "",
        "price": 21516,
+       "partNo": "AM305TCPB",
        "includedLift": 3.0,
        "extraPerM": 1203
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
+       "listName": "CL3D",
+       "listSuffix": " (Bare Block)",
        "price": 17179
       }
      ],
@@ -466,21 +527,30 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB2/5TON",
+       "listSuffix": "",
        "price": 23513,
+       "partNo": "AM205TCPR",
        "includedLift": 3.0,
        "extraPerM": 1311
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "RB2/5TON",
+       "listSuffix": " (Spark Proof)",
        "price": 81974,
+       "partNo": "AM205TCPRS",
        "includedLift": 3.0,
        "extraPerM": 1311
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 18935
+       "listName": "RB2/5TON",
+       "listSuffix": " (Bare Block)",
+       "price": 18935,
+       "partNo": "AM205TCPRWC"
       }
      ],
      "addons": [],
@@ -520,21 +590,30 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB2/7.5TON",
+       "listSuffix": "",
        "price": 32966,
+       "partNo": "AM27.5TCPR",
        "includedLift": 3.0,
        "extraPerM": 1797
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "RB2/7.5TON",
+       "listSuffix": " (Spark Proof)",
        "price": 103268,
+       "partNo": "AM27.5TCPRS",
        "includedLift": 3.0,
        "extraPerM": 1797
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 25826
+       "listName": "RB2/7.5TON",
+       "listSuffix": " (Bare Block)",
+       "price": 25826,
+       "partNo": "AM27.5TCPRWC"
       }
      ],
      "addons": [],
@@ -574,13 +653,18 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "CL3F",
+       "listSuffix": "",
        "price": 34059,
+       "partNo": "AM310TCPB",
        "includedLift": 3.0,
        "extraPerM": 2176
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
+       "listName": "CL3F",
+       "listSuffix": " (Bare Block)",
        "price": 28147
       }
      ],
@@ -621,21 +705,30 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB2/10TON",
+       "listSuffix": "",
        "price": 37739,
+       "partNo": "AM210TCPR",
        "includedLift": 3.0,
        "extraPerM": 2283
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "RB2/10TON",
+       "listSuffix": " (Spark Proof)",
        "price": 126952,
+       "partNo": "AM210TCPRS",
        "includedLift": 3.0,
        "extraPerM": 2283
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 28959
+       "listName": "RB2/10TON",
+       "listSuffix": " (Bare Block)",
+       "price": 28959,
+       "partNo": "AM210TCPRWC"
       }
      ],
      "addons": [],
@@ -675,7 +768,10 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB3/15TON",
+       "listSuffix": "",
        "price": 134424,
+       "partNo": "AM315TCPR",
        "includedLift": 3.0,
        "extraPerM": 3711
       }
@@ -717,7 +813,10 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB3/20TON",
+       "listSuffix": "",
        "price": 143319,
+       "partNo": "AM320TCPR",
        "includedLift": 3.0,
        "extraPerM": 4715
       }
@@ -759,7 +858,10 @@
       {
        "id": "standard",
        "label": "Standard",
+       "listName": "RB3/25TON",
+       "listSuffix": "",
        "price": 201184,
+       "partNo": "AM325TCPR",
        "includedLift": 3.0,
        "extraPerM": 5719
       }
@@ -809,19 +911,28 @@
       {
        "id": "geared",
        "label": "Geared trolley",
+       "listName": "GBT1",
+       "listSuffix": "",
        "price": 5921,
+       "partNo": "AM101TGBT",
        "includedLift": 3.0,
        "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 3720
+       "listName": "PPT/1TON",
+       "listSuffix": "",
+       "price": 3720,
+       "partNo": "AM101TPPT"
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "GBT1",
+       "listSuffix": " (Spark Proof)",
        "price": 21971,
+       "partNo": "AM101TGBTS",
        "includedLift": 3.0,
        "extraPerM": 235
       }
@@ -863,19 +974,28 @@
       {
        "id": "geared",
        "label": "Geared trolley",
+       "listName": "GBT2",
+       "listSuffix": "",
        "price": 7440,
+       "partNo": "AM102TGBT",
        "includedLift": 3.0,
        "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 5219
+       "listName": "PPT/2TON",
+       "listSuffix": "",
+       "price": 5219,
+       "partNo": "AM102TPPT"
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "GBT2",
+       "listSuffix": " (Spark Proof)",
        "price": 26685,
+       "partNo": "AM102TGBTS",
        "includedLift": 3.0,
        "extraPerM": 235
       }
@@ -917,19 +1037,28 @@
       {
        "id": "geared",
        "label": "Geared trolley",
+       "listName": "GBT3",
+       "listSuffix": "",
        "price": 9921,
+       "partNo": "AM103TGBT",
        "includedLift": 3.0,
        "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 7166
+       "listName": "PPT/3TON",
+       "listSuffix": "",
+       "price": 7166,
+       "partNo": "AM103TPPT"
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "GBT3",
+       "listSuffix": " (Spark Proof)",
        "price": 36690,
+       "partNo": "AM103TGBTS",
        "includedLift": 3.0,
        "extraPerM": 235
       }
@@ -971,19 +1100,28 @@
       {
        "id": "geared",
        "label": "Geared trolley",
+       "listName": "GBT5",
+       "listSuffix": "",
        "price": 13211,
+       "partNo": "AM105TGBT",
        "includedLift": 3.0,
        "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 9995
+       "listName": "PPT/5TON",
+       "listSuffix": "",
+       "price": 9995,
+       "partNo": "AM105TPPT"
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "GBT5",
+       "listSuffix": " (Spark Proof)",
        "price": 48626,
+       "partNo": "AM105TGBTS",
        "includedLift": 3.0,
        "extraPerM": 235
       }
@@ -1025,14 +1163,20 @@
       {
        "id": "geared",
        "label": "Geared trolley",
+       "listName": "GBT10",
+       "listSuffix": "",
        "price": 28837,
+       "partNo": "AM110TGBT",
        "includedLift": 3.0,
        "extraPerM": 235
       },
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "GBT10",
+       "listSuffix": " (Spark Proof)",
        "price": 101511,
+       "partNo": "AM110TGBTS",
        "includedLift": 3.0,
        "extraPerM": 235
       }
@@ -1074,7 +1218,10 @@
       {
        "id": "geared",
        "label": "Geared trolley",
+       "listName": "GBT15",
+       "listSuffix": "",
        "price": 49608,
+       "partNo": "AM115TGBT",
        "includedLift": 3.0,
        "extraPerM": 344
       }
@@ -1116,7 +1263,10 @@
       {
        "id": "geared",
        "label": "Geared trolley",
+       "listName": "GBT20",
+       "listSuffix": "",
        "price": 70705,
+       "partNo": "AM120TGBT",
        "includedLift": 3.0,
        "extraPerM": 688
       }
@@ -1166,13 +1316,18 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
+       "listName": "MC1/1TON",
+       "listSuffix": "",
        "price": 82414,
+       "partNo": "AMC101TECH",
        "includedLift": 3.0,
        "extraPerM": 472
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "MC1/1TON",
+       "listSuffix": " (All Operation Electric)",
        "price": 131180,
        "includedLift": 3.0,
        "extraPerM": 472
@@ -1180,7 +1335,10 @@
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "MC1/1TON",
+       "listSuffix": " (Spark Proof)",
        "price": 207486,
+       "partNo": "AMC101TECHS",
        "includedLift": 3.0,
        "extraPerM": 472
       }
@@ -1222,13 +1380,18 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
+       "listName": "MC1/2TON",
+       "listSuffix": "",
        "price": 84873,
+       "partNo": "AMC102TECH",
        "includedLift": 3.0,
        "extraPerM": 780
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "MC1/2TON",
+       "listSuffix": " (All Operation Electric)",
        "price": 133867,
        "includedLift": 3.0,
        "extraPerM": 780
@@ -1236,7 +1399,10 @@
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "MC1/2TON",
+       "listSuffix": " (Spark Proof)",
        "price": 216089,
+       "partNo": "AMC102TECHS",
        "includedLift": 3.0,
        "extraPerM": 780
       }
@@ -1278,13 +1444,18 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
+       "listName": "MC2/3TON",
+       "listSuffix": "",
        "price": 100346,
+       "partNo": "AMC203TECH",
        "includedLift": 3.0,
        "extraPerM": 1124
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "MC2/3TON",
+       "listSuffix": " (All Operation Electric)",
        "price": 164675,
        "includedLift": 3.0,
        "extraPerM": 1124
@@ -1292,7 +1463,10 @@
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "MC2/3TON",
+       "listSuffix": " (Spark Proof)",
        "price": 242306,
+       "partNo": "AMC203TECHS",
        "includedLift": 3.0,
        "extraPerM": 1124
       }
@@ -1334,13 +1508,18 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
+       "listName": "MC3/5TON",
+       "listSuffix": "",
        "price": 123556,
+       "partNo": "AMC305TECH",
        "includedLift": 3.0,
        "extraPerM": 1124
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "MC3/5TON",
+       "listSuffix": " (All Operation Electric)",
        "price": 190987,
        "includedLift": 3.0,
        "extraPerM": 1124
@@ -1348,7 +1527,10 @@
       {
        "id": "spark",
        "label": "Spark proof",
+       "listName": "MC3/5TON",
+       "listSuffix": " (Spark Proof)",
        "price": 308129,
+       "partNo": "AMC305TECHS",
        "includedLift": 3.0,
        "extraPerM": 1124
       }
@@ -1420,30 +1602,51 @@
       {
        "id": "fix",
        "label": "Fixed type",
+       "listName": "M1/1TON",
+       "listSuffix": " (Fixed Type)",
        "tiers": {
         "6": 108644,
         "9": 128703,
         "12": 134079
+       },
+       "partNos": {
+        "6": "AM101TEWHFA",
+        "9": "AM101TEWHFB",
+        "12": "AM101TEWHFC"
        },
        "extraPerM": 1813
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "M1/1TON",
+       "listSuffix": " (All Operation Electric)",
        "tiers": {
         "6": 157410,
         "9": 183375,
         "12": 188814
+       },
+       "partNos": {
+        "6": "AM101TEWHEA",
+        "9": "AM101TEWHEB",
+        "12": "AM101TEWHEC"
        },
        "extraPerM": 1813
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
+       "listName": "M1/1TON",
+       "listSuffix": " (Flameproof)",
        "tiers": {
         "6": 350503,
         "9": 419675,
         "12": 425299
+       },
+       "partNos": {
+        "6": "AM101TEWHEAS",
+        "9": "AM101TEWHEBS",
+        "12": "AM101TEWHECS"
        },
        "extraPerM": 1813
       }
@@ -1553,22 +1756,37 @@
       {
        "id": "fix",
        "label": "Fixed type",
+       "listName": "M1/2TON",
+       "listSuffix": " (Fixed Type)",
        "tiers": {
         "6": 114487
+       },
+       "partNos": {
+        "6": "AM102TEWHFA"
        }
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "M1/2TON",
+       "listSuffix": " (All Operation Electric)",
        "tiers": {
         "6": 163481
+       },
+       "partNos": {
+        "6": "AM102TEWHEA"
        }
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
+       "listName": "M1/2TON",
+       "listSuffix": " (Flameproof)",
        "tiers": {
         "6": 370693
+       },
+       "partNos": {
+        "6": "AM102TEWHEAS"
        }
       }
      ],
@@ -1605,30 +1823,51 @@
       {
        "id": "fix",
        "label": "Fixed type",
+       "listName": "M2/2TON",
+       "listSuffix": " (Fixed Type)",
        "tiers": {
         "6": 154794,
         "9": 172004,
         "12": 177725
+       },
+       "partNos": {
+        "6": "AM202TEWHFA",
+        "9": "AM202TEWHFB",
+        "12": "AM202TEWHFC"
        },
        "extraPerM": 1313
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "M2/2TON",
+       "listSuffix": " (All Operation Electric)",
        "tiers": {
         "6": 215659,
         "9": 250033,
         "12": 253974
+       },
+       "partNos": {
+        "6": "AM202TEWHEA",
+        "9": "AM202TEWHEB",
+        "12": "AM202TEWHEC"
        },
        "extraPerM": 1313
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
+       "listName": "M2/2TON",
+       "listSuffix": " (Flameproof)",
        "tiers": {
         "6": 435013,
         "9": 524978,
         "12": 531405
+       },
+       "partNos": {
+        "6": "AM202TEWHEAS",
+        "9": "AM202TEWHEBS",
+        "12": "AM202TEWHECS"
        },
        "extraPerM": 1313
       }
@@ -1738,30 +1977,51 @@
       {
        "id": "fix",
        "label": "Fixed type",
+       "listName": "M2/3TON",
+       "listSuffix": " (Fixed Type)",
        "tiers": {
         "6": 158231,
         "9": 177003,
         "12": 183798
+       },
+       "partNos": {
+        "6": "AM203TEWHFA",
+        "9": "AM203TEWHFB",
+        "12": "AM203TEWHFC"
        },
        "extraPerM": 2268
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "M2/3TON",
+       "listSuffix": " (All Operation Electric)",
        "tiers": {
         "6": 222560,
         "9": 255525,
         "12": 262327
+       },
+       "partNos": {
+        "6": "AM203TEWHEA",
+        "9": "AM203TEWHEB",
+        "12": "AM203TEWHEC"
        },
        "extraPerM": 2268
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
+       "listName": "M2/3TON",
+       "listSuffix": " (Flameproof)",
        "tiers": {
         "6": 468348,
         "9": 552631,
         "12": 559557
+       },
+       "partNos": {
+        "6": "AM203TEWHEAS",
+        "9": "AM203TEWHEBS",
+        "12": "AM203TEWHECS"
        },
        "extraPerM": 2268
       }
@@ -1871,30 +2131,51 @@
       {
        "id": "fix",
        "label": "Fixed type",
+       "listName": "M3/5TON",
+       "listSuffix": " (Fixed Type)",
        "tiers": {
         "6": 224897,
         "9": 244541,
         "12": 249127
+       },
+       "partNos": {
+        "6": "AM305TEWHFA",
+        "9": "AM305TEWHFB",
+        "12": "AM305TEWHFC"
        },
        "extraPerM": 8017
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "M3/5TON",
+       "listSuffix": " (All Operation Electric)",
        "tiers": {
         "6": 312050,
         "9": 331744,
         "12": 355796
+       },
+       "partNos": {
+        "6": "AM305TEWHEA",
+        "9": "AM305TEWHEB",
+        "12": "AM305TEWHEC"
        },
        "extraPerM": 8017
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
+       "listName": "M3/5TON",
+       "listSuffix": " (Flameproof)",
        "tiers": {
         "6": 629368,
         "9": 684915,
         "12": 725231
+       },
+       "partNos": {
+        "6": "AM305TEWHEAS",
+        "9": "AM305TEWHEBS",
+        "12": "AM305TEWHECS"
        },
        "extraPerM": 8017
       }
@@ -2004,30 +2285,51 @@
       {
        "id": "fix",
        "label": "Fixed type",
+       "listName": "M3/7.5TON",
+       "listSuffix": " (Fixed Type)",
        "tiers": {
         "6": 257537,
         "9": 290438,
         "12": 303028
+       },
+       "partNos": {
+        "6": "AM37.5TEWHFA",
+        "9": "AM37.5TEWHFB",
+        "12": "AM37.5TEWHFC"
        },
        "extraPerM": 3952
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "M3/7.5TON",
+       "listSuffix": " (All Operation Electric)",
        "tiers": {
         "6": 346532,
         "9": 400049,
         "12": 411904
+       },
+       "partNos": {
+        "6": "AM37.5TEWHEA",
+        "9": "AM37.5TEWHEB",
+        "12": "AM37.5TEWHEC"
        },
        "extraPerM": 3952
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
+       "listName": "M3/7.5TON",
+       "listSuffix": " (Flameproof)",
        "tiers": {
         "6": 702506,
         "9": 793037,
         "12": 805295
+       },
+       "partNos": {
+        "6": "AM37.5TEWHEAS",
+        "9": "AM37.5TEWHEBS",
+        "12": "AM37.5TEWHECS"
        },
        "extraPerM": 3952
       }
@@ -2137,30 +2439,51 @@
       {
        "id": "fix",
        "label": "Fixed type",
+       "listName": "M4/10TON",
+       "listSuffix": " (Fixed Type)",
        "tiers": {
         "6": 323860,
         "9": 363860,
         "12": 377546
+       },
+       "partNos": {
+        "6": "AM410TEWHFA",
+        "9": "AM410TEWHFB",
+        "12": "AM410TEWHFC"
        },
        "extraPerM": 3442
       },
       {
        "id": "aoe",
        "label": "All operation electric",
+       "listName": "M4/10TON",
+       "listSuffix": " (All Operation Electric)",
        "tiers": {
         "6": 416685,
         "9": 479020,
         "12": 489345
+       },
+       "partNos": {
+        "6": "AM410TEWHEA",
+        "9": "AM410TEWHEB",
+        "12": "AM410TEWHEC"
        },
        "extraPerM": 3442
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
+       "listName": "M4/10TON",
+       "listSuffix": " (Flameproof)",
        "tiers": {
         "6": 804601,
         "9": 967554,
         "12": 976830
+       },
+       "partNos": {
+        "6": "AM410TEWHEAS",
+        "9": "AM410TEWHEBS",
+        "12": "AM410TEWHECS"
        },
        "extraPerM": 3442
       }
@@ -2326,7 +2649,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 181010
+       "listName": "AM101TEWM6A",
+       "listSuffix": "",
+       "price": 181010,
+       "partNo": "AM101TEWM6A"
       }
      ],
      "addons": [],
@@ -2358,7 +2684,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 213124
+       "listName": "AM101TEWM9A",
+       "listSuffix": "",
+       "price": 213124,
+       "partNo": "AM101TEWM9A"
       }
      ],
      "addons": [],
@@ -2390,7 +2719,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 230806
+       "listName": "AM202TEWM4.6A",
+       "listSuffix": "",
+       "price": 230806,
+       "partNo": "AM202TEWM4.6A"
       }
      ],
      "addons": [],
@@ -2422,7 +2754,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 232284
+       "listName": "AM202TEWM4.6B",
+       "listSuffix": "",
+       "price": 232284,
+       "partNo": "AM202TEWM4.6B"
       }
      ],
      "addons": [],
@@ -2454,7 +2789,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 267567
+       "listName": "AM202TEWM7.5A",
+       "listSuffix": "",
+       "price": 267567,
+       "partNo": "AM202TEWM7.5A"
       }
      ],
      "addons": [],
@@ -2486,7 +2824,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 269132
+       "listName": "AM202TEWM7.5B",
+       "listSuffix": "",
+       "price": 269132,
+       "partNo": "AM202TEWM7.5B"
       }
      ],
      "addons": [],
@@ -2518,7 +2859,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 288658
+       "listName": "AM303TEWM5.2A",
+       "listSuffix": "",
+       "price": 288658,
+       "partNo": "AM303TEWM5.2A"
       }
      ],
      "addons": [],
@@ -2550,7 +2894,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 317772
+       "listName": "AM303TEWM5.2B",
+       "listSuffix": "",
+       "price": 317772,
+       "partNo": "AM303TEWM5.2B"
       }
      ],
      "addons": [],
@@ -2582,7 +2929,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 316713
+       "listName": "AM303TEWM7.5A",
+       "listSuffix": "",
+       "price": 316713,
+       "partNo": "AM303TEWM7.5A"
       }
      ],
      "addons": [],
@@ -2614,7 +2964,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 325855
+       "listName": "AM303TEWM7.5B",
+       "listSuffix": "",
+       "price": 325855,
+       "partNo": "AM303TEWM7.5B"
       }
      ],
      "addons": [],
@@ -2646,7 +2999,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 395820
+       "listName": "AM405TEWM6.5A",
+       "listSuffix": "",
+       "price": 395820,
+       "partNo": "AM405TEWM6.5A"
       }
      ],
      "addons": [],
@@ -2678,7 +3034,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 405755
+       "listName": "AM405TEWM6.5B",
+       "listSuffix": "",
+       "price": 405755,
+       "partNo": "AM405TEWM6.5B"
       }
      ],
      "addons": [],
@@ -2710,7 +3069,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 447509
+       "listName": "AM405TEWM6.5C",
+       "listSuffix": "",
+       "price": 447509,
+       "partNo": "AM405TEWM6.5C"
       }
      ],
      "addons": [],
@@ -2742,7 +3104,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 454335
+       "listName": "AM405TEWM6.5D",
+       "listSuffix": "",
+       "price": 454335,
+       "partNo": "AM405TEWM6.5D"
       }
      ],
      "addons": [],
@@ -2774,7 +3139,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 459203
+       "listName": "AM405TEWM6.5E",
+       "listSuffix": "",
+       "price": 459203,
+       "partNo": "AM405TEWM6.5E"
       }
      ],
      "addons": [],
@@ -2806,7 +3174,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 463233
+       "listName": "AM405TEWM6.5F",
+       "listSuffix": "",
+       "price": 463233,
+       "partNo": "AM405TEWM6.5F"
       }
      ],
      "addons": [],
@@ -2838,7 +3209,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 495508
+       "listName": "AM405TEWM8A",
+       "listSuffix": "",
+       "price": 495508,
+       "partNo": "AM405TEWM8A"
       }
      ],
      "addons": [],
@@ -2870,7 +3244,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 508137
+       "listName": "AM405TEWM8B",
+       "listSuffix": "",
+       "price": 508137,
+       "partNo": "AM405TEWM8B"
       }
      ],
      "addons": [],
@@ -2902,7 +3279,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 527738
+       "listName": "AM405TEWM8C",
+       "listSuffix": "",
+       "price": 527738,
+       "partNo": "AM405TEWM8C"
       }
      ],
      "addons": [],
@@ -2934,7 +3314,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 536253
+       "listName": "AM405TEWM8D",
+       "listSuffix": "",
+       "price": 536253,
+       "partNo": "AM405TEWM8D"
       }
      ],
      "addons": [],
@@ -2966,7 +3349,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 540176
+       "listName": "AM405TEWM8E",
+       "listSuffix": "",
+       "price": 540176,
+       "partNo": "AM405TEWM8E"
       }
      ],
      "addons": [],
@@ -2998,7 +3384,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 547982
+       "listName": "AM405TEWM8F",
+       "listSuffix": "",
+       "price": 547982,
+       "partNo": "AM405TEWM8F"
       }
      ],
      "addons": [],
@@ -3030,7 +3419,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 538915
+       "listName": "AM405TEWM9.6A",
+       "listSuffix": "",
+       "price": 538915,
+       "partNo": "AM405TEWM9.6A"
       }
      ],
      "addons": [],
@@ -3062,7 +3454,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 547558
+       "listName": "AM405TEWM9.6B",
+       "listSuffix": "",
+       "price": 547558,
+       "partNo": "AM405TEWM9.6B"
       }
      ],
      "addons": [],
@@ -3094,7 +3489,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 566419
+       "listName": "AM405TEWM9.6C",
+       "listSuffix": "",
+       "price": 566419,
+       "partNo": "AM405TEWM9.6C"
       }
      ],
      "addons": [],
@@ -3126,7 +3524,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 569253
+       "listName": "AM405TEWM9.6D",
+       "listSuffix": "",
+       "price": 569253,
+       "partNo": "AM405TEWM9.6D"
       }
      ],
      "addons": [],
@@ -3158,7 +3559,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 577159
+       "listName": "AM405TEWM9.6E",
+       "listSuffix": "",
+       "price": 577159,
+       "partNo": "AM405TEWM9.6E"
       }
      ],
      "addons": [],
@@ -3190,7 +3594,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 623414
+       "listName": "AM405TEWM9.6F",
+       "listSuffix": "",
+       "price": 623414,
+       "partNo": "AM405TEWM9.6F"
       }
      ],
      "addons": [],
@@ -3222,7 +3629,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 547218
+       "listName": "AM575TEWM4.4A",
+       "listSuffix": "",
+       "price": 547218,
+       "partNo": "AM575TEWM4.4A"
       }
      ],
      "addons": [],
@@ -3254,7 +3664,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 561253
+       "listName": "AM575TEWM4.4B",
+       "listSuffix": "",
+       "price": 561253,
+       "partNo": "AM575TEWM4.4B"
       }
      ],
      "addons": [],
@@ -3286,7 +3699,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 590802
+       "listName": "AM575TEWM4.4C",
+       "listSuffix": "",
+       "price": 590802,
+       "partNo": "AM575TEWM4.4C"
       }
      ],
      "addons": [],
@@ -3318,7 +3734,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 626873
+       "listName": "AM575TEWM4.4D",
+       "listSuffix": "",
+       "price": 626873,
+       "partNo": "AM575TEWM4.4D"
       }
      ],
      "addons": [],
@@ -3350,7 +3769,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 613619
+       "listName": "AM575TEWM5.5A",
+       "listSuffix": "",
+       "price": 613619,
+       "partNo": "AM575TEWM5.5A"
       }
      ],
      "addons": [],
@@ -3382,7 +3804,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 628088
+       "listName": "AM575TEWM5.5B",
+       "listSuffix": "",
+       "price": 628088,
+       "partNo": "AM575TEWM5.5B"
       }
      ],
      "addons": [],
@@ -3414,7 +3839,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 648855
+       "listName": "AM575TEWM5.5C",
+       "listSuffix": "",
+       "price": 648855,
+       "partNo": "AM575TEWM5.5C"
       }
      ],
      "addons": [],
@@ -3446,7 +3874,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 694098
+       "listName": "AM575TEWM5.5D",
+       "listSuffix": "",
+       "price": 694098,
+       "partNo": "AM575TEWM5.5D"
       }
      ],
      "addons": [],
@@ -3478,7 +3909,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 785937
+       "listName": "AM610TEWM4.5E",
+       "listSuffix": "",
+       "price": 785937,
+       "partNo": "AM610TEWM4.5E"
       }
      ],
      "addons": [],
@@ -3510,7 +3944,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 738929
+       "listName": "AM610TEWM4.8A",
+       "listSuffix": "",
+       "price": 738929,
+       "partNo": "AM610TEWM4.8A"
       }
      ],
      "addons": [],
@@ -3542,7 +3979,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 762010
+       "listName": "AM610TEWM4.8B",
+       "listSuffix": "",
+       "price": 762010,
+       "partNo": "AM610TEWM4.8B"
       }
      ],
      "addons": [],
@@ -3574,7 +4014,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 818606
+       "listName": "AM610TEWM4.8C",
+       "listSuffix": "",
+       "price": 818606,
+       "partNo": "AM610TEWM4.8C"
       }
      ],
      "addons": [],
@@ -3606,7 +4049,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 833854
+       "listName": "AM610TEWM4.8D",
+       "listSuffix": "",
+       "price": 833854,
+       "partNo": "AM610TEWM4.8D"
       }
      ],
      "addons": [],
@@ -3638,7 +4084,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 972700
+       "listName": "AM715TEWM4.5A",
+       "listSuffix": "",
+       "price": 972700,
+       "partNo": "AM715TEWM4.5A"
       }
      ],
      "addons": [],
@@ -3670,7 +4119,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 995706
+       "listName": "AM715TEWM4.5B",
+       "listSuffix": "",
+       "price": 995706,
+       "partNo": "AM715TEWM4.5B"
       }
      ],
      "addons": [],
@@ -3702,7 +4154,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 1219969
+       "listName": "AM715TEWM4.5C",
+       "listSuffix": "",
+       "price": 1219969,
+       "partNo": "AM715TEWM4.5C"
       }
      ],
      "addons": [],
@@ -3734,7 +4189,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 1226987
+       "listName": "AM715TEWM4.5D",
+       "listSuffix": "",
+       "price": 1226987,
+       "partNo": "AM715TEWM4.5D"
       }
      ],
      "addons": [],
@@ -3766,7 +4224,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 1545546
+       "listName": "AM820TEWM4A",
+       "listSuffix": "",
+       "price": 1545546,
+       "partNo": "AM820TEWM4A"
       }
      ],
      "addons": [],
@@ -3798,7 +4259,10 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 1727812
+       "listName": "AM820TEWM4B",
+       "listSuffix": "",
+       "price": 1727812,
+       "partNo": "AM820TEWM4B"
       }
      ],
      "addons": [],
@@ -3886,7 +4350,10 @@
       {
        "id": "hwf",
        "label": "HWF (standard)",
-       "price": 5214
+       "listName": "HWF/0.5TON",
+       "listSuffix": "",
+       "price": 5214,
+       "partNo": "AM0.5THWF"
       }
      ],
      "addons": [],
@@ -3936,7 +4403,10 @@
       {
        "id": "hwf",
        "label": "HWF (standard)",
-       "price": 6768
+       "listName": "HWF/1TON",
+       "listSuffix": "",
+       "price": 6768,
+       "partNo": "AM001THWF"
       }
      ],
      "addons": [],
@@ -3964,7 +4434,10 @@
       {
        "id": "hwf",
        "label": "HWF (standard)",
-       "price": 9415
+       "listName": "HWF/1.5TON",
+       "listSuffix": "",
+       "price": 9415,
+       "partNo": "AM01.5THWF"
       }
      ],
      "addons": [],
@@ -4198,7 +4671,10 @@
       {
        "id": "standard",
        "label": "With nylon wheel",
-       "price": 46327
+       "listName": "HJC/1TON",
+       "listSuffix": "",
+       "price": 46327,
+       "partNo": "AM101THJC"
       }
      ],
      "addons": [],
@@ -4226,12 +4702,18 @@
       {
        "id": "hst",
        "label": "Single scissor",
-       "price": 52734
+       "listName": "HST/1TON",
+       "listSuffix": "",
+       "price": 52734,
+       "partNo": "AM101THST"
       },
       {
        "id": "hds",
        "label": "Double scissor",
-       "price": 58052
+       "listName": "HDS/1TON",
+       "listSuffix": "",
+       "price": 58052,
+       "partNo": "AM101THDS"
       }
      ],
      "addons": [],
@@ -4259,12 +4741,18 @@
       {
        "id": "hst",
        "label": "Single scissor",
-       "price": 59628
+       "listName": "HST/1.5TON",
+       "listSuffix": "",
+       "price": 59628,
+       "partNo": "AM1.5THST"
       },
       {
        "id": "hds",
        "label": "Double scissor",
-       "price": 67451
+       "listName": "HDS/1.5TON",
+       "listSuffix": "",
+       "price": 67451,
+       "partNo": "AM1.5THDS"
       }
      ],
      "addons": [],
@@ -4292,7 +4780,10 @@
       {
        "id": "standard",
        "label": "With nylon wheel",
-       "price": 55235
+       "listName": "HJC/2TON",
+       "listSuffix": "",
+       "price": 55235,
+       "partNo": "AM102THJC"
       }
      ],
      "addons": [],

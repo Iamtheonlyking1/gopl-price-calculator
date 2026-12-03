@@ -101,7 +101,7 @@ export function download(blob, name) {
 /** Plain-text summary for WhatsApp. */
 export function whatsappText(draft, rules) {
   const t = customerQuote(draft, rules);
-  const lines = t.lines.map((l, i) => `${i + 1}. ${l.product}: ${l.desc.slice(0, 1).join("")} x ${l.qty} = Rs. ${num(l.amount)}`);
+  const lines = t.lines.map((l, i) => `${i + 1}. ${l.product}: ${l.desc.filter((d) => /^(Model|Part No\.) :/.test(d)).join(" | ")} x ${l.qty} = Rs. ${num(l.amount)}`);
   return [
     `*${COMPANY.name}*`, `Quotation ${draft.quoteNo || ""} | ${formatDate(draft.date)}`,
     draft.customer.name ? `For: ${draft.customer.name}` : "", "", ...lines, "",

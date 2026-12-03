@@ -1,5 +1,5 @@
 // Pure pricing rules. No DOM, no storage: everything here is unit-tested.
-import { round2 } from "./format.js";
+import { num, round2 } from "./format.js";
 
 export const choiceOf = (item, id) => item.choices.find((c) => c.id === id) || item.choices[0];
 
@@ -83,6 +83,35 @@ export function quoteTotals(lines, { packing }, rules) {
   const taxable = round2(net + packingAmt);
   const gst = round2((taxable * rules.gstPercent) / 100);
   return { subtotal, discount, net, packing: packingAmt, taxable, gst, grand: round2(taxable + gst) };
+}
+
+/** Description printed on a quote line: exact price-list model name and part number first. */
+export function describe(item, choice, { lift, addons = [] }) {
+  const tiered = item.lift?.mode === "tiers";
+  const model = choice.listName
+    ? `${choice.listName}${tiered && lift ? ` - ${lift} Mtr` : ""}${choice.listSuffix || ""}`
+    : item.model;
+  const part = tiered ? choice.partNos?.[String(lift)] : choice.partNo;
+  const extras = addonsFor(item, choice).filter((a) => addons.includes(a.id)).map((a) => a.label);
+  return [
+    `Model : ${model}`,
+    part && part !== model ? `Part No. : ${part}` : null,
+    `Capacity : ${num(item.capacity)} Ton`,
+    item.choices.length > 1 ? `Type : ${choice.label}` : null,
+    lift ? `Lift : ${lift} Mtr.` : null,
+    extras.length ? `Add-ons : ${extras.join(", ")}` : null,
+  ].filter(Boolean);
+}
+
+/** Bring the descriptions of saved quote lines up to date (prices are left exactly as quoted). */
+export function redescribe(lines, prices) {
+  const items = new Map(prices.families.flatMap((f) => f.items).map((i) => [i.id, i]));
+  for (const line of lines) {
+    const item = items.get(line.itemId);
+    const choice = item?.choices.find((c) => c.id === line.sel?.c);
+    if (choice) line.desc = describe(item, choice, { lift: Number(line.sel.lift) || null, addons: String(line.sel.a || "").split(",") });
+  }
+  return lines;
 }
 
 /** Cheapest price shown on product cards ("from ₹…"). */

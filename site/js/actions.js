@@ -1,6 +1,6 @@
 // Click and change handlers. Each receives (ctx, element, event). State changes go through ctx.persist().
-import { inr, num } from "./format.js";
-import { lineNet, quoteTotals } from "./pricing.js";
+import { inr } from "./format.js";
+import { describe, lineNet, quoteTotals, redescribe } from "./pricing.js";
 import { buildDocx, docxFileName, download, printSheetHTML, whatsappText, whatsappUrl } from "./quote.js";
 import { deleteFromHistory, emptyDraft, loadHistory, nextQuoteNo, saveToHistory, store, uid } from "./store.js";
 import { productName, selectionFromRoute, totalsHTML } from "./views.js";
@@ -73,10 +73,7 @@ export const actions = {
     const s = current(ctx);
     if (!s?.price.ok) return;
     const { item, family, choice, sel, price } = s;
-    const desc = [`Model : ${item.model}`, `Capacity : ${num(item.capacity)} Ton`];
-    if (item.choices.length > 1) desc.push(`Type : ${choice.label}`);
-    if (price.lift) desc.push(`Lift : ${price.lift} Mtr.`);
-    if (price.addons.length) desc.push(`Add-ons : ${price.addons.map((a) => a.label).join(", ")}`);
+    const desc = describe(item, choice, { lift: price.lift, addons: price.addons.map((a) => a.id) });
     const line = {
       id: ctx.route.q.get("edit") || uid(), itemId: item.id, product: productName(family, item), desc, unit: price.unit,
       qty: sel.qty, discountPct: sel.discountPct, sel: { c: choice.id, lift: sel.lift, a: sel.addons.join(","), n: sel.qty, d: sel.discountPct },
@@ -168,6 +165,7 @@ export const actions = {
     if (!h) return;
     if (ctx.draft.lines.length && ctx.draft.id !== h.id) saveQuote(ctx, true);
     ctx.draft = clone(h);
+    redescribe(ctx.draft.lines, ctx.prices);
     ctx.persist(); ctx.go("#/quote"); ctx.refreshNav();
   },
   dupquote(ctx, el) {
@@ -175,6 +173,7 @@ export const actions = {
     if (!h) return;
     if (ctx.draft.lines.length) saveQuote(ctx, true);
     ctx.draft = { ...clone(h), id: uid(), quoteNo: null, date: new Date().toISOString() };
+    redescribe(ctx.draft.lines, ctx.prices);
     ctx.persist(); ctx.go("#/quote"); ctx.refreshNav();
     ctx.toast("Copied. It gets a new number when you save it.");
   },

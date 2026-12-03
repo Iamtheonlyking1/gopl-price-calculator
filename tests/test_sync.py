@@ -105,6 +105,15 @@ class ListPriceTests(unittest.TestCase):
         with self.assertRaises(LayoutError):
             parse_lp(rows)
 
+    def test_exact_model_names_and_part_numbers(self):
+        doc, _ = build_prices.build_document(parse_lp(make()), [], parts={"cpb-robo-1t|spark": "PNS", "ewrh-m1-1t|fix|6": "PN6"})
+        spark = choices(doc, "cpb-robo-1t")["spark"]
+        self.assertEqual((spark["listName"] + spark["listSuffix"], spark["partNo"]), ("RB1/1TON (Spark Proof)", "PNS"))
+        fix = choices(doc, "ewrh-m1-1t")["fix"]
+        self.assertEqual((fix["listName"], fix["listSuffix"], fix["partNos"]), ("M1/1TON", " (Fixed Type)", {"6": "PN6"}))
+        self.assertEqual(choices(doc, "gbt-1t")["push-pull"]["listName"], "PPT/1TON")
+        self.assertEqual(choices(doc, "ewm-1t-6a")["standard"]["partNo"], "AM101TEWM6A")
+
     def test_discontinued_item_is_left_out(self):
         doc, _ = doc_from(make(), gone=frozenset({"ewrh-m1-1t"}))
         with self.assertRaises(StopIteration):

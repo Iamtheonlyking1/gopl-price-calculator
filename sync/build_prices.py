@@ -69,8 +69,35 @@ def _new_item(o: Offer) -> dict:
             "_sort": (o.capacity, o.meta.get("speed", 0), o.meta.get("letter", ""), o.model)}
 
 
+def _list_name(o: Offer) -> tuple[str, str]:
+    """(model name as written on the price list, type suffix). Wire rope hoists get the lift between the two."""
+    c, tag = f"{o.capacity:g}TON", {"spark": " (Spark Proof)", "bare": " (Bare Block)"}.get(o.choice_id, "")
+    if o.family == "chain-pulley-block":
+        if o.series == "Robo":
+            return f"{o.model}/{c}", tag
+        return (f"CL{o.model[2]}/{c}", " (ISI)") if o.choice_id == "isi" else (o.model, tag)
+    if o.family == "monorail-trolley":
+        return (f"PPT/{c}", "") if o.choice_id == "push-pull" else (o.model, tag)
+    if o.family == "electric-chain-hoist":
+        return f"{o.model}/{c}", " (All Operation Electric)" if o.choice_id == "aoe" else tag
+    if o.family == "wire-rope-hoist":
+        types = {"fix": "Fixed Type", "aoe": "All Operation Electric", "aoe-fp": "Flameproof"}
+        return f"{o.model}/{c}", f" ({types[o.choice_id]})"
+    if o.family == "electric-winch":
+        return o.meta["part"], ""
+    # worm gear winches and hydraulics: the price list prefix is the type (HWF, HST, HDS) or the product (HJC)
+    return f"{'HJC' if o.item_id.startswith('hjc-') else o.choice_id.upper()}/{c}", ""
+
+
+def _part_number(o: Offer, parts: dict[str, str]) -> str | None:
+    if o.family == "electric-winch":
+        return o.meta["part"]
+    return parts.get(f"{o.item_id}|{o.choice_id}" + (f"|{o.tier:g}" if o.tier is not None else ""))
+
+
 def build_document(parse: ParseResult, static_items: list[dict] | None = None, discontinued: frozenset[str] = frozenset(),
-                   now: dt.datetime | None = None, source_modified: str | None = None) -> tuple[dict, list[str]]:
+                   now: dt.datetime | None = None, source_modified: str | None = None,
+                   parts: dict[str, str] | None = None) -> tuple[dict, list[str]]:
     """Return (document, warnings). Raises BuildError when nothing usable was found."""
     warnings: list[str] = list(parse.notes)
     items: dict[str, dict] = {}
@@ -80,12 +107,17 @@ def build_document(parse: ParseResult, static_items: list[dict] | None = None, d
         item = items.setdefault(o.item_id, _new_item(o))
         choice = next((c for c in item["choices"] if c["id"] == o.choice_id), None)
         if choice is None:
-            choice = {"id": o.choice_id, "label": o.choice_label}
+            name, suffix = _list_name(o)
+            choice = {"id": o.choice_id, "label": o.choice_label, "listName": name, "listSuffix": suffix}
             item["choices"].append(choice)
         if o.tier is not None:
             choice.setdefault("tiers", {})[f"{o.tier:g}"] = price_of(o.price)
+            if part := _part_number(o, parts or {}):
+                choice.setdefault("partNos", {})[f"{o.tier:g}"] = part
         else:
             choice["price"] = price_of(o.price)
+            if part := _part_number(o, parts or {}):
+                choice["partNo"] = part
             if o.family in PER_METRE_FAMILIES and o.choice_id not in NO_LIFT_CHOICES:
                 choice["includedLift"] = INCLUDED_LIFT_M
         if o.extra and o.choice_id not in NO_LIFT_CHOICES:

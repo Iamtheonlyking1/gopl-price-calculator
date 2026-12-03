@@ -226,7 +226,7 @@ class _Reader:
             self.notes.append(f"LP row {r + 1}: marked 'No Price list' ({cap:g} Ton electric winch)")
             price = None
         self.add(r, f"ewm-{cap:g}t-{speed:g}{letter.lower()}", "electric-winch", "Electric winch", f"EWM{cap:g}{letter}",
-                 cap, ("standard", "Standard"), price, meta={"speed": speed, "letter": letter})
+                 cap, ("standard", "Standard"), price, meta={"speed": speed, "letter": letter, "part": m.group(0)})
 
     def winches_without_list_price(self, r: int) -> None:
         """KCW and HCW winches appear in LP with costing only, no list price column."""

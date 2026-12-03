@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { amountInWords, financialYear, num, inr } from "../site/js/format.js";
-import { priceLine, quoteTotals, liftOptions } from "../site/js/pricing.js";
+import { priceLine, quoteTotals, liftOptions, describe, redescribe } from "../site/js/pricing.js";
 import { buildIndex, search, parseQuery } from "../site/js/search.js";
 import { customerQuote, printSheetHTML, whatsappText } from "../site/js/quote.js";
 
@@ -96,6 +96,20 @@ test("customer outputs never reveal a discount or the pre-discount price", () =>
   for (const out of [printSheetHTML(draft, RULES), whatsappText(draft, RULES), JSON.stringify(c)]) {
     assert.doesNotMatch(out, /discount|7\.5%|7,685|23,055|1,729/i);
   }
+});
+
+test("quote lines carry the exact model name and part number, also in WhatsApp and old quotes", () => {
+  const item = { id: "x", model: "M2", capacity: 3, lift: { mode: "tiers" }, addons: [],
+    choices: [{ id: "fix", label: "Fixed type", listName: "M2/3TON", listSuffix: " (Fixed Type)", partNos: { 9: "AM203TEWHFB" } }] };
+  const desc = describe(item, item.choices[0], { lift: 9 });
+  assert.deepEqual(desc.slice(0, 2), ["Model : M2/3TON - 9 Mtr (Fixed Type)", "Part No. : AM203TEWHFB"]);
+  assert.ok(!describe(item, item.choices[0], { lift: 15 }).some((d) => d.startsWith("Part No.")));
+  const [line] = redescribe([{ itemId: "x", desc: ["Model : M2"], sel: { c: "fix", lift: 9, a: "" }, unit: 5, qty: 1, product: "Hoist" }],
+    { families: [{ items: [item] }] });
+  assert.equal(line.unit, 5);
+  const draft = { quoteNo: "Q", date: "2026-12-03", packing: false, customer: {}, lines: [line] };
+  assert.match(whatsappText(draft, RULES), /M2\/3TON - 9 Mtr \(Fixed Type\) \| Part No\. : AM203TEWHFB/);
+  assert.match(printSheetHTML({ ...draft, customer: { name: "" }, terms: [] }, RULES), /AM203TEWHFB/);
 });
 
 const prices = { families: [{ id: "a", name: "Chain Pulley Blocks", items: [cpb] }, { id: "b", name: "Electric Wire Rope Hoists", items: [ewrh] }] };
