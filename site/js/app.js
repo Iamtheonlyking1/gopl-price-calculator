@@ -178,7 +178,7 @@ try {
   ctx.index = buildIndex(ctx.prices);
   redescribe(ctx.draft.lines, ctx.prices);
   ctx.persist();
-  $("#updated").textContent = `Prices dated ${longDate(ctx.prices.updatedAt)}. Ex-works prices, excluding GST.`;
+  $("#updated").textContent = `${ctx.prices.priceList || `Prices dated ${longDate(ctx.prices.updatedAt)}`}. Ex-works prices, excluding GST.`;
   ctx.render();
 } catch {
   $("#view").innerHTML = `<div class="card empty-state">${icon("alert")}<h1>Prices could not be loaded</h1><p class="muted">Check your internet connection and try again.</p><button class="btn primary" onclick="location.reload()">Try again</button></div>`;

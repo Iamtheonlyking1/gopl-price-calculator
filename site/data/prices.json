@@ -1,7 +1,8 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-03T08:19:46+00:00",
+ "updatedAt": "2026-12-03T10:48:25+00:00",
  "sourceModifiedAt": null,
+ "priceList": "Price list W.E.F. 26.11.2026",
  "rules": {
   "gstPercent": 18,
   "maxDiscountPercent": 30,
@@ -19,7 +20,7 @@
      "family": "chain-pulley-block",
      "series": "Classic",
      "model": "CL1S",
-     "capacity": 1.0,
+     "capacity": 1,
      "name": "CL1S, 1 Ton",
      "specs": [
       [
@@ -50,26 +51,35 @@
        "label": "Standard",
        "listName": "CL1S",
        "listSuffix": "",
-       "price": 7547,
        "partNo": "AM101TCPB",
+       "price": 7547,
        "includedLift": 3.0,
-       "extraPerM": 474
+       "extraPerM": 474,
+       "liftPrices": {
+        "4.5": 8258,
+        "6": 8969
+       }
       },
       {
        "id": "isi",
        "label": "ISI marked",
-       "listName": "CL1/1TON",
+       "listName": "CL1S",
        "listSuffix": " (ISI)",
-       "price": 9514,
        "partNo": "AM101TCPB",
+       "price": 9514,
        "includedLift": 3.0,
-       "extraPerM": 872
+       "extraPerM": 872,
+       "liftPrices": {
+        "4.5": 10823,
+        "6": 12132
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "CL1S",
        "listSuffix": " (Bare Block)",
+       "partNo": "AM101TCPB",
        "price": 6063
       }
      ],
@@ -81,7 +91,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB1",
-     "capacity": 1.0,
+     "capacity": 1,
      "name": "RB1, 1 Ton",
      "specs": [
       [
@@ -112,28 +122,36 @@
        "label": "Standard",
        "listName": "RB1/1TON",
        "listSuffix": "",
-       "price": 11302,
        "partNo": "AM101TCPR",
+       "price": 11262,
        "includedLift": 3.0,
-       "extraPerM": 553
+       "extraPerM": 553,
+       "liftPrices": {
+        "4.5": 12091,
+        "6": 12921
+       }
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "RB1/1TON",
        "listSuffix": " (Spark Proof)",
-       "price": 39526,
-       "partNo": "AM101TCPRS",
+       "partNo": "AM101TCPR",
+       "price": 39486,
        "includedLift": 3.0,
-       "extraPerM": 553
+       "extraPerM": 553,
+       "liftPrices": {
+        "4.5": 40316,
+        "6": 41145
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "RB1/1TON",
        "listSuffix": " (Bare Block)",
-       "price": 9603,
-       "partNo": "AM101TCPRWC"
+       "partNo": "AM101TCPR",
+       "price": 9603
       }
      ],
      "addons": [],
@@ -144,7 +162,7 @@
      "family": "chain-pulley-block",
      "series": "Classic",
      "model": "CL2S",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "CL2S, 2 Ton",
      "specs": [
       [
@@ -175,26 +193,35 @@
        "label": "Standard",
        "listName": "CL2S",
        "listSuffix": "",
-       "price": 10779,
        "partNo": "AM202TCPB",
+       "price": 10764,
        "includedLift": 3.0,
-       "extraPerM": 553
+       "extraPerM": 553,
+       "liftPrices": {
+        "4.5": 11594,
+        "6": 12423
+       }
       },
       {
        "id": "isi",
        "label": "ISI marked",
-       "listName": "CL2/2TON",
+       "listName": "CL2S",
        "listSuffix": " (ISI)",
-       "price": 13607,
        "partNo": "AM202TCPB",
+       "price": 13592,
        "includedLift": 3.0,
-       "extraPerM": 1166
+       "extraPerM": 1166,
+       "liftPrices": {
+        "4.5": 15341,
+        "6": 17091
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "CL2S",
        "listSuffix": " (Bare Block)",
+       "partNo": "AM202TCPB",
        "price": 9062
       }
      ],
@@ -206,7 +233,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB1",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "RB1, 2 Ton",
      "specs": [
       [
@@ -237,28 +264,36 @@
        "label": "Standard",
        "listName": "RB1/2TON",
        "listSuffix": "",
-       "price": 11927,
        "partNo": "AM102TCPR",
+       "price": 11890,
        "includedLift": 3.0,
-       "extraPerM": 553
+       "extraPerM": 553,
+       "liftPrices": {
+        "4.5": 12720,
+        "6": 13549
+       }
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "RB1/2TON",
        "listSuffix": " (Spark Proof)",
-       "price": 42060,
-       "partNo": "AM102TCPRS",
+       "partNo": "AM102TCPR",
+       "price": 42020,
        "includedLift": 3.0,
-       "extraPerM": 553
+       "extraPerM": 553,
+       "liftPrices": {
+        "4.5": 42850,
+        "6": 43679
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "RB1/2TON",
        "listSuffix": " (Bare Block)",
-       "price": 11215,
-       "partNo": "AM102TCPRWC"
+       "partNo": "AM102TCPR",
+       "price": 11215
       }
      ],
      "addons": [],
@@ -269,7 +304,7 @@
      "family": "chain-pulley-block",
      "series": "Classic",
      "model": "CL2D",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "CL2D, 3 Ton",
      "specs": [
       [
@@ -300,26 +335,35 @@
        "label": "Standard",
        "listName": "CL2D",
        "listSuffix": "",
-       "price": 13613,
        "partNo": "AM203TCPB",
+       "price": 13599,
        "includedLift": 3.0,
-       "extraPerM": 855
+       "extraPerM": 855,
+       "liftPrices": {
+        "4.5": 14882,
+        "6": 16165
+       }
       },
       {
        "id": "isi",
        "label": "ISI marked",
-       "listName": "CL2/3TON",
+       "listName": "CL2D",
        "listSuffix": " (ISI)",
-       "price": 18506,
        "partNo": "AM203TCPB",
+       "price": 18492,
        "includedLift": 3.0,
-       "extraPerM": 2091
+       "extraPerM": 2091,
+       "liftPrices": {
+        "4.5": 21629,
+        "6": 24766
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "CL2D",
        "listSuffix": " (Bare Block)",
+       "partNo": "AM203TCPB",
        "price": 10899
       }
      ],
@@ -331,7 +375,7 @@
      "family": "chain-pulley-block",
      "series": "Classic",
      "model": "CL3S",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "CL3S, 3 Ton",
      "specs": [
       [
@@ -362,16 +406,21 @@
        "label": "Standard",
        "listName": "CL3S",
        "listSuffix": "",
-       "price": 14403,
        "partNo": "AM303TCPB",
+       "price": 14393,
        "includedLift": 3.0,
-       "extraPerM": 717
+       "extraPerM": 717,
+       "liftPrices": {
+        "4.5": 15469,
+        "6": 16545
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "CL3S",
        "listSuffix": " (Bare Block)",
+       "partNo": "AM303TCPB",
        "price": 12071
       }
      ],
@@ -383,7 +432,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB1",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "RB1, 3 Ton",
      "specs": [
       [
@@ -414,28 +463,36 @@
        "label": "Standard",
        "listName": "RB1/3TON",
        "listSuffix": "",
-       "price": 14492,
        "partNo": "AM103TCPR",
+       "price": 14460,
        "includedLift": 3.0,
-       "extraPerM": 855
+       "extraPerM": 855,
+       "liftPrices": {
+        "4.5": 15744,
+        "6": 17027
+       }
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "RB1/3TON",
        "listSuffix": " (Spark Proof)",
-       "price": 46988,
-       "partNo": "AM103TCPRS",
+       "partNo": "AM103TCPR",
+       "price": 46953,
        "includedLift": 3.0,
-       "extraPerM": 855
+       "extraPerM": 855,
+       "liftPrices": {
+        "4.5": 48236,
+        "6": 49519
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "RB1/3TON",
        "listSuffix": " (Bare Block)",
-       "price": 11815,
-       "partNo": "AM103TCPRWC"
+       "partNo": "AM103TCPR",
+       "price": 11815
       }
      ],
      "addons": [],
@@ -446,7 +503,7 @@
      "family": "chain-pulley-block",
      "series": "Classic",
      "model": "CL3D",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "CL3D, 5 Ton",
      "specs": [
       [
@@ -477,16 +534,21 @@
        "label": "Standard",
        "listName": "CL3D",
        "listSuffix": "",
-       "price": 21516,
        "partNo": "AM305TCPB",
+       "price": 21507,
        "includedLift": 3.0,
-       "extraPerM": 1203
+       "extraPerM": 1203,
+       "liftPrices": {
+        "4.5": 23312,
+        "6": 25117
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "CL3D",
        "listSuffix": " (Bare Block)",
+       "partNo": "AM305TCPB",
        "price": 17179
       }
      ],
@@ -498,7 +560,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB2",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "RB2, 5 Ton",
      "specs": [
       [
@@ -529,28 +591,36 @@
        "label": "Standard",
        "listName": "RB2/5TON",
        "listSuffix": "",
-       "price": 23513,
        "partNo": "AM205TCPR",
+       "price": 23297,
        "includedLift": 3.0,
-       "extraPerM": 1311
+       "extraPerM": 1305,
+       "liftPrices": {
+        "4.5": 25254,
+        "6": 27210
+       }
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "RB2/5TON",
        "listSuffix": " (Spark Proof)",
-       "price": 81974,
-       "partNo": "AM205TCPRS",
+       "partNo": "AM205TCPR",
+       "price": 81733,
        "includedLift": 3.0,
-       "extraPerM": 1311
+       "extraPerM": 1305,
+       "liftPrices": {
+        "4.5": 83690,
+        "6": 85647
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "RB2/5TON",
        "listSuffix": " (Bare Block)",
-       "price": 18935,
-       "partNo": "AM205TCPRWC"
+       "partNo": "AM205TCPR",
+       "price": 18935
       }
      ],
      "addons": [],
@@ -592,28 +662,36 @@
        "label": "Standard",
        "listName": "RB2/7.5TON",
        "listSuffix": "",
-       "price": 32966,
        "partNo": "AM27.5TCPR",
+       "price": 32749,
        "includedLift": 3.0,
-       "extraPerM": 1797
+       "extraPerM": 1791,
+       "liftPrices": {
+        "4.5": 35435,
+        "6": 38121
+       }
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "RB2/7.5TON",
        "listSuffix": " (Spark Proof)",
-       "price": 103268,
-       "partNo": "AM27.5TCPRS",
+       "partNo": "AM27.5TCPR",
+       "price": 103027,
        "includedLift": 3.0,
-       "extraPerM": 1797
+       "extraPerM": 1791,
+       "liftPrices": {
+        "4.5": 105713,
+        "6": 108398
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "RB2/7.5TON",
        "listSuffix": " (Bare Block)",
-       "price": 25826,
-       "partNo": "AM27.5TCPRWC"
+       "partNo": "AM27.5TCPR",
+       "price": 25286
       }
      ],
      "addons": [],
@@ -624,7 +702,7 @@
      "family": "chain-pulley-block",
      "series": "Classic",
      "model": "CL3F",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "CL3F, 10 Ton",
      "specs": [
       [
@@ -655,16 +733,21 @@
        "label": "Standard",
        "listName": "CL3F",
        "listSuffix": "",
-       "price": 34059,
        "partNo": "AM310TCPB",
+       "price": 34058,
        "includedLift": 3.0,
-       "extraPerM": 2176
+       "extraPerM": 2176,
+       "liftPrices": {
+        "4.5": 37322,
+        "6": 40585
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "CL3F",
        "listSuffix": " (Bare Block)",
+       "partNo": "AM310TCPB",
        "price": 28147
       }
      ],
@@ -676,7 +759,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB2",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "RB2, 10 Ton",
      "specs": [
       [
@@ -707,28 +790,36 @@
        "label": "Standard",
        "listName": "RB2/10TON",
        "listSuffix": "",
-       "price": 37739,
        "partNo": "AM210TCPR",
+       "price": 37523,
        "includedLift": 3.0,
-       "extraPerM": 2283
+       "extraPerM": 2277,
+       "liftPrices": {
+        "4.5": 40937,
+        "6": 44352
+       }
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "RB2/10TON",
        "listSuffix": " (Spark Proof)",
-       "price": 126952,
-       "partNo": "AM210TCPRS",
+       "partNo": "AM210TCPR",
+       "price": 126712,
        "includedLift": 3.0,
-       "extraPerM": 2283
+       "extraPerM": 2277,
+       "liftPrices": {
+        "4.5": 130126,
+        "6": 133541
+       }
       },
       {
        "id": "bare",
-       "label": "Bare block (no chain)",
+       "label": "Bare block, without chain (dealers)",
        "listName": "RB2/10TON",
        "listSuffix": " (Bare Block)",
-       "price": 28959,
-       "partNo": "AM210TCPRWC"
+       "partNo": "AM210TCPR",
+       "price": 28959
       }
      ],
      "addons": [],
@@ -739,7 +830,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB3",
-     "capacity": 15.0,
+     "capacity": 15,
      "name": "RB3, 15 Ton",
      "specs": [
       [
@@ -770,10 +861,14 @@
        "label": "Standard",
        "listName": "RB3/15TON",
        "listSuffix": "",
-       "price": 134424,
        "partNo": "AM315TCPR",
+       "price": 123621,
        "includedLift": 3.0,
-       "extraPerM": 3711
+       "extraPerM": 3698,
+       "liftPrices": {
+        "4.5": 129168,
+        "6": 134716
+       }
       }
      ],
      "addons": [],
@@ -784,7 +879,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB3",
-     "capacity": 20.0,
+     "capacity": 20,
      "name": "RB3, 20 Ton",
      "specs": [
       [
@@ -815,10 +910,14 @@
        "label": "Standard",
        "listName": "RB3/20TON",
        "listSuffix": "",
-       "price": 143319,
        "partNo": "AM320TCPR",
+       "price": 143319,
        "includedLift": 3.0,
-       "extraPerM": 4715
+       "extraPerM": 4702,
+       "liftPrices": {
+        "4.5": 150373,
+        "6": 157426
+       }
       }
      ],
      "addons": [],
@@ -829,7 +928,7 @@
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB3",
-     "capacity": 25.0,
+     "capacity": 25,
      "name": "RB3, 25 Ton",
      "specs": [
       [
@@ -860,10 +959,63 @@
        "label": "Standard",
        "listName": "RB3/25TON",
        "listSuffix": "",
-       "price": 201184,
        "partNo": "AM325TCPR",
+       "price": 200716,
        "includedLift": 3.0,
-       "extraPerM": 5719
+       "extraPerM": 5706,
+       "liftPrices": {
+        "4.5": 209276,
+        "6": 217835
+       }
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
+    },
+    {
+     "id": "cpb-robo-30t",
+     "family": "chain-pulley-block",
+     "series": "Robo",
+     "model": "RB3",
+     "capacity": 30,
+     "name": "RB3, 30 Ton",
+     "specs": [
+      [
+       "Capacity",
+       "30 Ton"
+      ],
+      [
+       "Series",
+       "Robo"
+      ]
+     ],
+     "lift": {
+      "mode": "per-metre",
+      "included": 3.0,
+      "min": 1,
+      "max": 30,
+      "presets": [
+       3,
+       4.5,
+       6,
+       9,
+       12
+      ]
+     },
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "listName": "RB3/30TON",
+       "listSuffix": "",
+       "partNo": "AM330TCPR",
+       "price": 405000,
+       "includedLift": 3.0,
+       "extraPerM": 6696,
+       "liftPrices": {
+        "4.5": 415044,
+        "6": 425088
+       }
       }
      ],
      "addons": [],
@@ -882,8 +1034,8 @@
      "family": "monorail-trolley",
      "series": "Monorail trolley",
      "model": "GBT1",
-     "capacity": 1.0,
-     "name": "GBT1",
+     "capacity": 1,
+     "name": "GBT1, 1 Ton",
      "specs": [
       [
        "Capacity",
@@ -913,28 +1065,36 @@
        "label": "Geared trolley",
        "listName": "GBT1",
        "listSuffix": "",
-       "price": 5921,
        "partNo": "AM101TGBT",
+       "price": 5962,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 6314,
+        "6": 6667
+       }
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "listName": "PPT/1TON",
+       "listName": "PPT1",
        "listSuffix": "",
-       "price": 3720,
-       "partNo": "AM101TPPT"
+       "partNo": "AM101TPPT",
+       "price": 3752
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "GBT1",
        "listSuffix": " (Spark Proof)",
-       "price": 21971,
-       "partNo": "AM101TGBTS",
+       "partNo": "AM101TGBT",
+       "price": 22011,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 22363,
+        "6": 22515
+       }
       }
      ],
      "addons": [],
@@ -945,8 +1105,8 @@
      "family": "monorail-trolley",
      "series": "Monorail trolley",
      "model": "GBT2",
-     "capacity": 2.0,
-     "name": "GBT2",
+     "capacity": 2,
+     "name": "GBT2, 2 Ton",
      "specs": [
       [
        "Capacity",
@@ -976,28 +1136,36 @@
        "label": "Geared trolley",
        "listName": "GBT2",
        "listSuffix": "",
-       "price": 7440,
        "partNo": "AM102TGBT",
+       "price": 7449,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 7802,
+        "6": 8154
+       }
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "listName": "PPT/2TON",
+       "listName": "PPT2",
        "listSuffix": "",
-       "price": 5219,
-       "partNo": "AM102TPPT"
+       "partNo": "AM102TPPT",
+       "price": 5219
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "GBT2",
        "listSuffix": " (Spark Proof)",
-       "price": 26685,
-       "partNo": "AM102TGBTS",
+       "partNo": "AM102TGBT",
+       "price": 26689,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 27042,
+        "6": 27395
+       }
       }
      ],
      "addons": [],
@@ -1008,8 +1176,8 @@
      "family": "monorail-trolley",
      "series": "Monorail trolley",
      "model": "GBT3",
-     "capacity": 3.0,
-     "name": "GBT3",
+     "capacity": 3,
+     "name": "GBT3, 3 Ton",
      "specs": [
       [
        "Capacity",
@@ -1039,28 +1207,36 @@
        "label": "Geared trolley",
        "listName": "GBT3",
        "listSuffix": "",
-       "price": 9921,
        "partNo": "AM103TGBT",
+       "price": 9930,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 10283,
+        "6": 10636
+       }
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "listName": "PPT/3TON",
+       "listName": "PPT3",
        "listSuffix": "",
-       "price": 7166,
-       "partNo": "AM103TPPT"
+       "partNo": "AM103TPPT",
+       "price": 7162
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "GBT3",
        "listSuffix": " (Spark Proof)",
-       "price": 36690,
-       "partNo": "AM103TGBTS",
+       "partNo": "AM103TGBT",
+       "price": 36693,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 37045,
+        "6": 37398
+       }
       }
      ],
      "addons": [],
@@ -1071,8 +1247,8 @@
      "family": "monorail-trolley",
      "series": "Monorail trolley",
      "model": "GBT5",
-     "capacity": 5.0,
-     "name": "GBT5",
+     "capacity": 5,
+     "name": "GBT5, 5 Ton",
      "specs": [
       [
        "Capacity",
@@ -1102,28 +1278,36 @@
        "label": "Geared trolley",
        "listName": "GBT5",
        "listSuffix": "",
-       "price": 13211,
        "partNo": "AM105TGBT",
+       "price": 13225,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 13577,
+        "6": 13930
+       }
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "listName": "PPT/5TON",
+       "listName": "PPT5",
        "listSuffix": "",
-       "price": 9995,
-       "partNo": "AM105TPPT"
+       "partNo": "AM105TPPT",
+       "price": 9995
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "GBT5",
        "listSuffix": " (Spark Proof)",
-       "price": 48626,
-       "partNo": "AM105TGBTS",
+       "partNo": "AM105TGBT",
+       "price": 48630,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 48983,
+        "6": 49336
+       }
       }
      ],
      "addons": [],
@@ -1134,8 +1318,8 @@
      "family": "monorail-trolley",
      "series": "Monorail trolley",
      "model": "GBT10",
-     "capacity": 10.0,
-     "name": "GBT10",
+     "capacity": 10,
+     "name": "GBT10, 10 Ton",
      "specs": [
       [
        "Capacity",
@@ -1165,20 +1349,28 @@
        "label": "Geared trolley",
        "listName": "GBT10",
        "listSuffix": "",
-       "price": 28837,
        "partNo": "AM110TGBT",
+       "price": 28843,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 29195,
+        "6": 29548
+       }
       },
       {
        "id": "spark",
        "label": "Spark proof",
        "listName": "GBT10",
        "listSuffix": " (Spark Proof)",
-       "price": 101511,
-       "partNo": "AM110TGBTS",
+       "partNo": "AM110TGBT",
+       "price": 101497,
        "includedLift": 3.0,
-       "extraPerM": 235
+       "extraPerM": 235,
+       "liftPrices": {
+        "4.5": 101850,
+        "6": 102203
+       }
       }
      ],
      "addons": [],
@@ -1189,8 +1381,8 @@
      "family": "monorail-trolley",
      "series": "Monorail trolley",
      "model": "GBT15",
-     "capacity": 15.0,
-     "name": "GBT15",
+     "capacity": 15,
+     "name": "GBT15, 15 Ton",
      "specs": [
       [
        "Capacity",
@@ -1220,10 +1412,14 @@
        "label": "Geared trolley",
        "listName": "GBT15",
        "listSuffix": "",
-       "price": 49608,
        "partNo": "AM115TGBT",
+       "price": 49594,
        "includedLift": 3.0,
-       "extraPerM": 344
+       "extraPerM": 338,
+       "liftPrices": {
+        "4.5": 50101,
+        "6": 50608
+       }
       }
      ],
      "addons": [],
@@ -1234,8 +1430,8 @@
      "family": "monorail-trolley",
      "series": "Monorail trolley",
      "model": "GBT20",
-     "capacity": 20.0,
-     "name": "GBT20",
+     "capacity": 20,
+     "name": "GBT20, 20 Ton",
      "specs": [
       [
        "Capacity",
@@ -1265,10 +1461,14 @@
        "label": "Geared trolley",
        "listName": "GBT20",
        "listSuffix": "",
-       "price": 70705,
        "partNo": "AM120TGBT",
+       "price": 70666,
        "includedLift": 3.0,
-       "extraPerM": 688
+       "extraPerM": 676,
+       "liftPrices": {
+        "4.5": 71680,
+        "6": 72694
+       }
       }
      ],
      "addons": [],
@@ -1287,8 +1487,8 @@
      "family": "electric-chain-hoist",
      "series": "MC series",
      "model": "MC1",
-     "capacity": 1.0,
-     "name": "MC1",
+     "capacity": 1,
+     "name": "MC1, 1 Ton",
      "specs": [
       [
        "Capacity",
@@ -1315,32 +1515,33 @@
      "choices": [
       {
        "id": "fix",
-       "label": "Fixed (hook suspended)",
+       "label": "Hook suspended",
        "listName": "MC1/1TON",
        "listSuffix": "",
-       "price": 82414,
        "partNo": "AMC101TECH",
+       "price": 82840,
        "includedLift": 3.0,
-       "extraPerM": 472
+       "extraPerM": 473
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "listName": "MC1/1TON",
        "listSuffix": " (All Operation Electric)",
-       "price": 131180,
+       "partNo": "AMC101TECHE",
+       "price": 131285,
        "includedLift": 3.0,
-       "extraPerM": 472
+       "extraPerM": 533
       },
       {
        "id": "spark",
-       "label": "Spark proof",
+       "label": "Flameproof, hook suspended",
        "listName": "MC1/1TON",
-       "listSuffix": " (Spark Proof)",
-       "price": 207486,
-       "partNo": "AMC101TECHS",
+       "listSuffix": " (Flame Proof)",
+       "partNo": "AMC101TECH",
+       "price": 207555,
        "includedLift": 3.0,
-       "extraPerM": 472
+       "extraPerM": 473
       }
      ],
      "addons": [],
@@ -1351,7 +1552,7 @@
      "family": "electric-chain-hoist",
      "series": "MC series",
      "model": "MC1",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "MC1, 2 Ton",
      "specs": [
       [
@@ -1379,32 +1580,33 @@
      "choices": [
       {
        "id": "fix",
-       "label": "Fixed (hook suspended)",
+       "label": "Hook suspended",
        "listName": "MC1/2TON",
        "listSuffix": "",
-       "price": 84873,
        "partNo": "AMC102TECH",
+       "price": 85299,
        "includedLift": 3.0,
-       "extraPerM": 780
+       "extraPerM": 781
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "listName": "MC1/2TON",
        "listSuffix": " (All Operation Electric)",
-       "price": 133867,
+       "partNo": "AMC102TECHE",
+       "price": 133991,
        "includedLift": 3.0,
-       "extraPerM": 780
+       "extraPerM": 996
       },
       {
        "id": "spark",
-       "label": "Spark proof",
+       "label": "Flameproof, hook suspended",
        "listName": "MC1/2TON",
-       "listSuffix": " (Spark Proof)",
-       "price": 216089,
-       "partNo": "AMC102TECHS",
+       "listSuffix": " (Flame Proof)",
+       "partNo": "AMC102TECH",
+       "price": 216158,
        "includedLift": 3.0,
-       "extraPerM": 780
+       "extraPerM": 781
       }
      ],
      "addons": [],
@@ -1415,7 +1617,7 @@
      "family": "electric-chain-hoist",
      "series": "MC series",
      "model": "MC2",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "MC2, 3 Ton",
      "specs": [
       [
@@ -1443,32 +1645,33 @@
      "choices": [
       {
        "id": "fix",
-       "label": "Fixed (hook suspended)",
+       "label": "Hook suspended",
        "listName": "MC2/3TON",
        "listSuffix": "",
-       "price": 100346,
        "partNo": "AMC203TECH",
+       "price": 100800,
        "includedLift": 3.0,
-       "extraPerM": 1124
+       "extraPerM": 1125
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "listName": "MC2/3TON",
        "listSuffix": " (All Operation Electric)",
-       "price": 164675,
+       "partNo": "AMC203TECHE",
+       "price": 158818,
        "includedLift": 3.0,
-       "extraPerM": 1124
+       "extraPerM": 1360
       },
       {
        "id": "spark",
-       "label": "Spark proof",
+       "label": "Flameproof, hook suspended",
        "listName": "MC2/3TON",
-       "listSuffix": " (Spark Proof)",
-       "price": 242306,
-       "partNo": "AMC203TECHS",
+       "listSuffix": " (Flame Proof)",
+       "partNo": "AMC203TECH",
+       "price": 242370,
        "includedLift": 3.0,
-       "extraPerM": 1124
+       "extraPerM": 1125
       }
      ],
      "addons": [],
@@ -1479,7 +1682,7 @@
      "family": "electric-chain-hoist",
      "series": "MC series",
      "model": "MC3",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "MC3, 5 Ton",
      "specs": [
       [
@@ -1507,32 +1710,33 @@
      "choices": [
       {
        "id": "fix",
-       "label": "Fixed (hook suspended)",
+       "label": "Hook suspended",
        "listName": "MC3/5TON",
        "listSuffix": "",
-       "price": 123556,
        "partNo": "AMC305TECH",
+       "price": 124106,
        "includedLift": 3.0,
-       "extraPerM": 1124
+       "extraPerM": 1125
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "listName": "MC3/5TON",
        "listSuffix": " (All Operation Electric)",
-       "price": 190987,
+       "partNo": "AMC305TECHE",
+       "price": 184514,
        "includedLift": 3.0,
-       "extraPerM": 1124
+       "extraPerM": 1360
       },
       {
        "id": "spark",
-       "label": "Spark proof",
+       "label": "Flameproof, hook suspended",
        "listName": "MC3/5TON",
-       "listSuffix": " (Spark Proof)",
-       "price": 308129,
-       "partNo": "AMC305TECHS",
+       "listSuffix": " (Flame Proof)",
+       "partNo": "AMC305TECH",
+       "price": 308150,
        "includedLift": 3.0,
-       "extraPerM": 1124
+       "extraPerM": 1125
       }
      ],
      "addons": [],
@@ -1561,24 +1765,109 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "5 m"
       ]
      ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "lift": {
+      "mode": "tiers",
+      "tiers": [
+       5
+      ],
+      "max": 30
+     },
+     "choices": [
+      {
+       "id": "fix",
+       "label": "Fixed type",
+       "listName": "M0/0.5TON",
+       "listSuffix": " (Fixed Type)",
+       "tiers": {
+        "5": 67650
+       },
+       "partNos": {
+        "5": "AM005TEWHEF"
+       }
+      },
+      {
+       "id": "aoe",
+       "label": "All operation electric",
+       "listName": "M0/0.5TON",
+       "listSuffix": " (All Operation Electric)",
+       "tiers": {
+        "5": 96800
+       },
+       "partNos": {
+        "5": "AM005TEWHEA"
+       }
+      }
+     ],
+     "addons": [
+      {
+       "id": "vfd-mh",
+       "label": "VFD drive in main hoist",
+       "price": 31580,
+       "appliesTo": [
+        "fix",
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-aoe",
+       "label": "VFD drive in all operations",
+       "price": 51068,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "panel-2-6",
+       "label": "Panel upgrade 2-way to 6-way",
+       "price": 19825,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "panel-4-6",
+       "label": "Panel upgrade 4-way to 6-way",
+       "price": 8773,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-6way-fix",
+       "label": "6-way VFD in LT (fixed type)",
+       "price": 43427,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "vfd-6way-aoe",
+       "label": "VFD drive for LT (all operation)",
+       "price": 32375,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "ct-limit",
+       "label": "CT limit switch (net)",
+       "price": 2327,
+       "appliesTo": [
+        "aoe"
+       ]
+      }
+     ],
+     "priceOnRequest": false
     },
     {
      "id": "ewrh-m1-1t",
      "family": "wire-rope-hoist",
      "series": "M series",
      "model": "M1",
-     "capacity": 1.0,
-     "name": "M1",
+     "capacity": 1,
+     "name": "M1, 1 Ton",
      "specs": [
       [
        "Capacity",
@@ -1605,16 +1894,16 @@
        "listName": "M1/1TON",
        "listSuffix": " (Fixed Type)",
        "tiers": {
-        "6": 108644,
-        "9": 128703,
-        "12": 134079
+        "6": 108770,
+        "9": 128877,
+        "12": 134256
        },
        "partNos": {
         "6": "AM101TEWHFA",
         "9": "AM101TEWHFB",
         "12": "AM101TEWHFC"
        },
-       "extraPerM": 1813
+       "extraPerM": 5253
       },
       {
        "id": "aoe",
@@ -1622,16 +1911,16 @@
        "listName": "M1/1TON",
        "listSuffix": " (All Operation Electric)",
        "tiers": {
-        "6": 157410,
-        "9": 183375,
-        "12": 188814
+        "6": 157574,
+        "9": 183609,
+        "12": 189054
        },
        "partNos": {
         "6": "AM101TEWHEA",
         "9": "AM101TEWHEB",
         "12": "AM101TEWHEC"
        },
-       "extraPerM": 1813
+       "extraPerM": 5253
       },
       {
        "id": "aoe-fp",
@@ -1639,36 +1928,34 @@
        "listName": "M1/1TON",
        "listSuffix": " (Flameproof)",
        "tiers": {
-        "6": 350503,
-        "9": 419675,
-        "12": 425299
+        "6": 350736,
+        "9": 419981,
+        "12": 425611
        },
        "partNos": {
-        "6": "AM101TEWHEAS",
-        "9": "AM101TEWHEBS",
-        "12": "AM101TEWHECS"
+        "6": "AM101TEWHEA",
+        "9": "AM101TEWHEB",
+        "12": "AM101TEWHEC"
        },
-       "extraPerM": 1813
+       "extraPerM": 12312
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 27421,
+       "price": 31580,
        "appliesTo": [
         "fix",
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 51043,
+       "price": 51068,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
@@ -1676,14 +1963,13 @@
        "label": "CT brake",
        "price": 8121,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 19798,
+       "price": 19825,
        "appliesTo": [
         "fix"
        ]
@@ -1691,36 +1977,33 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 8765,
+       "price": 8773,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 43391,
+       "price": 43427,
        "appliesTo": [
         "fix"
        ]
       },
       {
        "id": "vfd-6way-aoe",
-       "label": "6-way VFD in LT (all operation)",
-       "price": 32358,
+       "label": "VFD drive for LT (all operation)",
+       "price": 32375,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "ct-limit",
-       "label": "CT limit switch",
+       "label": "CT limit switch (net)",
        "price": 2327,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       }
      ],
@@ -1731,7 +2014,7 @@
      "family": "wire-rope-hoist",
      "series": "M series",
      "model": "M1",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "M1, 2 Ton",
      "specs": [
       [
@@ -1747,8 +2030,7 @@
       "mode": "tiers",
       "tiers": [
        6,
-       9,
-       12
+       9
       ],
       "max": 30
      },
@@ -1759,10 +2041,12 @@
        "listName": "M1/2TON",
        "listSuffix": " (Fixed Type)",
        "tiers": {
-        "6": 114487
+        "6": 114594,
+        "9": 137000
        },
        "partNos": {
-        "6": "AM102TEWHFA"
+        "6": "AM102TEWHFA",
+        "9": "AM102TEWHFB"
        }
       },
       {
@@ -1771,26 +2055,82 @@
        "listName": "M1/2TON",
        "listSuffix": " (All Operation Electric)",
        "tiers": {
-        "6": 163481
+        "6": 163645,
+        "9": 192500
        },
        "partNos": {
-        "6": "AM102TEWHEA"
-       }
-      },
-      {
-       "id": "aoe-fp",
-       "label": "All operation electric, flameproof",
-       "listName": "M1/2TON",
-       "listSuffix": " (Flameproof)",
-       "tiers": {
-        "6": 370693
-       },
-       "partNos": {
-        "6": "AM102TEWHEAS"
+        "6": "AM102TEWHEA",
+        "9": "AM102TEWHEB"
        }
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd-mh",
+       "label": "VFD drive in main hoist",
+       "price": 31580,
+       "appliesTo": [
+        "fix",
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-aoe",
+       "label": "VFD drive in all operations",
+       "price": 51068,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "ct-brake",
+       "label": "CT brake",
+       "price": 8121,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "panel-2-6",
+       "label": "Panel upgrade 2-way to 6-way",
+       "price": 19825,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "panel-4-6",
+       "label": "Panel upgrade 4-way to 6-way",
+       "price": 8773,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-6way-fix",
+       "label": "6-way VFD in LT (fixed type)",
+       "price": 43427,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "vfd-6way-aoe",
+       "label": "VFD drive for LT (all operation)",
+       "price": 32375,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "ct-limit",
+       "label": "CT limit switch (net)",
+       "price": 2327,
+       "appliesTo": [
+        "aoe"
+       ]
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -1798,8 +2138,8 @@
      "family": "wire-rope-hoist",
      "series": "M series",
      "model": "M2",
-     "capacity": 2.0,
-     "name": "M2",
+     "capacity": 2,
+     "name": "M2, 2 Ton",
      "specs": [
       [
        "Capacity",
@@ -1826,16 +2166,16 @@
        "listName": "M2/2TON",
        "listSuffix": " (Fixed Type)",
        "tiers": {
-        "6": 154794,
-        "9": 172004,
-        "12": 177725
+        "6": 154877,
+        "9": 172172,
+        "12": 177893
        },
        "partNos": {
         "6": "AM202TEWHFA",
         "9": "AM202TEWHFB",
         "12": "AM202TEWHFC"
        },
-       "extraPerM": 1313
+       "extraPerM": 6400
       },
       {
        "id": "aoe",
@@ -1843,16 +2183,16 @@
        "listName": "M2/2TON",
        "listSuffix": " (All Operation Electric)",
        "tiers": {
-        "6": 215659,
-        "9": 250033,
-        "12": 253974
+        "6": 215828,
+        "9": 250290,
+        "12": 254231
        },
        "partNos": {
         "6": "AM202TEWHEA",
         "9": "AM202TEWHEB",
         "12": "AM202TEWHEC"
        },
-       "extraPerM": 1313
+       "extraPerM": 6400
       },
       {
        "id": "aoe-fp",
@@ -1860,36 +2200,34 @@
        "listName": "M2/2TON",
        "listSuffix": " (Flameproof)",
        "tiers": {
-        "6": 435013,
-        "9": 524978,
-        "12": 531405
+        "6": 435293,
+        "9": 525351,
+        "12": 531779
        },
        "partNos": {
-        "6": "AM202TEWHEAS",
-        "9": "AM202TEWHEBS",
-        "12": "AM202TEWHECS"
+        "6": "AM202TEWHEA",
+        "9": "AM202TEWHEB",
+        "12": "AM202TEWHEC"
        },
-       "extraPerM": 1313
+       "extraPerM": 16081
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 29854,
+       "price": 35080,
        "appliesTo": [
         "fix",
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 53476,
+       "price": 53501,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
@@ -1897,14 +2235,13 @@
        "label": "CT brake",
        "price": 8121,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 19798,
+       "price": 19825,
        "appliesTo": [
         "fix"
        ]
@@ -1912,36 +2249,33 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 8765,
+       "price": 8773,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 43391,
+       "price": 43427,
        "appliesTo": [
         "fix"
        ]
       },
       {
        "id": "vfd-6way-aoe",
-       "label": "6-way VFD in LT (all operation)",
-       "price": 32358,
+       "label": "VFD drive for LT (all operation)",
+       "price": 32375,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "ct-limit",
-       "label": "CT limit switch",
+       "label": "CT limit switch (net)",
        "price": 2327,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       }
      ],
@@ -1952,7 +2286,7 @@
      "family": "wire-rope-hoist",
      "series": "M series",
      "model": "M2",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "M2, 3 Ton",
      "specs": [
       [
@@ -1980,16 +2314,16 @@
        "listName": "M2/3TON",
        "listSuffix": " (Fixed Type)",
        "tiers": {
-        "6": 158231,
-        "9": 177003,
-        "12": 183798
+        "6": 164325,
+        "9": 181125,
+        "12": 202160
        },
        "partNos": {
         "6": "AM203TEWHFA",
         "9": "AM203TEWHFB",
         "12": "AM203TEWHFC"
        },
-       "extraPerM": 2268
+       "extraPerM": 6600
       },
       {
        "id": "aoe",
@@ -1997,16 +2331,16 @@
        "listName": "M2/3TON",
        "listSuffix": " (All Operation Electric)",
        "tiers": {
-        "6": 222560,
-        "9": 255525,
-        "12": 262327
+        "6": 222735,
+        "9": 255762,
+        "12": 262565
        },
        "partNos": {
         "6": "AM203TEWHEA",
         "9": "AM203TEWHEB",
         "12": "AM203TEWHEC"
        },
-       "extraPerM": 2268
+       "extraPerM": 6600
       },
       {
        "id": "aoe-fp",
@@ -2014,36 +2348,34 @@
        "listName": "M2/3TON",
        "listSuffix": " (Flameproof)",
        "tiers": {
-        "6": 468348,
-        "9": 552631,
-        "12": 559557
+        "6": 468634,
+        "9": 552984,
+        "12": 559910
        },
        "partNos": {
-        "6": "AM203TEWHEAS",
-        "9": "AM203TEWHEBS",
-        "12": "AM203TEWHECS"
+        "6": "AM203TEWHEA",
+        "9": "AM203TEWHEB",
+        "12": "AM203TEWHEC"
        },
-       "extraPerM": 2268
+       "extraPerM": 16212
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 29854,
+       "price": 35080,
        "appliesTo": [
         "fix",
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 53476,
+       "price": 53501,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
@@ -2051,14 +2383,13 @@
        "label": "CT brake",
        "price": 8121,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 19798,
+       "price": 19825,
        "appliesTo": [
         "fix"
        ]
@@ -2066,36 +2397,33 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 8765,
+       "price": 8773,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 43391,
+       "price": 43427,
        "appliesTo": [
         "fix"
        ]
       },
       {
        "id": "vfd-6way-aoe",
-       "label": "6-way VFD in LT (all operation)",
-       "price": 32358,
+       "label": "VFD drive for LT (all operation)",
+       "price": 32375,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "ct-limit",
-       "label": "CT limit switch",
+       "label": "CT limit switch (net)",
        "price": 2327,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       }
      ],
@@ -2106,7 +2434,7 @@
      "family": "wire-rope-hoist",
      "series": "M series",
      "model": "M3",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "M3, 5 Ton",
      "specs": [
       [
@@ -2134,16 +2462,16 @@
        "listName": "M3/5TON",
        "listSuffix": " (Fixed Type)",
        "tiers": {
-        "6": 224897,
-        "9": 244541,
-        "12": 249127
+        "6": 225175,
+        "9": 244882,
+        "12": 249468
        },
        "partNos": {
         "6": "AM305TEWHFA",
         "9": "AM305TEWHFB",
         "12": "AM305TEWHFC"
        },
-       "extraPerM": 8017
+       "extraPerM": 7316
       },
       {
        "id": "aoe",
@@ -2151,16 +2479,16 @@
        "listName": "M3/5TON",
        "listSuffix": " (All Operation Electric)",
        "tiers": {
-        "6": 312050,
-        "9": 331744,
-        "12": 355796
+        "6": 312375,
+        "9": 333473,
+        "12": 356184
        },
        "partNos": {
         "6": "AM305TEWHEA",
         "9": "AM305TEWHEB",
         "12": "AM305TEWHEC"
        },
-       "extraPerM": 8017
+       "extraPerM": 7316
       },
       {
        "id": "aoe-fp",
@@ -2168,36 +2496,34 @@
        "listName": "M3/5TON",
        "listSuffix": " (Flameproof)",
        "tiers": {
-        "6": 629368,
-        "9": 684915,
-        "12": 725231
+        "6": 629917,
+        "9": 685532,
+        "12": 725849
        },
        "partNos": {
-        "6": "AM305TEWHEAS",
-        "9": "AM305TEWHEBS",
-        "12": "AM305TEWHECS"
+        "6": "AM305TEWHEA",
+        "9": "AM305TEWHEB",
+        "12": "AM305TEWHEC"
        },
-       "extraPerM": 8017
+       "extraPerM": 16988
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 33227,
+       "price": 42490,
        "appliesTo": [
         "fix",
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 56442,
+       "price": 60860,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
@@ -2205,14 +2531,13 @@
        "label": "CT brake",
        "price": 8307,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 19805,
+       "price": 19832,
        "appliesTo": [
         "fix"
        ]
@@ -2220,36 +2545,33 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 8765,
+       "price": 8773,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 43510,
+       "price": 43546,
        "appliesTo": [
         "fix"
        ]
       },
       {
        "id": "vfd-6way-aoe",
-       "label": "6-way VFD in LT (all operation)",
-       "price": 32470,
+       "label": "VFD drive for LT (all operation)",
+       "price": 32487,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "ct-limit",
-       "label": "CT limit switch",
+       "label": "CT limit switch (net)",
        "price": 2327,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       }
      ],
@@ -2288,16 +2610,16 @@
        "listName": "M3/7.5TON",
        "listSuffix": " (Fixed Type)",
        "tiers": {
-        "6": 257537,
-        "9": 290438,
-        "12": 303028
+        "6": 258061,
+        "9": 291130,
+        "12": 303739
        },
        "partNos": {
         "6": "AM37.5TEWHFA",
         "9": "AM37.5TEWHFB",
         "12": "AM37.5TEWHFC"
        },
-       "extraPerM": 3952
+       "extraPerM": 10969
       },
       {
        "id": "aoe",
@@ -2305,16 +2627,16 @@
        "listName": "M3/7.5TON",
        "listSuffix": " (All Operation Electric)",
        "tiers": {
-        "6": 346532,
-        "9": 400049,
-        "12": 411904
+        "6": 347103,
+        "9": 400788,
+        "12": 412662
        },
        "partNos": {
         "6": "AM37.5TEWHEA",
         "9": "AM37.5TEWHEB",
         "12": "AM37.5TEWHEC"
        },
-       "extraPerM": 3952
+       "extraPerM": 10969
       },
       {
        "id": "aoe-fp",
@@ -2322,36 +2644,34 @@
        "listName": "M3/7.5TON",
        "listSuffix": " (Flameproof)",
        "tiers": {
-        "6": 702506,
-        "9": 793037,
-        "12": 805295
+        "6": 703308,
+        "9": 794016,
+        "12": 806292
        },
        "partNos": {
-        "6": "AM37.5TEWHEAS",
-        "9": "AM37.5TEWHEBS",
-        "12": "AM37.5TEWHECS"
+        "6": "AM37.5TEWHEA",
+        "9": "AM37.5TEWHEB",
+        "12": "AM37.5TEWHEC"
        },
-       "extraPerM": 3952
+       "extraPerM": 17164
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 35537,
+       "price": 52370,
        "appliesTo": [
         "fix",
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 58758,
+       "price": 70740,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
@@ -2359,14 +2679,13 @@
        "label": "CT brake",
        "price": 8307,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 19805,
+       "price": 19832,
        "appliesTo": [
         "fix"
        ]
@@ -2374,36 +2693,33 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 7495,
+       "price": 9291,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 47842,
+       "price": 47878,
        "appliesTo": [
         "fix"
        ]
       },
       {
        "id": "vfd-6way-aoe",
-       "label": "6-way VFD in LT (all operation)",
-       "price": 35531,
+       "label": "VFD drive for LT (all operation)",
+       "price": 35548,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "ct-limit",
-       "label": "CT limit switch",
+       "label": "CT limit switch (net)",
        "price": 2327,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       }
      ],
@@ -2414,7 +2730,7 @@
      "family": "wire-rope-hoist",
      "series": "M series",
      "model": "M4",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "M4, 10 Ton",
      "specs": [
       [
@@ -2442,16 +2758,16 @@
        "listName": "M4/10TON",
        "listSuffix": " (Fixed Type)",
        "tiers": {
-        "6": 323860,
-        "9": 363860,
-        "12": 377546
+        "6": 323488,
+        "9": 363528,
+        "12": 377360
        },
        "partNos": {
         "6": "AM410TEWHFA",
         "9": "AM410TEWHFB",
         "12": "AM410TEWHFC"
        },
-       "extraPerM": 3442
+       "extraPerM": 12168
       },
       {
        "id": "aoe",
@@ -2459,53 +2775,34 @@
        "listName": "M4/10TON",
        "listSuffix": " (All Operation Electric)",
        "tiers": {
-        "6": 416685,
-        "9": 479020,
-        "12": 489345
+        "6": 416423,
+        "9": 478872,
+        "12": 489332
        },
        "partNos": {
         "6": "AM410TEWHEA",
         "9": "AM410TEWHEB",
         "12": "AM410TEWHEC"
        },
-       "extraPerM": 3442
-      },
-      {
-       "id": "aoe-fp",
-       "label": "All operation electric, flameproof",
-       "listName": "M4/10TON",
-       "listSuffix": " (Flameproof)",
-       "tiers": {
-        "6": 804601,
-        "9": 967554,
-        "12": 976830
-       },
-       "partNos": {
-        "6": "AM410TEWHEAS",
-        "9": "AM410TEWHEBS",
-        "12": "AM410TEWHECS"
-       },
-       "extraPerM": 3442
+       "extraPerM": 12168
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 37555,
+       "price": 56300,
        "appliesTo": [
         "fix",
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 60565,
+       "price": 76570,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
@@ -2513,14 +2810,13 @@
        "label": "CT brake",
        "price": 8307,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 20497,
+       "price": 20525,
        "appliesTo": [
         "fix"
        ]
@@ -2528,36 +2824,33 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 9440,
+       "price": 9449,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 47858,
+       "price": 47894,
        "appliesTo": [
         "fix"
        ]
       },
       {
        "id": "vfd-6way-aoe",
-       "label": "6-way VFD in LT (all operation)",
-       "price": 36801,
+       "label": "VFD drive for LT (all operation)",
+       "price": 36818,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       },
       {
        "id": "ct-limit",
-       "label": "CT limit switch",
+       "label": "CT limit switch (net)",
        "price": 2327,
        "appliesTo": [
-        "aoe",
-        "aoe-fp"
+        "aoe"
        ]
       }
      ],
@@ -2578,16 +2871,138 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "lift": {
+      "mode": "tiers",
+      "tiers": [
+       6,
+       9,
+       12
+      ],
+      "max": 30
+     },
+     "choices": [
+      {
+       "id": "fix",
+       "label": "Fixed type",
+       "listName": "M5/10TON",
+       "listSuffix": " (Fixed Type)",
+       "tiers": {
+        "6": 344960,
+        "9": 378560,
+        "12": 398720
+       },
+       "partNos": {
+        "6": "AM510TEWHFA",
+        "9": "AM510TEWHFB",
+        "12": "AM510TEWHFC"
+       },
+       "extraPerM": 12980
+      },
+      {
+       "id": "aoe",
+       "label": "All operation electric",
+       "listName": "M5/10TON",
+       "listSuffix": " (All Operation Electric)",
+       "tiers": {
+        "6": 426720,
+        "9": 482720,
+        "12": 502880
+       },
+       "partNos": {
+        "6": "AM510TEWHEA",
+        "9": "AM510TEWHEB",
+        "12": "AM510TEWHEC"
+       },
+       "extraPerM": 12980
+      },
+      {
+       "id": "aoe-fp",
+       "label": "All operation electric, flameproof",
+       "listName": "M5/10TON",
+       "listSuffix": " (Flameproof)",
+       "tiers": {
+        "6": 845335,
+        "9": 931582,
+        "12": 1017829
+       },
+       "partNos": {
+        "6": "AM510TEWHEA",
+        "9": "AM510TEWHEB",
+        "12": "AM510TEWHEC"
+       },
+       "extraPerM": 28749
+      }
+     ],
+     "addons": [
+      {
+       "id": "vfd-mh",
+       "label": "VFD drive in main hoist",
+       "price": 56300,
+       "appliesTo": [
+        "fix",
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-aoe",
+       "label": "VFD drive in all operations",
+       "price": 76570,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "ct-brake",
+       "label": "CT brake",
+       "price": 8490,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "panel-2-6",
+       "label": "Panel upgrade 2-way to 6-way",
+       "price": 21243,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "panel-4-6",
+       "label": "Panel upgrade 4-way to 6-way",
+       "price": 9449,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-6way-fix",
+       "label": "6-way VFD in LT (fixed type)",
+       "price": 47894,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "vfd-6way-aoe",
+       "label": "VFD drive for LT (all operation)",
+       "price": 38106,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "ct-limit",
+       "label": "CT limit switch (net)",
+       "price": 2327,
+       "appliesTo": [
+        "aoe"
+       ]
+      }
+     ],
+     "priceOnRequest": false
     },
     {
      "id": "ewrh-m5-15t",
@@ -2604,16 +3019,121 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "lift": {
+      "mode": "tiers",
+      "tiers": [
+       6,
+       9,
+       12
+      ],
+      "max": 30
+     },
+     "choices": [
+      {
+       "id": "fix",
+       "label": "Fixed type",
+       "listName": "M5/15TON",
+       "listSuffix": " (Fixed Type)",
+       "tiers": {
+        "6": 454720,
+        "9": 491680,
+        "12": 514080
+       },
+       "partNos": {
+        "6": "AM515TEWHFA",
+        "9": "AM515TEWHFB",
+        "12": "AM515TEWHFC"
+       },
+       "extraPerM": 14663
+      },
+      {
+       "id": "aoe",
+       "label": "All operation electric",
+       "listName": "M5/15TON",
+       "listSuffix": " (All Operation Electric)",
+       "tiers": {
+        "6": 548800,
+        "9": 607040,
+        "12": 629440
+       },
+       "partNos": {
+        "6": "AM515TEWHEA",
+        "9": "AM515TEWHEB",
+        "12": "AM515TEWHEC"
+       },
+       "extraPerM": 14663
+      }
+     ],
+     "addons": [
+      {
+       "id": "vfd-mh",
+       "label": "VFD drive in main hoist",
+       "price": 70800,
+       "appliesTo": [
+        "fix",
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-aoe",
+       "label": "VFD drive in all operations",
+       "price": 91070,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "ct-brake",
+       "label": "CT brake",
+       "price": 10960,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "panel-2-6",
+       "label": "Panel upgrade 2-way to 6-way",
+       "price": 21243,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "panel-4-6",
+       "label": "Panel upgrade 4-way to 6-way",
+       "price": 9449,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "vfd-6way-fix",
+       "label": "6-way VFD in LT (fixed type)",
+       "price": 47894,
+       "appliesTo": [
+        "fix"
+       ]
+      },
+      {
+       "id": "vfd-6way-aoe",
+       "label": "VFD drive for LT (all operation)",
+       "price": 38106,
+       "appliesTo": [
+        "aoe"
+       ]
+      },
+      {
+       "id": "ct-limit",
+       "label": "CT limit switch (net)",
+       "price": 2327,
+       "appliesTo": [
+        "aoe"
+       ]
+      }
+     ],
+     "priceOnRequest": false
     }
    ]
   },
@@ -2628,7 +3148,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM1A",
-     "capacity": 1.0,
+     "capacity": 1,
      "name": "1 Ton, 6 m/min, model A",
      "specs": [
       [
@@ -2651,11 +3171,22 @@
        "label": "Standard",
        "listName": "AM101TEWM6A",
        "listSuffix": "",
-       "price": 181010,
-       "partNo": "AM101TEWM6A"
+       "partNo": "AM101TEWM6A",
+       "price": 181245
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 31580
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 71551
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2663,7 +3194,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM1A",
-     "capacity": 1.0,
+     "capacity": 1,
      "name": "1 Ton, 9 m/min, model A",
      "specs": [
       [
@@ -2686,11 +3217,22 @@
        "label": "Standard",
        "listName": "AM101TEWM9A",
        "listSuffix": "",
-       "price": 213124,
-       "partNo": "AM101TEWM9A"
+       "partNo": "AM101TEWM9A",
+       "price": 213359
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 35080
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 71551
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2698,7 +3240,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM2A",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "2 Ton, 4.6 m/min, model A",
      "specs": [
       [
@@ -2721,11 +3263,22 @@
        "label": "Standard",
        "listName": "AM202TEWM4.6A",
        "listSuffix": "",
-       "price": 230806,
-       "partNo": "AM202TEWM4.6A"
+       "partNo": "AM202TEWM4.6A",
+       "price": 231041
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 35080
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 71551
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2733,7 +3286,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM2B",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "2 Ton, 4.6 m/min, model B",
      "specs": [
       [
@@ -2756,11 +3309,22 @@
        "label": "Standard",
        "listName": "AM202TEWM4.6B",
        "listSuffix": "",
-       "price": 232284,
-       "partNo": "AM202TEWM4.6B"
+       "partNo": "AM202TEWM4.6B",
+       "price": 232519
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 35080
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 71551
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2768,7 +3332,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM2A",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "2 Ton, 7.5 m/min, model A",
      "specs": [
       [
@@ -2791,11 +3355,22 @@
        "label": "Standard",
        "listName": "AM202TEWM7.5A",
        "listSuffix": "",
-       "price": 267567,
-       "partNo": "AM202TEWM7.5A"
+       "partNo": "AM202TEWM7.5A",
+       "price": 281000
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 42490
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 71551
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2803,7 +3378,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM2B",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "2 Ton, 7.5 m/min, model B",
      "specs": [
       [
@@ -2826,11 +3401,22 @@
        "label": "Standard",
        "listName": "AM202TEWM7.5B",
        "listSuffix": "",
-       "price": 269132,
-       "partNo": "AM202TEWM7.5B"
+       "partNo": "AM202TEWM7.5B",
+       "price": 286600
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 42490
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 71551
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2838,7 +3424,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM3A",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "3 Ton, 5.2 m/min, model A",
      "specs": [
       [
@@ -2861,11 +3447,22 @@
        "label": "Standard",
        "listName": "AM303TEWM5.2A",
        "listSuffix": "",
-       "price": 288658,
-       "partNo": "AM303TEWM5.2A"
+       "partNo": "AM303TEWM5.2A",
+       "price": 288893
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 42490
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2873,7 +3470,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM3B",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "3 Ton, 5.2 m/min, model B",
      "specs": [
       [
@@ -2896,11 +3493,22 @@
        "label": "Standard",
        "listName": "AM303TEWM5.2B",
        "listSuffix": "",
-       "price": 317772,
-       "partNo": "AM303TEWM5.2B"
+       "partNo": "AM303TEWM5.2B",
+       "price": 318007
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 42490
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2908,7 +3516,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM3A",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "3 Ton, 7.5 m/min, model A",
      "specs": [
       [
@@ -2931,11 +3539,22 @@
        "label": "Standard",
        "listName": "AM303TEWM7.5A",
        "listSuffix": "",
-       "price": 316713,
-       "partNo": "AM303TEWM7.5A"
+       "partNo": "AM303TEWM7.5A",
+       "price": 316949
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 52370
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2943,7 +3562,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM3B",
-     "capacity": 3.0,
+     "capacity": 3,
      "name": "3 Ton, 7.5 m/min, model B",
      "specs": [
       [
@@ -2966,11 +3585,22 @@
        "label": "Standard",
        "listName": "AM303TEWM7.5B",
        "listSuffix": "",
-       "price": 325855,
-       "partNo": "AM303TEWM7.5B"
+       "partNo": "AM303TEWM7.5B",
+       "price": 326091
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 52370
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -2978,7 +3608,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5A",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 6.5 m/min, model A",
      "specs": [
       [
@@ -3001,11 +3631,22 @@
        "label": "Standard",
        "listName": "AM405TEWM6.5A",
        "listSuffix": "",
-       "price": 395820,
-       "partNo": "AM405TEWM6.5A"
+       "partNo": "AM405TEWM6.5A",
+       "price": 396058
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3013,7 +3654,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5B",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 6.5 m/min, model B",
      "specs": [
       [
@@ -3036,11 +3677,22 @@
        "label": "Standard",
        "listName": "AM405TEWM6.5B",
        "listSuffix": "",
-       "price": 405755,
-       "partNo": "AM405TEWM6.5B"
+       "partNo": "AM405TEWM6.5B",
+       "price": 495757
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3048,7 +3700,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5C",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 6.5 m/min, model C",
      "specs": [
       [
@@ -3071,11 +3723,22 @@
        "label": "Standard",
        "listName": "AM405TEWM6.5C",
        "listSuffix": "",
-       "price": 447509,
-       "partNo": "AM405TEWM6.5C"
+       "partNo": "AM405TEWM6.5C",
+       "price": 539164
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3083,7 +3746,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5D",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 6.5 m/min, model D",
      "specs": [
       [
@@ -3106,11 +3769,22 @@
        "label": "Standard",
        "listName": "AM405TEWM6.5D",
        "listSuffix": "",
-       "price": 454335,
-       "partNo": "AM405TEWM6.5D"
+       "partNo": "AM405TEWM6.5D",
+       "price": 405993
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3118,7 +3792,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5E",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 6.5 m/min, model E",
      "specs": [
       [
@@ -3141,11 +3815,22 @@
        "label": "Standard",
        "listName": "AM405TEWM6.5E",
        "listSuffix": "",
-       "price": 459203,
-       "partNo": "AM405TEWM6.5E"
+       "partNo": "AM405TEWM6.5E",
+       "price": 459552
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3153,7 +3838,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5F",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 6.5 m/min, model F",
      "specs": [
       [
@@ -3176,11 +3861,22 @@
        "label": "Standard",
        "listName": "AM405TEWM6.5F",
        "listSuffix": "",
-       "price": 463233,
-       "partNo": "AM405TEWM6.5F"
+       "partNo": "AM405TEWM6.5F",
+       "price": 510000
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3188,7 +3884,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5A",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 8 m/min, model A",
      "specs": [
       [
@@ -3211,11 +3907,22 @@
        "label": "Standard",
        "listName": "AM405TEWM8A",
        "listSuffix": "",
-       "price": 495508,
-       "partNo": "AM405TEWM8A"
+       "partNo": "AM405TEWM8A",
+       "price": 508386
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3223,7 +3930,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5B",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 8 m/min, model B",
      "specs": [
       [
@@ -3246,11 +3953,22 @@
        "label": "Standard",
        "listName": "AM405TEWM8B",
        "listSuffix": "",
-       "price": 508137,
-       "partNo": "AM405TEWM8B"
+       "partNo": "AM405TEWM8B",
+       "price": 547806
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3258,7 +3976,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5C",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 8 m/min, model C",
      "specs": [
       [
@@ -3281,11 +3999,22 @@
        "label": "Standard",
        "listName": "AM405TEWM8C",
        "listSuffix": "",
-       "price": 527738,
-       "partNo": "AM405TEWM8C"
+       "partNo": "AM405TEWM8C",
+       "price": 447855
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3293,7 +4022,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5D",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 8 m/min, model D",
      "specs": [
       [
@@ -3316,11 +4045,22 @@
        "label": "Standard",
        "listName": "AM405TEWM8D",
        "listSuffix": "",
-       "price": 536253,
-       "partNo": "AM405TEWM8D"
+       "partNo": "AM405TEWM8D",
+       "price": 527987
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3328,7 +4068,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5E",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 8 m/min, model E",
      "specs": [
       [
@@ -3351,11 +4091,22 @@
        "label": "Standard",
        "listName": "AM405TEWM8E",
        "listSuffix": "",
-       "price": 540176,
-       "partNo": "AM405TEWM8E"
+       "partNo": "AM405TEWM8E",
+       "price": 540528
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3363,7 +4114,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5F",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 8 m/min, model F",
      "specs": [
       [
@@ -3386,11 +4137,22 @@
        "label": "Standard",
        "listName": "AM405TEWM8F",
        "listSuffix": "",
-       "price": 547982,
-       "partNo": "AM405TEWM8F"
+       "partNo": "AM405TEWM8F",
+       "price": 548334
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3398,7 +4160,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5A",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 9.6 m/min, model A",
      "specs": [
       [
@@ -3421,11 +4183,22 @@
        "label": "Standard",
        "listName": "AM405TEWM9.6A",
        "listSuffix": "",
-       "price": 538915,
-       "partNo": "AM405TEWM9.6A"
+       "partNo": "AM405TEWM9.6A",
+       "price": 539164
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3433,7 +4206,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5B",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 9.6 m/min, model B",
      "specs": [
       [
@@ -3456,11 +4229,22 @@
        "label": "Standard",
        "listName": "AM405TEWM9.6B",
        "listSuffix": "",
-       "price": 547558,
-       "partNo": "AM405TEWM9.6B"
+       "partNo": "AM405TEWM9.6B",
+       "price": 547806
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3468,7 +4252,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5C",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 9.6 m/min, model C",
      "specs": [
       [
@@ -3491,11 +4275,22 @@
        "label": "Standard",
        "listName": "AM405TEWM9.6C",
        "listSuffix": "",
-       "price": 566419,
-       "partNo": "AM405TEWM9.6C"
+       "partNo": "AM405TEWM9.6C",
+       "price": 566668
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3503,7 +4298,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5D",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 9.6 m/min, model D",
      "specs": [
       [
@@ -3526,11 +4321,22 @@
        "label": "Standard",
        "listName": "AM405TEWM9.6D",
        "listSuffix": "",
-       "price": 569253,
-       "partNo": "AM405TEWM9.6D"
+       "partNo": "AM405TEWM9.6D",
+       "price": 569502
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3538,7 +4344,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5E",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 9.6 m/min, model E",
      "specs": [
       [
@@ -3561,11 +4367,22 @@
        "label": "Standard",
        "listName": "AM405TEWM9.6E",
        "listSuffix": "",
-       "price": 577159,
-       "partNo": "AM405TEWM9.6E"
+       "partNo": "AM405TEWM9.6E",
+       "price": 577411
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3573,7 +4390,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM5F",
-     "capacity": 5.0,
+     "capacity": 5,
      "name": "5 Ton, 9.6 m/min, model F",
      "specs": [
       [
@@ -3596,11 +4413,22 @@
        "label": "Standard",
        "listName": "AM405TEWM9.6F",
        "listSuffix": "",
-       "price": 623414,
-       "partNo": "AM405TEWM9.6F"
+       "partNo": "AM405TEWM9.6F",
+       "price": 623666
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3631,11 +4459,22 @@
        "label": "Standard",
        "listName": "AM575TEWM4.4A",
        "listSuffix": "",
-       "price": 547218,
-       "partNo": "AM575TEWM4.4A"
+       "partNo": "AM575TEWM4.4A",
+       "price": 547451
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3666,11 +4505,22 @@
        "label": "Standard",
        "listName": "AM575TEWM4.4B",
        "listSuffix": "",
-       "price": 561253,
-       "partNo": "AM575TEWM4.4B"
+       "partNo": "AM575TEWM4.4B",
+       "price": 561485
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3701,11 +4551,22 @@
        "label": "Standard",
        "listName": "AM575TEWM4.4C",
        "listSuffix": "",
-       "price": 590802,
-       "partNo": "AM575TEWM4.4C"
+       "partNo": "AM575TEWM4.4C",
+       "price": 591035
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3736,11 +4597,22 @@
        "label": "Standard",
        "listName": "AM575TEWM4.4D",
        "listSuffix": "",
-       "price": 626873,
-       "partNo": "AM575TEWM4.4D"
+       "partNo": "AM575TEWM4.4D",
+       "price": 627106
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 56300
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3771,11 +4643,22 @@
        "label": "Standard",
        "listName": "AM575TEWM5.5A",
        "listSuffix": "",
-       "price": 613619,
-       "partNo": "AM575TEWM5.5A"
+       "partNo": "AM575TEWM5.5A",
+       "price": 613855
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3806,11 +4689,22 @@
        "label": "Standard",
        "listName": "AM575TEWM5.5B",
        "listSuffix": "",
-       "price": 628088,
-       "partNo": "AM575TEWM5.5B"
+       "partNo": "AM575TEWM5.5B",
+       "price": 628324
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3841,11 +4735,22 @@
        "label": "Standard",
        "listName": "AM575TEWM5.5C",
        "listSuffix": "",
-       "price": 648855,
-       "partNo": "AM575TEWM5.5C"
+       "partNo": "AM575TEWM5.5C",
+       "price": 649091
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3876,11 +4781,22 @@
        "label": "Standard",
        "listName": "AM575TEWM5.5D",
        "listSuffix": "",
-       "price": 694098,
-       "partNo": "AM575TEWM5.5D"
+       "partNo": "AM575TEWM5.5D",
+       "price": 694334
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 74664
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3888,7 +4804,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM10E",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "10 Ton, 4.5 m/min, model E",
      "specs": [
       [
@@ -3911,11 +4827,22 @@
        "label": "Standard",
        "listName": "AM610TEWM4.5E",
        "listSuffix": "",
-       "price": 785937,
-       "partNo": "AM610TEWM4.5E"
+       "partNo": "AM610TEWM4.5E",
+       "price": 895000
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3923,7 +4850,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM10A",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "10 Ton, 4.8 m/min, model A",
      "specs": [
       [
@@ -3946,11 +4873,22 @@
        "label": "Standard",
        "listName": "AM610TEWM4.8A",
        "listSuffix": "",
-       "price": 738929,
-       "partNo": "AM610TEWM4.8A"
+       "partNo": "AM610TEWM4.8A",
+       "price": 739090
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3958,7 +4896,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM10B",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "10 Ton, 4.8 m/min, model B",
      "specs": [
       [
@@ -3981,11 +4919,22 @@
        "label": "Standard",
        "listName": "AM610TEWM4.8B",
        "listSuffix": "",
-       "price": 762010,
-       "partNo": "AM610TEWM4.8B"
+       "partNo": "AM610TEWM4.8B",
+       "price": 762171
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -3993,7 +4942,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM10C",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "10 Ton, 4.8 m/min, model C",
      "specs": [
       [
@@ -4016,11 +4965,22 @@
        "label": "Standard",
        "listName": "AM610TEWM4.8C",
        "listSuffix": "",
-       "price": 818606,
-       "partNo": "AM610TEWM4.8C"
+       "partNo": "AM610TEWM4.8C",
+       "price": 818767
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -4028,7 +4988,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM10D",
-     "capacity": 10.0,
+     "capacity": 10,
      "name": "10 Ton, 4.8 m/min, model D",
      "specs": [
       [
@@ -4051,11 +5011,22 @@
        "label": "Standard",
        "listName": "AM610TEWM4.8D",
        "listSuffix": "",
-       "price": 833854,
-       "partNo": "AM610TEWM4.8D"
+       "partNo": "AM610TEWM4.8D",
+       "price": 834015
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 70800
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -4063,7 +5034,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM15A",
-     "capacity": 15.0,
+     "capacity": 15,
      "name": "15 Ton, 4.5 m/min, model A",
      "specs": [
       [
@@ -4086,11 +5057,22 @@
        "label": "Standard",
        "listName": "AM715TEWM4.5A",
        "listSuffix": "",
-       "price": 972700,
-       "partNo": "AM715TEWM4.5A"
+       "partNo": "AM715TEWM4.5A",
+       "price": 972917
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 100450
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -4098,7 +5080,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM15B",
-     "capacity": 15.0,
+     "capacity": 15,
      "name": "15 Ton, 4.5 m/min, model B",
      "specs": [
       [
@@ -4121,11 +5103,22 @@
        "label": "Standard",
        "listName": "AM715TEWM4.5B",
        "listSuffix": "",
-       "price": 995706,
-       "partNo": "AM715TEWM4.5B"
+       "partNo": "AM715TEWM4.5B",
+       "price": 995923
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 100450
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -4133,7 +5126,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM15C",
-     "capacity": 15.0,
+     "capacity": 15,
      "name": "15 Ton, 4.5 m/min, model C",
      "specs": [
       [
@@ -4156,11 +5149,22 @@
        "label": "Standard",
        "listName": "AM715TEWM4.5C",
        "listSuffix": "",
-       "price": 1219969,
-       "partNo": "AM715TEWM4.5C"
+       "partNo": "AM715TEWM4.5C",
+       "price": 1220186
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 100450
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -4168,7 +5172,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM15D",
-     "capacity": 15.0,
+     "capacity": 15,
      "name": "15 Ton, 4.5 m/min, model D",
      "specs": [
       [
@@ -4191,11 +5195,22 @@
        "label": "Standard",
        "listName": "AM715TEWM4.5D",
        "listSuffix": "",
-       "price": 1226987,
-       "partNo": "AM715TEWM4.5D"
+       "partNo": "AM715TEWM4.5D",
+       "price": 1255200
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 100450
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -4203,7 +5218,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM20A",
-     "capacity": 20.0,
+     "capacity": 20,
      "name": "20 Ton, 4 m/min, model A",
      "specs": [
       [
@@ -4226,11 +5241,22 @@
        "label": "Standard",
        "listName": "AM820TEWM4A",
        "listSuffix": "",
-       "price": 1545546,
-       "partNo": "AM820TEWM4A"
+       "partNo": "AM820TEWM4A",
+       "price": 1545629
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 122400
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
     },
     {
@@ -4238,7 +5264,7 @@
      "family": "electric-winch",
      "series": "Electric winch",
      "model": "EWM20B",
-     "capacity": 20.0,
+     "capacity": 20,
      "name": "20 Ton, 4 m/min, model B",
      "specs": [
       [
@@ -4261,64 +5287,23 @@
        "label": "Standard",
        "listName": "AM820TEWM4B",
        "listSuffix": "",
-       "price": 1727812,
-       "partNo": "AM820TEWM4B"
+       "partNo": "AM820TEWM4B",
+       "price": 1727895
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "vfd",
+       "label": "VFD",
+       "price": 122400
+      },
+      {
+       "id": "sli",
+       "label": "SLI (safe load indicator)",
+       "price": 80892
+      }
+     ],
      "priceOnRequest": false
-    },
-    {
-     "id": "ewm-25t-4.6a",
-     "family": "electric-winch",
-     "series": "Electric winch",
-     "model": "EWM25A",
-     "capacity": 25.0,
-     "name": "25 Ton, 4.6 m/min, model A",
-     "specs": [
-      [
-       "Capacity",
-       "25 Ton"
-      ],
-      [
-       "Series",
-       "Electric winch"
-      ],
-      [
-       "Rope speed",
-       "4.6 m/min"
-      ]
-     ],
-     "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
-    },
-    {
-     "id": "ewm-30t-3a",
-     "family": "electric-winch",
-     "series": "Electric winch",
-     "model": "EWM30A",
-     "capacity": 30.0,
-     "name": "30 Ton, 3 m/min, model A",
-     "specs": [
-      [
-       "Capacity",
-       "30 Ton"
-      ],
-      [
-       "Series",
-       "Electric winch"
-      ],
-      [
-       "Rope speed",
-       "3 m/min"
-      ]
-     ],
-     "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
     }
    ]
   },
@@ -4332,9 +5317,9 @@
      "id": "worm-0.5t",
      "family": "manual-winch",
      "series": "Worm gear winch",
-     "model": "HWF 0.5T",
+     "model": "HWF1",
      "capacity": 0.5,
-     "name": "HWF 0.5T",
+     "name": "HWF1, 0.5 Ton",
      "specs": [
       [
        "Capacity",
@@ -4349,23 +5334,29 @@
      "choices": [
       {
        "id": "hwf",
-       "label": "HWF (standard)",
-       "listName": "HWF/0.5TON",
+       "label": "Without wire rope and hook",
+       "listName": "HWF1",
        "listSuffix": "",
-       "price": 5214,
-       "partNo": "AM0.5THWF"
+       "partNo": "AM0.5THWF",
+       "price": 5230
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 322
+      }
+     ],
      "priceOnRequest": false
     },
     {
      "id": "hcw-1t",
      "family": "manual-winch",
      "series": "Manual crab winch",
-     "model": "HCW 1T",
-     "capacity": 1.0,
-     "name": "HCW 1T",
+     "model": "HCW1",
+     "capacity": 1,
+     "name": "HCW1, 1 Ton",
      "specs": [
       [
        "Capacity",
@@ -4377,17 +5368,32 @@
       ]
      ],
      "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "listName": "HCW1",
+       "listSuffix": "",
+       "partNo": "AM101THCW",
+       "price": 26675
+      }
+     ],
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 403
+      }
+     ],
+     "priceOnRequest": false
     },
     {
      "id": "worm-1t",
      "family": "manual-winch",
      "series": "Worm gear winch",
-     "model": "HWF 1T",
-     "capacity": 1.0,
-     "name": "HWF 1T",
+     "model": "HWF2",
+     "capacity": 1,
+     "name": "HWF2, 1 Ton",
      "specs": [
       [
        "Capacity",
@@ -4402,23 +5408,29 @@
      "choices": [
       {
        "id": "hwf",
-       "label": "HWF (standard)",
-       "listName": "HWF/1TON",
+       "label": "Without wire rope and hook",
+       "listName": "HWF2",
        "listSuffix": "",
-       "price": 6768,
-       "partNo": "AM001THWF"
+       "partNo": "AM001THWF",
+       "price": 6775
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 403
+      }
+     ],
      "priceOnRequest": false
     },
     {
      "id": "worm-1.5t",
      "family": "manual-winch",
      "series": "Worm gear winch",
-     "model": "HWF 1.5T",
+     "model": "HWF3",
      "capacity": 1.5,
-     "name": "HWF 1.5T",
+     "name": "HWF3, 1.5 Ton",
      "specs": [
       [
        "Capacity",
@@ -4433,23 +5445,29 @@
      "choices": [
       {
        "id": "hwf",
-       "label": "HWF (standard)",
-       "listName": "HWF/1.5TON",
+       "label": "Without wire rope and hook",
+       "listName": "HWF3",
        "listSuffix": "",
-       "price": 9415,
-       "partNo": "AM01.5THWF"
+       "partNo": "AM01.5THWF",
+       "price": 9424
       }
      ],
-     "addons": [],
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 529
+      }
+     ],
      "priceOnRequest": false
     },
     {
      "id": "hcw-2t",
      "family": "manual-winch",
      "series": "Manual crab winch",
-     "model": "HCW 2T",
-     "capacity": 2.0,
-     "name": "HCW 2T",
+     "model": "HCW2",
+     "capacity": 2,
+     "name": "HCW2, 2 Ton",
      "specs": [
       [
        "Capacity",
@@ -4461,39 +5479,32 @@
       ]
      ],
      "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
-    },
-    {
-     "id": "kcw-2t",
-     "family": "manual-winch",
-     "series": "Crab winch",
-     "model": "KCW 2T",
-     "capacity": 2.0,
-     "name": "KCW 2T",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Series",
-       "Crab winch"
-      ]
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "listName": "HCW2",
+       "listSuffix": "",
+       "partNo": "AM202THCW",
+       "price": 35610
+      }
      ],
-     "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 529
+      }
+     ],
+     "priceOnRequest": false
     },
     {
      "id": "hcw-3t",
      "family": "manual-winch",
      "series": "Manual crab winch",
-     "model": "HCW 3T",
-     "capacity": 3.0,
-     "name": "HCW 3T",
+     "model": "HCW3",
+     "capacity": 3,
+     "name": "HCW3, 3 Ton",
      "specs": [
       [
        "Capacity",
@@ -4505,61 +5516,32 @@
       ]
      ],
      "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
-    },
-    {
-     "id": "kcw-3t",
-     "family": "manual-winch",
-     "series": "Crab winch",
-     "model": "KCW 3T",
-     "capacity": 3.0,
-     "name": "KCW 3T",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Series",
-       "Crab winch"
-      ]
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "listName": "HCW3",
+       "listSuffix": "",
+       "partNo": "AM303THCW",
+       "price": 60860
+      }
      ],
-     "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
-    },
-    {
-     "id": "kcw-4t",
-     "family": "manual-winch",
-     "series": "Crab winch",
-     "model": "KCW 4T",
-     "capacity": 4.0,
-     "name": "KCW 4T",
-     "specs": [
-      [
-       "Capacity",
-       "4 Ton"
-      ],
-      [
-       "Series",
-       "Crab winch"
-      ]
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 1035
+      }
      ],
-     "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
+     "priceOnRequest": false
     },
     {
      "id": "hcw-5t",
      "family": "manual-winch",
      "series": "Manual crab winch",
-     "model": "HCW 5T",
-     "capacity": 5.0,
-     "name": "HCW 5T",
+     "model": "HCW4",
+     "capacity": 5,
+     "name": "HCW4, 5 Ton",
      "specs": [
       [
        "Capacity",
@@ -4571,17 +5553,32 @@
       ]
      ],
      "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "listName": "HCW4",
+       "listSuffix": "",
+       "partNo": "AM405THCW",
+       "price": 114885
+      }
+     ],
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 1380
+      }
+     ],
+     "priceOnRequest": false
     },
     {
      "id": "hcw-10t",
      "family": "manual-winch",
      "series": "Manual crab winch",
-     "model": "HCW 10T",
-     "capacity": 10.0,
-     "name": "HCW 10T",
+     "model": "HCW5",
+     "capacity": 10,
+     "name": "HCW5, 10 Ton",
      "specs": [
       [
        "Capacity",
@@ -4593,17 +5590,32 @@
       ]
      ],
      "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "listName": "HCW5",
+       "listSuffix": "",
+       "partNo": "AM510THCW",
+       "price": 211710
+      }
+     ],
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 4025
+      }
+     ],
+     "priceOnRequest": false
     },
     {
      "id": "hcw-15t",
      "family": "manual-winch",
      "series": "Manual crab winch",
-     "model": "HCW 15T",
-     "capacity": 15.0,
-     "name": "HCW 15T",
+     "model": "HCW6",
+     "capacity": 15,
+     "name": "HCW6, 15 Ton",
      "specs": [
       [
        "Capacity",
@@ -4615,31 +5627,24 @@
       ]
      ],
      "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
-    },
-    {
-     "id": "hcw-20t",
-     "family": "manual-winch",
-     "series": "Manual crab winch",
-     "model": "HCW 20T",
-     "capacity": 20.0,
-     "name": "HCW 20T",
-     "specs": [
-      [
-       "Capacity",
-       "20 Ton"
-      ],
-      [
-       "Series",
-       "Manual crab winch"
-      ]
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "listName": "HCW6",
+       "listSuffix": "",
+       "partNo": "AM615THCW",
+       "price": 321931
+      }
      ],
-     "lift": null,
-     "choices": [],
-     "addons": [],
-     "priceOnRequest": true
+     "addons": [
+      {
+       "id": "eye-hook",
+       "label": "Eye hook with bulldog clamp",
+       "price": 6325
+      }
+     ],
+     "priceOnRequest": false
     }
    ]
   },
@@ -4654,7 +5659,7 @@
      "family": "hydraulics",
      "series": "Hydraulic mobile floor crane",
      "model": "HJC1",
-     "capacity": 1.0,
+     "capacity": 1,
      "name": "HJC1",
      "specs": [
       [
@@ -4673,8 +5678,8 @@
        "label": "With nylon wheel",
        "listName": "HJC/1TON",
        "listSuffix": "",
-       "price": 46327,
-       "partNo": "AM101THJC"
+       "partNo": "AM101THJC",
+       "price": 45833
       }
      ],
      "addons": [],
@@ -4685,8 +5690,8 @@
      "family": "hydraulics",
      "series": "Hydraulic scissor table",
      "model": "HST/HDS 1T",
-     "capacity": 1.0,
-     "name": "HST/HDS 1T",
+     "capacity": 1,
+     "name": "HST/HDS 1T, 1 Ton",
      "specs": [
       [
        "Capacity",
@@ -4701,19 +5706,19 @@
      "choices": [
       {
        "id": "hst",
-       "label": "Single scissor",
+       "label": "Single scissor with nylon wheel",
        "listName": "HST/1TON",
        "listSuffix": "",
-       "price": 52734,
-       "partNo": "AM101THST"
+       "partNo": "AM101THST",
+       "price": 52320
       },
       {
        "id": "hds",
-       "label": "Double scissor",
+       "label": "Double scissor with nylon wheel",
        "listName": "HDS/1TON",
        "listSuffix": "",
-       "price": 58052,
-       "partNo": "AM101THDS"
+       "partNo": "AM101THDS",
+       "price": 57639
       }
      ],
      "addons": [],
@@ -4725,7 +5730,7 @@
      "series": "Hydraulic scissor table",
      "model": "HST/HDS 1.5T",
      "capacity": 1.5,
-     "name": "HST/HDS 1.5T",
+     "name": "HST/HDS 1.5T, 1.5 Ton",
      "specs": [
       [
        "Capacity",
@@ -4740,19 +5745,19 @@
      "choices": [
       {
        "id": "hst",
-       "label": "Single scissor",
+       "label": "Single scissor with nylon wheel",
        "listName": "HST/1.5TON",
        "listSuffix": "",
-       "price": 59628,
-       "partNo": "AM1.5THST"
+       "partNo": "AM1.5THST",
+       "price": 59183
       },
       {
        "id": "hds",
-       "label": "Double scissor",
+       "label": "Double scissor with nylon wheel",
        "listName": "HDS/1.5TON",
        "listSuffix": "",
-       "price": 67451,
-       "partNo": "AM1.5THDS"
+       "partNo": "AM1.5THDS",
+       "price": 67006
       }
      ],
      "addons": [],
@@ -4763,7 +5768,7 @@
      "family": "hydraulics",
      "series": "Hydraulic mobile floor crane",
      "model": "HJC2",
-     "capacity": 2.0,
+     "capacity": 2,
      "name": "HJC2",
      "specs": [
       [
@@ -4782,8 +5787,8 @@
        "label": "With nylon wheel",
        "listName": "HJC/2TON",
        "listSuffix": "",
-       "price": 55235,
-       "partNo": "AM102THJC"
+       "partNo": "AM102THJC",
+       "price": 54979
       }
      ],
      "addons": [],
@@ -4798,1894 +5803,276 @@
    "icon": "gantry",
    "items": [
     {
-     "id": "gantry-ea1s1h1",
+     "id": "gantry-ea1",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S1H1",
+     "series": "Adjustable height",
+     "model": "EA1",
      "capacity": 1,
-     "name": "EA1S1H1, 1 Ton",
+     "name": "EA1, 1 Ton",
      "specs": [
       [
        "Capacity",
        "1 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "3100 mm"
+       "Series",
+       "Adjustable height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Span 3500 mm, height 3000 to 5000 mm, nylon wheel",
+       "listName": "EA1",
+       "listSuffix": "",
+       "partNo": "AM101TEA1",
+       "price": 132438
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
     },
     {
-     "id": "gantry-ea1s1h2",
+     "id": "gantry-ef1",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S1H2",
+     "series": "Fixed height",
+     "model": "EF1",
      "capacity": 1,
-     "name": "EA1S1H2, 1 Ton",
+     "name": "EF1, 1 Ton",
      "specs": [
       [
        "Capacity",
        "1 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "4200 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea1s1h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S1H3",
-     "capacity": 1,
-     "name": "EA1S1H3, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "5200 mm"
-      ]
+     "choices": [
+      {
+       "id": "s1",
+       "label": "Span 3000 mm, height under beam 3000 mm, nylon wheel",
+       "listName": "EF1",
+       "listSuffix": "",
+       "partNo": "AM101TEF1S1",
+       "price": 67596
+      },
+      {
+       "id": "s2",
+       "label": "Span 3500 mm, height under beam 4500 mm, nylon wheel",
+       "listName": "EF1",
+       "listSuffix": "",
+       "partNo": "AM101TEF1S2",
+       "price": 104736
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false
     },
     {
-     "id": "gantry-ea1s2h1",
+     "id": "gantry-ea2",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S2H1",
-     "capacity": 1,
-     "name": "EA1S2H1, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "3100 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea1s2h2",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S2H2",
-     "capacity": 1,
-     "name": "EA1S2H2, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "4200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea1s2h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S2H3",
-     "capacity": 1,
-     "name": "EA1S2H3, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "5200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea1s3h1",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S3H1",
-     "capacity": 1,
-     "name": "EA1S3H1, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "3100 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea1s3h2",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S3H2",
-     "capacity": 1,
-     "name": "EA1S3H2, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "4200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea1s3h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA1S3H3",
-     "capacity": 1,
-     "name": "EA1S3H3, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "5200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s1h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S1H1",
-     "capacity": 1,
-     "name": "EF1S1H1, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s1h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S1H2",
-     "capacity": 1,
-     "name": "EF1S1H2, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s1h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S1H3",
-     "capacity": 1,
-     "name": "EF1S1H3, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s1h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S1H4",
-     "capacity": 1,
-     "name": "EF1S1H4, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s2h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S2H1",
-     "capacity": 1,
-     "name": "EF1S2H1, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s2h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S2H2",
-     "capacity": 1,
-     "name": "EF1S2H2, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s2h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S2H3",
-     "capacity": 1,
-     "name": "EF1S2H3, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s2h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S2H4",
-     "capacity": 1,
-     "name": "EF1S2H4, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s3h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S3H1",
-     "capacity": 1,
-     "name": "EF1S3H1, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s3h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S3H2",
-     "capacity": 1,
-     "name": "EF1S3H2, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s3h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S3H3",
-     "capacity": 1,
-     "name": "EF1S3H3, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef1s3h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF1S3H4",
-     "capacity": 1,
-     "name": "EF1S3H4, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea2s1h1",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S1H1",
+     "series": "Adjustable height",
+     "model": "EA2",
      "capacity": 2,
-     "name": "EA2S1H1, 2 Ton",
+     "name": "EA2, 2 Ton",
      "specs": [
       [
        "Capacity",
        "2 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "3100 mm"
+       "Series",
+       "Adjustable height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Span 3500 mm, height 3000 to 5000 mm, nylon wheel",
+       "listName": "EA2",
+       "listSuffix": "",
+       "partNo": "AM202TEA2",
+       "price": 165918
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
     },
     {
-     "id": "gantry-ea2s1h2",
+     "id": "gantry-ef2",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S1H2",
+     "series": "Fixed height",
+     "model": "EF2",
      "capacity": 2,
-     "name": "EA2S1H2, 2 Ton",
+     "name": "EF2, 2 Ton",
      "specs": [
       [
        "Capacity",
        "2 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "4200 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea2s1h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S1H3",
-     "capacity": 2,
-     "name": "EA2S1H3, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "5200 mm"
-      ]
+     "choices": [
+      {
+       "id": "s1",
+       "label": "Span 3000 mm, height under beam 3000 mm, nylon wheel",
+       "listName": "EF2",
+       "listSuffix": "",
+       "partNo": "AM202TEF2S1",
+       "price": 75882
+      },
+      {
+       "id": "s2",
+       "label": "Span 3500 mm, height under beam 4500 mm, nylon wheel",
+       "listName": "EF2",
+       "listSuffix": "",
+       "partNo": "AM202TEF2S2",
+       "price": 114960
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false
     },
     {
-     "id": "gantry-ea2s2h1",
+     "id": "gantry-ea3",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S2H1",
-     "capacity": 2,
-     "name": "EA2S2H1, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "3100 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea2s2h2",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S2H2",
-     "capacity": 2,
-     "name": "EA2S2H2, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "4200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea2s2h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S2H3",
-     "capacity": 2,
-     "name": "EA2S2H3, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "5200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea2s3h1",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S3H1",
-     "capacity": 2,
-     "name": "EA2S3H1, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "3100 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea2s3h2",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S3H2",
-     "capacity": 2,
-     "name": "EA2S3H2, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "4200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea2s3h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA2S3H3",
-     "capacity": 2,
-     "name": "EA2S3H3, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "5200 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s1h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S1H1",
-     "capacity": 2,
-     "name": "EF2S1H1, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s1h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S1H2",
-     "capacity": 2,
-     "name": "EF2S1H2, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s1h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S1H3",
-     "capacity": 2,
-     "name": "EF2S1H3, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s1h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S1H4",
-     "capacity": 2,
-     "name": "EF2S1H4, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s2h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S2H1",
-     "capacity": 2,
-     "name": "EF2S2H1, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s2h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S2H2",
-     "capacity": 2,
-     "name": "EF2S2H2, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s2h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S2H3",
-     "capacity": 2,
-     "name": "EF2S2H3, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s2h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S2H4",
-     "capacity": 2,
-     "name": "EF2S2H4, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s3h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S3H1",
-     "capacity": 2,
-     "name": "EF2S3H1, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s3h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S3H2",
-     "capacity": 2,
-     "name": "EF2S3H2, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s3h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S3H3",
-     "capacity": 2,
-     "name": "EF2S3H3, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef2s3h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF2S3H4",
-     "capacity": 2,
-     "name": "EF2S3H4, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea3s1h1",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S1H1",
+     "series": "Adjustable height",
+     "model": "EA3",
      "capacity": 3,
-     "name": "EA3S1H1, 3 Ton",
+     "name": "EA3, 3 Ton",
      "specs": [
       [
        "Capacity",
        "3 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "3650 mm"
+       "Series",
+       "Adjustable height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Span 3500 mm, height 4000 to 5000 mm, nylon wheel",
+       "listName": "EA3",
+       "listSuffix": "",
+       "partNo": "AM303TEA3",
+       "price": 196998
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
     },
     {
-     "id": "gantry-ea3s1h2",
+     "id": "gantry-ef3",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S1H2",
+     "series": "Fixed height",
+     "model": "EF3",
      "capacity": 3,
-     "name": "EA3S1H2, 3 Ton",
+     "name": "EF3, 3 Ton",
      "specs": [
       [
        "Capacity",
        "3 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "4750 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "s1",
+       "label": "Span 3000 mm, height under beam 3000 mm, nylon wheel",
+       "listName": "EF3",
+       "listSuffix": "",
+       "partNo": "AM303TEF3S1",
+       "price": 100026
+      },
+      {
+       "id": "s2",
+       "label": "Span 3500 mm, height under beam 4500 mm, nylon wheel",
+       "listName": "EF3",
+       "listSuffix": "",
+       "partNo": "AM303TEF3S2",
+       "price": 155844
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
     },
     {
-     "id": "gantry-ea3s1h3",
+     "id": "gantry-ea4",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S1H3",
-     "capacity": 3,
-     "name": "EA3S1H3, 3 Ton",
+     "series": "Adjustable height",
+     "model": "EA4",
+     "capacity": 5,
+     "name": "EA4, 5 Ton",
      "specs": [
       [
        "Capacity",
-       "3 Ton"
+       "5 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "5750 mm"
+       "Series",
+       "Adjustable height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Span 3500 mm, height 4000 to 6000 mm, nylon wheel",
+       "listName": "EA4",
+       "listSuffix": "",
+       "partNo": "AM405TEA4",
+       "price": 272400
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
     },
     {
-     "id": "gantry-ea3s2h1",
+     "id": "gantry-ef4",
      "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S2H1",
-     "capacity": 3,
-     "name": "EA3S2H1, 3 Ton",
+     "series": "Fixed height",
+     "model": "EF4",
+     "capacity": 5,
+     "name": "EF4, 5 Ton",
      "specs": [
       [
        "Capacity",
-       "3 Ton"
+       "5 Ton"
       ],
       [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "3650 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea3s2h2",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S2H2",
-     "capacity": 3,
-     "name": "EA3S2H2, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "4750 mm"
-      ]
+     "choices": [
+      {
+       "id": "s1",
+       "label": "Span 3500 mm, height under beam 5500 mm, nylon wheel",
+       "listName": "EF4",
+       "listSuffix": "",
+       "partNo": "AM405TEF4S1",
+       "price": 219282
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea3s2h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S2H3",
-     "capacity": 3,
-     "name": "EA3S2H3, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "5750 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea3s3h1",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S3H1",
-     "capacity": 3,
-     "name": "EA3S3H1, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "3650 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea3s3h2",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S3H2",
-     "capacity": 3,
-     "name": "EA3S3H2, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "4750 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ea3s3h3",
-     "family": "gantry-crane",
-     "series": "Adjustable Height",
-     "model": "EA3S3H3",
-     "capacity": 3,
-     "name": "EA3S3H3, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Adjustable Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "5750 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s1h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S1H1",
-     "capacity": 3,
-     "name": "EF3S1H1, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s1h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S1H2",
-     "capacity": 3,
-     "name": "EF3S1H2, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s1h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S1H3",
-     "capacity": 3,
-     "name": "EF3S1H3, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s1h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S1H4",
-     "capacity": 3,
-     "name": "EF3S1H4, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "3000 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s2h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S2H1",
-     "capacity": 3,
-     "name": "EF3S2H1, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s2h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S2H2",
-     "capacity": 3,
-     "name": "EF3S2H2, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s2h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S2H3",
-     "capacity": 3,
-     "name": "EF3S2H3, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s2h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S2H4",
-     "capacity": 3,
-     "name": "EF3S2H4, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "4500 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s3h1",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S3H1",
-     "capacity": 3,
-     "name": "EF3S3H1, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "2300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s3h2",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S3H2",
-     "capacity": 3,
-     "name": "EF3S3H2, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "3300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s3h3",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S3H3",
-     "capacity": 3,
-     "name": "EF3S3H3, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "4300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "gantry-ef3s3h4",
-     "family": "gantry-crane",
-     "series": "Fixed Height",
-     "model": "EF3S3H4",
-     "capacity": 3,
-     "name": "EF3S3H4, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Fixed Height"
-      ],
-      [
-       "Clear span",
-       "6000 mm"
-      ],
-      [
-       "Under beam height",
-       "5300 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false
     }
    ]
   },
@@ -6696,290 +6083,184 @@
    "icon": "tripod",
    "items": [
     {
-     "id": "tripod-st1a",
+     "id": "tripod-tf01",
      "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST1A",
+     "series": "Fixed height",
+     "model": "TF01",
      "capacity": 1,
-     "name": "ST1A, 1 Ton",
+     "name": "TF01, 1 Ton",
      "specs": [
       [
        "Capacity",
        "1 Ton"
       ],
       [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "2800 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "tripod-st1b",
-     "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST1B",
-     "capacity": 1,
-     "name": "ST1B, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "4700 mm"
-      ]
+     "choices": [
+      {
+       "id": "h1",
+       "label": "Total height 2800 mm, eye height 2600 mm, base PCD 1600 mm",
+       "listName": "TF01",
+       "listSuffix": "",
+       "partNo": "AM101TTFH1",
+       "price": 12282
+      },
+      {
+       "id": "h2",
+       "label": "Total height 4700 mm, eye height 4500 mm, base PCD 2100 mm",
+       "listName": "TF01",
+       "listSuffix": "",
+       "partNo": "AM101TTFH2",
+       "price": 18681
+      },
+      {
+       "id": "h3",
+       "label": "Total height 5500 mm, eye height 5300 mm, base PCD 3500 mm",
+       "listName": "TF01",
+       "listSuffix": "",
+       "partNo": "AM101TTFH3",
+       "price": 19309
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false
     },
     {
-     "id": "tripod-st1c",
+     "id": "tripod-tf02",
      "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST1C",
-     "capacity": 1,
-     "name": "ST1C, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "5500 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "tripod-st2a",
-     "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST2A",
+     "series": "Fixed height",
+     "model": "TF02",
      "capacity": 2,
-     "name": "ST2A, 2 Ton",
+     "name": "TF02, 2 Ton",
      "specs": [
       [
        "Capacity",
        "2 Ton"
       ],
       [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "2850 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "tripod-st2b",
-     "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST2B",
-     "capacity": 2,
-     "name": "ST2B, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "4750 mm"
-      ]
+     "choices": [
+      {
+       "id": "h1",
+       "label": "Total height 2850 mm, eye height 2600 mm, base PCD 1600 mm",
+       "listName": "TF02",
+       "listSuffix": "",
+       "partNo": "AM202TTFH1",
+       "price": 15691
+      },
+      {
+       "id": "h2",
+       "label": "Total height 4750 mm, eye height 4500 mm, base PCD 2200 mm",
+       "listName": "TF02",
+       "listSuffix": "",
+       "partNo": "AM202TTFH2",
+       "price": 23478
+      },
+      {
+       "id": "h3",
+       "label": "Total height 5550 mm, eye height 5300 mm, base PCD 3500 mm",
+       "listName": "TF02",
+       "listSuffix": "",
+       "partNo": "AM202TTFH3",
+       "price": 24372
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false
     },
     {
-     "id": "tripod-st2c",
+     "id": "tripod-tf03",
      "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST2C",
-     "capacity": 2,
-     "name": "ST2C, 2 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "5550 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "tripod-st3a",
-     "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST3A",
+     "series": "Fixed height",
+     "model": "TF03",
      "capacity": 3,
-     "name": "ST3A, 3 Ton",
+     "name": "TF03, 3 Ton",
      "specs": [
       [
        "Capacity",
        "3 Ton"
       ],
       [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "2850 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "tripod-st3b",
-     "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST3B",
-     "capacity": 3,
-     "name": "ST3B, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "4750 mm"
-      ]
+     "choices": [
+      {
+       "id": "h1",
+       "label": "Total height 2850 mm, eye height 2600 mm, base PCD 1600 mm",
+       "listName": "TF03",
+       "listSuffix": "",
+       "partNo": "AM303TTFH1",
+       "price": 22088
+      },
+      {
+       "id": "h2",
+       "label": "Total height 4750 mm, eye height 4500 mm, base PCD 2200 mm",
+       "listName": "TF03",
+       "listSuffix": "",
+       "partNo": "AM303TTFH2",
+       "price": 31859
+      },
+      {
+       "id": "h3",
+       "label": "Total height 5550 mm, eye height 5300 mm, base PCD 3500 mm",
+       "listName": "TF03",
+       "listSuffix": "",
+       "partNo": "AM303TTFH3",
+       "price": 33268
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false
     },
     {
-     "id": "tripod-st3c",
+     "id": "tripod-tf04",
      "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST3C",
-     "capacity": 3,
-     "name": "ST3C, 3 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "3 Ton"
-      ],
-      [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "5550 mm"
-      ]
-     ],
-     "choices": [],
-     "addons": [],
-     "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "tripod-st5a",
-     "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST5A",
+     "series": "Fixed height",
+     "model": "TF04",
      "capacity": 5,
-     "name": "ST5A, 5 Ton",
+     "name": "TF04, 5 Ton",
      "specs": [
       [
        "Capacity",
        "5 Ton"
       ],
       [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "4800 mm"
+       "Series",
+       "Fixed height"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "tripod-st5b",
-     "family": "tripod",
-     "series": "Chain Pulley Stand",
-     "model": "ST5B",
-     "capacity": 5,
-     "name": "ST5B, 5 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "5 Ton"
-      ],
-      [
-       "Type",
-       "Chain Pulley Stand"
-      ],
-      [
-       "Total height",
-       "5600 mm"
-      ]
+     "choices": [
+      {
+       "id": "h1",
+       "label": "Total height 4800 mm, eye height 4500 mm, base PCD 2200 mm",
+       "listName": "TF04",
+       "listSuffix": "",
+       "partNo": "AM405TTFH1",
+       "price": 46279
+      },
+      {
+       "id": "h2",
+       "label": "Total height 5600 mm, eye height 5300 mm, base PCD 3500 mm",
+       "listName": "TF04",
+       "listSuffix": "",
+       "partNo": "AM405TTFH2",
+       "price": 48588
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false
     }
    ]
   },
@@ -6990,99 +6271,118 @@
    "icon": "pallet",
    "items": [
     {
-     "id": "pallet-hpt1.5a",
+     "id": "pallet-1.5t",
      "family": "pallet-truck",
-     "series": "Pallet Truck",
-     "model": "HPT1.5A",
+     "series": "Pallet truck",
+     "model": "HPT1.5",
      "capacity": 1.5,
-     "name": "HPT1.5A, 1.5 Ton",
+     "name": "Pallet truck, 1.5 Ton",
      "specs": [
       [
        "Capacity",
        "1.5 Ton"
       ],
       [
-       "Fork outside width",
-       "550 mm"
+       "Series",
+       "Pallet truck"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
-    },
-    {
-     "id": "pallet-hpt1.5b",
-     "family": "pallet-truck",
-     "series": "Pallet Truck",
-     "model": "HPT1.5B",
-     "capacity": 1.5,
-     "name": "HPT1.5B, 1.5 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1.5 Ton"
-      ],
-      [
-       "Fork outside width",
-       "685 mm"
-      ]
+     "choices": [
+      {
+       "id": "w550",
+       "label": "Nylon wheel, fork width 550 mm",
+       "listName": "HPT/1.5TON",
+       "listSuffix": "",
+       "price": 14500
+      },
+      {
+       "id": "w685",
+       "label": "Nylon wheel, fork width 685 mm",
+       "listName": "HPT/1.5TON",
+       "listSuffix": "",
+       "price": 15000
+      }
      ],
-     "choices": [],
      "addons": [],
-     "lift": null,
-     "priceOnRequest": true
+     "priceOnRequest": false,
+     "netPrice": true
     },
     {
-     "id": "pallet-hpt2.5a",
+     "id": "pallet-2.5t",
      "family": "pallet-truck",
-     "series": "Pallet Truck",
-     "model": "HPT2.5A",
+     "series": "Pallet truck",
+     "model": "HPT2.5",
      "capacity": 2.5,
-     "name": "HPT2.5A, 2.5 Ton",
+     "name": "Pallet truck, 2.5 Ton",
      "specs": [
       [
        "Capacity",
        "2.5 Ton"
       ],
       [
-       "Fork outside width",
-       "550 mm"
+       "Series",
+       "Pallet truck"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "w550",
+       "label": "Nylon wheel, fork width 550 mm",
+       "listName": "HPT/2.5TON",
+       "listSuffix": "",
+       "price": 15500
+      },
+      {
+       "id": "w685",
+       "label": "Nylon wheel, fork width 685 mm",
+       "listName": "HPT/2.5TON",
+       "listSuffix": "",
+       "price": 16000
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false,
+     "netPrice": true
     },
     {
-     "id": "pallet-hpt2.5b",
+     "id": "pallet-4t",
      "family": "pallet-truck",
-     "series": "Pallet Truck",
-     "model": "HPT2.5B",
-     "capacity": 2.5,
-     "name": "HPT2.5B, 2.5 Ton",
+     "series": "Pallet truck",
+     "model": "HPT4",
+     "capacity": 4,
+     "name": "Pallet truck, 4 Ton",
      "specs": [
       [
        "Capacity",
-       "2.5 Ton"
+       "4 Ton"
       ],
       [
-       "Fork outside width",
-       "685 mm"
+       "Series",
+       "Pallet truck"
       ]
      ],
-     "choices": [],
-     "addons": [],
      "lift": null,
-     "priceOnRequest": true
+     "choices": [
+      {
+       "id": "w0",
+       "label": "Nylon wheel",
+       "listName": "HPT/4TON",
+       "listSuffix": "",
+       "price": 42000
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false,
+     "netPrice": true
     }
    ]
   }
  ],
  "warnings": [
-  "LP row 178: marked 'No Price list' (25 Ton electric winch)",
-  "LP row 179: marked 'No Price list' (30 Ton electric winch)",
-  "M1, 2 Ton: LP has no extra/metre price for this machine"
+  "Price list: spark proof trolley GBT1 6 Mtr is printed as 22515; the other columns suggest about 22716. Printed value used.",
+  "Price list: several 5 Ton electric winch prices do not rise with winding capacity (e.g. 6.5D is below 6.5C). Please confirm.",
+  "Price list: hydraulic pallet truck part numbers are not clearly mapped to sizes, so none are shown."
  ]
 }

@@ -141,6 +141,14 @@ test("shipping is a typed amount, separate from packing, and GST applies to it",
   assert.doesNotMatch(printSheetHTML({ ...draft, shipping: "" }, RULES), />Shipping</);
 });
 
+test("a printed lift price is used exactly, other lifts use the per-metre rate; net-price goods get no discount", () => {
+  const item = { ...cpb, choices: [{ id: "standard", label: "Standard", price: 11262, includedLift: 3, extraPerM: 553, liftPrices: { "4.5": 12091, 6: 12921 } }] };
+  assert.equal(priceLine(item, { lift: 4.5 }, RULES).unit, 12091);
+  assert.equal(priceLine(item, { lift: 6 }, RULES).unit, 12921);
+  assert.equal(priceLine(item, { lift: 9 }, RULES).unit, 11262 + 6 * 553);
+  assert.equal(priceLine({ ...item, netPrice: true }, { lift: 3, discountPct: 20 }, RULES).net, 11262);
+});
+
 const prices = { families: [{ id: "a", name: "Chain Pulley Blocks", items: [cpb] }, { id: "b", name: "Electric Wire Rope Hoists", items: [ewrh] }] };
 const idx = buildIndex(prices);
 test("search parses capacity and lift", () => {

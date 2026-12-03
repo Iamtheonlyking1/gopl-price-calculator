@@ -23,6 +23,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_prices
+import temp_pricelist
 from lp_parser import LayoutError, parse_lp
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,6 +73,7 @@ def main() -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--xlsx")
     src.add_argument("--google", action="store_true")
+    src.add_argument("--pricelist", action="store_true", help="the temporary printed price list (temp_pricelist.py)")
     ap.add_argument("--out", default=str(DATA))
     ap.add_argument("--reset", action="store_true",
                     help="accept every price as-is and clear the change log (use only after the pricing rules changed)")
@@ -79,9 +81,15 @@ def main() -> int:
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    source = json.loads(Path(__file__).with_name("source.json").read_text())["source"]
+    discontinued = frozenset(json.loads(Path(__file__).with_name("discontinued.json").read_text())["items"])
+    if args.pricelist:
+        return publish(out, temp_pricelist.build(discontinued), discontinued, args.reset)
+    if args.google and source != "google":
+        print(f"Google Sheet sync is paused while sync/source.json says '{source}'. Nothing changed.")
+        return 0
     rows, modified = rows_from_google() if args.google else rows_from_xlsx(args.xlsx)
     static = json.loads((Path(__file__).with_name("static_unpriced.json")).read_text())
-    discontinued = frozenset(json.loads(Path(__file__).with_name("discontinued.json").read_text())["items"])
 
     try:
         parse = parse_lp(rows)
@@ -91,8 +99,14 @@ def main() -> int:
         print(f"SYNC FAILED: {exc}", file=sys.stderr)
         return 1
 
+    return publish(out, doc, discontinued, args.reset)
+
+
+def publish(out: Path, doc: dict, discontinued: frozenset, reset: bool) -> int:
+    """Apply the safety net against the published prices, then write prices.json and changes.json."""
+    warnings = doc["warnings"]
     prices_path, changes_path = out / "prices.json", out / "changes.json"
-    prev = None if args.reset or not prices_path.exists() else json.loads(prices_path.read_text())
+    prev = None if reset or not prices_path.exists() else json.loads(prices_path.read_text())
     today = dt.date.today().isoformat()
     hard, changes = build_prices.guard_against_previous(doc, prev, today, discontinued)
     doc["warnings"] = warnings + [f"REVIEW: {h}" for h in hard]
@@ -101,7 +115,7 @@ def main() -> int:
         print("No price changes.")
         return 1 if hard else 0
     build_prices.write_json(str(prices_path), doc)
-    old_changes = [] if args.reset or not changes_path.exists() else json.loads(changes_path.read_text())
+    old_changes = [] if reset or not changes_path.exists() else json.loads(changes_path.read_text())
     build_prices.write_json(str(changes_path), (changes + old_changes)[:CHANGES_KEEP])
 
     n_items = sum(len(f["items"]) for f in doc["families"])

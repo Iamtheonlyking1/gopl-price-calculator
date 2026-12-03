@@ -90,7 +90,7 @@ export const actions = {
     const { item, family, choice, sel, price } = s;
     const desc = describe(family, item, choice, { lift: price.lift, addons: price.addons.map((a) => a.id) });
     const line = {
-      id: ctx.route.q.get("edit") || uid(), itemId: item.id, product: productName(family, item), desc, unit: price.unit,
+      id: ctx.route.q.get("edit") || uid(), itemId: item.id, netPrice: !!item.netPrice, product: productName(family, item), desc, unit: price.unit,
       qty: sel.qty, discountPct: sel.discountPct, sel: { c: choice.id, lift: sel.lift, a: sel.addons.join(","), n: sel.qty, d: sel.discountPct },
       priceDate: ctx.prices.updatedAt,
     };
@@ -113,7 +113,7 @@ export const actions = {
   linedisc(ctx, el) { const l = lineOf(ctx, el); l.discountPct = clamp(Number(el.value) || 0, 0, ctx.rules.maxDiscountPercent); el.value = l.discountPct || ""; ctx.persist(); refreshQuoteNumbers(ctx); },
   alldisc(ctx, el) {
     const v = clamp(Number(el.value) || 0, 0, ctx.rules.maxDiscountPercent);
-    ctx.draft.lines.forEach((l) => (l.discountPct = v));
+    ctx.draft.lines.forEach((l) => (l.discountPct = l.netPrice ? 0 : v));
     ctx.persist(); ctx.render();
   },
   editline(ctx, el) {

@@ -1,5 +1,5 @@
 // Pure pricing rules. No DOM, no storage: everything here is unit-tested.
-import { num, round2 } from "./format.js";
+import { round2 } from "./format.js";
 
 export const choiceOf = (item, id) => item.choices.find((c) => c.id === id) || item.choices[0];
 
@@ -15,7 +15,7 @@ export function liftOptions(item, choice) {
     return { mode: "tiers", tiers, beyond };
   }
   if (choice.extraPerM) {
-    return { mode: "perMetre", included: choice.includedLift ?? cfg.included, min: cfg.min, max: cfg.max, presets: cfg.presets, extraPerM: choice.extraPerM };
+    return { mode: "perMetre", included: choice.includedLift ?? cfg.included, min: cfg.min, max: cfg.max, presets: cfg.presets, extraPerM: choice.extraPerM, listed: choice.liftPrices || {} };
   }
   return { mode: "fixed", included: choice.includedLift ?? null };
 }
@@ -43,7 +43,7 @@ export function priceLine(item, sel, rules) {
   const choice = choiceOf(item, sel.choiceId);
   const opts = liftOptions(item, choice);
   const qty = Math.max(1, Math.floor(Number(sel.qty) || 1));
-  const discountPct = Math.min(rules.maxDiscountPercent, Math.max(0, Number(sel.discountPct) || 0));
+  const discountPct = item.netPrice ? 0 : Math.min(rules.maxDiscountPercent, Math.max(0, Number(sel.discountPct) || 0));
 
   let base, liftExtra = 0, lift = null;
   if (opts.mode === "tiers") {
@@ -57,7 +57,8 @@ export function priceLine(item, sel, rules) {
     if (base == null) return { ok: false, reason: "Price on request" };
     if (opts.mode === "perMetre") {
       lift = Math.max(opts.min, Number(sel.lift ?? opts.included) || opts.included);
-      liftExtra = round2(Math.max(0, lift - opts.included) * opts.extraPerM);
+      // a lift printed in the price list uses that exact price; others are base + metres x rate
+      liftExtra = opts.listed[String(lift)] != null ? round2(opts.listed[String(lift)] - base) : round2(Math.max(0, lift - opts.included) * opts.extraPerM);
     } else if (opts.mode === "fixed") {
       lift = opts.included;
     }
@@ -101,7 +102,7 @@ export function describe(family, item, choice, { lift, addons = [] }) {
   return [
     `Model : ${model}`,
     part && part !== model ? `Part No. : ${part}` : null,
-    `Capacity : ${num(item.capacity)} Ton`,
+    `Capacity : ${item.capacity} Ton`,
     `Type : ${productName(family, item)}${choice.label === "Standard" ? "" : ` (${choice.label})`}`,
     lift ? `Lift : ${lift} Mtr.` : null,
     extras.length ? `Add-ons : ${extras.join(", ")}` : null,

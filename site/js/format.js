@@ -54,7 +54,7 @@ export const formatDate = (d) => {
 export const longDate = (d) =>
   new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 
-export const tons = (c) => `${num(c)} Ton`;
+export const tons = (c) => `${c} Ton`;
 export const metres = (m) => `${num(m)} m`;
 
 export const esc = (s) =>

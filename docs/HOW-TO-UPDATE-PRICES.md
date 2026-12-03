@@ -1,5 +1,9 @@
 # How prices get onto the website
 
+> **Right now the site uses a temporary printed price list** (W.E.F. 26.11.2026, typed into `sync/temp_pricelist.py`).
+> The Google Sheet sync is paused, not removed. To go back to the Google Sheet: finish the one-time setup below,
+> change `"source"` in `sync/source.json` to `"google"`, push, then run the workflow once with **reset** ticked.
+
 ## Updating prices (2 minutes, anyone with access to the cost sheet)
 
 1. Open the master **Cost Sheet** in Google Sheets.

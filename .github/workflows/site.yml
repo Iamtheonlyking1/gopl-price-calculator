@@ -6,7 +6,12 @@ on:
     paths: ["site/**", ".github/workflows/site.yml"]
   schedule:
     - cron: "*/30 * * * *"   # every 30 minutes
-  workflow_dispatch: {}      # the "Run workflow" button
+  workflow_dispatch:         # the "Run workflow" button
+    inputs:
+      reset:
+        description: "Accept all prices as new (use once when switching price source)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,7 +40,7 @@ jobs:
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
-        run: python sync/sync_prices.py --google
+        run: python sync/sync_prices.py --google ${{ inputs.reset && '--reset' || '' }}
       - name: Commit changed prices
         id: commit
         run: |

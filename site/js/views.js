@@ -52,7 +52,7 @@ export function renderFamily(ctx, fid, q) {
   <h1>${esc(family.name)}</h1><p class="muted">${esc(family.blurb)}</p>
   ${allPriced ? `<div class="note warn section">${icon("info")}<span>There is no list price for this range yet. Prices are on request: call ${esc("011-46802215 / 9811628456")}.</span></div>` : ""}
   ${seriesList.length > 1 ? `<div class="section"><div class="chips" role="group" aria-label="Series">${chip("All series", "s", "", !series)}${seriesList.map((s) => chip(s, "s", s, series === s)).join("")}</div></div>` : ""}
-  ${caps.length > 1 ? `<div class="section"><h2>Capacity</h2><div class="chips" role="group" aria-label="Capacity">${chip("All", "cap", "", cap == null)}${caps.map((c) => chip(`${num(c)} T`, "cap", c, cap === c)).join("")}</div></div>` : ""}
+  ${caps.length > 1 ? `<div class="section"><h2>Capacity</h2><div class="chips" role="group" aria-label="Capacity">${chip("All", "cap", "", cap == null)}${caps.map((c) => chip(`${c} T`, "cap", c, cap === c)).join("")}</div></div>` : ""}
   <div class="list section">${items.map((i) => itemCard(ctx, i)).join("") || `<p class="muted">No products match this filter.</p>`}</div>`;
 }
 
@@ -119,7 +119,7 @@ export function renderItem(ctx, itemId, q) {
 
   const qtySection = `<section class="section"><h2><span class="step">${addons.length ? 4 : 3}</span> Quantity and discount</h2><div class="actions">
     <div class="field"><label for="qty">Quantity</label><div class="stepper"><button type="button" aria-label="One less" data-action="qty" data-d="-1">${icon("minus")}</button><input id="qty" type="number" inputmode="numeric" min="1" value="${sel.qty}" data-action-change="qtyinput"><button type="button" aria-label="One more" data-action="qty" data-d="1">${icon("plus")}</button></div></div>
-    <div class="field"><label for="disc">Discount %</label><input id="disc" type="number" inputmode="decimal" min="0" max="${ctx.rules.maxDiscountPercent}" step="0.5" value="${sel.discountPct || ""}" placeholder="0" data-action-change="discinput" style="width:120px"><span class="hint">Up to ${ctx.rules.maxDiscountPercent}%</span></div></div></section>`;
+    ${item.netPrice ? `<div class="note">${icon("info")}<span>Net price: no discount.</span></div>` : `<div class="field"><label for="disc">Discount %</label><input id="disc" type="number" inputmode="decimal" min="0" max="${ctx.rules.maxDiscountPercent}" step="0.5" value="${sel.discountPct || ""}" placeholder="0" data-action-change="discinput" style="width:120px"><span class="hint">Up to ${ctx.rules.maxDiscountPercent}%</span></div>`}</div></section>`;
 
   return `${head}<h1>${esc(item.name)}</h1><div class="section">${specs}</div>
   <div class="layout"><div>${typeSection}${lift}${addonSection}${qtySection}</div>
@@ -187,7 +187,7 @@ function lineCard(l, i) {
   return `<div class="card line" data-line="${esc(l.id)}"><div class="top"><div><strong>${i + 1}. ${esc(l.product)}</strong><p class="desc">${esc(l.desc.join("\n"))}</p></div>
     <div class="right num"><strong>${inr(lineNet(l))}</strong><div class="muted small">${inr(l.unit)} each</div></div></div>
     <div class="ctrls"><div class="field"><label>Quantity</label><div class="stepper"><button type="button" aria-label="One less" data-action="lineqty" data-d="-1">${icon("minus")}</button><input type="number" inputmode="numeric" min="1" value="${l.qty}" aria-label="Quantity" data-action-change="lineqtyinput"><button type="button" aria-label="One more" data-action="lineqty" data-d="1">${icon("plus")}</button></div></div>
-    <div class="field"><label>Discount %</label><input type="number" inputmode="decimal" min="0" step="0.5" value="${l.discountPct || ""}" placeholder="0" aria-label="Discount percent" data-action-change="linedisc"></div>
+    ${l.netPrice ? `<span class="tag">Net price, no discount</span>` : `<div class="field"><label>Discount %</label><input type="number" inputmode="decimal" min="0" step="0.5" value="${l.discountPct || ""}" placeholder="0" aria-label="Discount percent" data-action-change="linedisc"></div>`}
     <button class="btn sm" type="button" data-action="editline">${icon("edit")} Change</button><button class="btn sm danger" type="button" data-action="removeline" aria-label="Remove ${esc(l.product)}">${icon("trash")} Remove</button></div></div>`;
 }
 const historyHint = () => (loadHistory().length ? `<p style="text-align:center;margin-top:16px"><a href="#/history">Open a saved quote</a></p>` : "");
