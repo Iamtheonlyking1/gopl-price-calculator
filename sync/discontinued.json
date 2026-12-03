@@ -1,0 +1,6 @@
+{
+ "_note": "Product ids that are no longer sold. The sync leaves them out and will not restore them.",
+ "items": [
+  "ewrh-m2-5t"
+ ]
+}

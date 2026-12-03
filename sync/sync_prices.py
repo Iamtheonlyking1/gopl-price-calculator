@@ -82,9 +82,10 @@ def main() -> int:
     rows, modified = rows_from_google() if args.google else rows_from_xlsx(args.xlsx)
     parse = parse_fg(rows)
     static = json.loads((Path(__file__).with_name("static_unpriced.json")).read_text())
+    discontinued = frozenset(json.loads(Path(__file__).with_name("discontinued.json").read_text())["items"])
 
     try:
-        doc, warnings = build_prices.build_document(parse, static, source_modified=modified)
+        doc, warnings = build_prices.build_document(parse, static, discontinued, source_modified=modified)
     except build_prices.BuildError as exc:
         print(f"SYNC FAILED: {exc}", file=sys.stderr)
         return 1
@@ -92,7 +93,7 @@ def main() -> int:
     prices_path, changes_path = out / "prices.json", out / "changes.json"
     prev = None if args.reset or not prices_path.exists() else json.loads(prices_path.read_text())
     today = dt.date.today().isoformat()
-    hard, changes = build_prices.guard_against_previous(doc, prev, today)
+    hard, changes = build_prices.guard_against_previous(doc, prev, today, discontinued)
     doc["warnings"] = warnings + [f"REVIEW: {h}" for h in hard]
 
     if prev and _same_prices(prev, doc):

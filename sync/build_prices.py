@@ -54,7 +54,7 @@ def _specs(e: Entry) -> list[list[str]]:
     return specs
 
 
-def build_document(parse: ParseResult, static_items: list[dict] | None = None,
+def build_document(parse: ParseResult, static_items: list[dict] | None = None, discontinued: frozenset[str] = frozenset(),
                    now: dt.datetime | None = None, source_modified: str | None = None) -> tuple[dict, list[str]]:
     """Return (document, warnings). Raises BuildError when nothing usable was found."""
     warnings: list[str] = [n for n in parse.notes if not n.startswith("INFO")]
@@ -95,12 +95,12 @@ def build_document(parse: ParseResult, static_items: list[dict] | None = None,
     for item in items.values():
         item["choices"] = [c for c in item["choices"] if c.get("price") or c.get("tiers")]
         item["choices"].sort(key=lambda c: CHOICE_ORDER.index(c["id"]) if c["id"] in CHOICE_ORDER else 99)
-    items = {k: v for k, v in items.items() if v["choices"]}
+    items = {k: v for k, v in items.items() if v["choices"] and k not in discontinued}
     if not items:
         raise BuildError("No priced products were found in the FG tab")
 
     for extra in static_items or []:
-        if extra["id"] not in items:
+        if extra["id"] not in items and extra["id"] not in discontinued:
             items[extra["id"]] = {**extra, "choices": [], "addons": [], "lift": None, "priceOnRequest": True,
                                   "_sort": (extra.get("capacity", 0), 0, extra.get("name", ""))}
 
@@ -175,7 +175,8 @@ def _leaves(doc: dict):
                 yield (item["id"], ad["id"], "addon"), ad, "price"
 
 
-def guard_against_previous(new: dict, prev: dict | None, today: str) -> tuple[list[str], list[dict]]:
+def guard_against_previous(new: dict, prev: dict | None, today: str,
+                           discontinued: frozenset[str] = frozenset()) -> tuple[list[str], list[dict]]:
     """Restore any price that jumped >25% or vanished. Return (hard warnings, change log entries)."""
     if not prev:
         return [], []
@@ -186,7 +187,7 @@ def guard_against_previous(new: dict, prev: dict | None, today: str) -> tuple[li
     names = {i["id"]: i["name"] for fam in prev["families"] for i in fam["items"]}
     for fam in prev["families"]:
         for item in fam["items"]:
-            if item["id"] in new_ids or item.get("priceOnRequest"):
+            if item["id"] in new_ids or item.get("priceOnRequest") or item["id"] in discontinued:
                 continue
             target = next(f for f in new["families"] if f["id"] == fam["id"])
             target["items"].append(copy.deepcopy(item))

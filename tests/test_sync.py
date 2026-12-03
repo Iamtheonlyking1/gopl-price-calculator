@@ -172,6 +172,24 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(item["choices"], [])
 
 
+class DiscontinuedTests(unittest.TestCase):
+    def ids(self, doc):
+        return {i["id"] for f in doc["families"] for i in f["items"]}
+
+    def test_discontinued_item_is_left_out_even_though_the_sheet_still_has_it(self):
+        rows = BuildTests().make()
+        doc, _ = build_prices.build_document(parse_fg(rows), [], frozenset({"cpb-classic-1t"}))
+        self.assertNotIn("cpb-classic-1t", self.ids(doc))
+        self.assertIn("ech-mc1-1t", self.ids(doc))
+
+    def test_guard_does_not_bring_a_discontinued_item_back(self):
+        prev, _ = doc_from(BuildTests().make())
+        new, _ = build_prices.build_document(parse_fg(BuildTests().make()), [], frozenset({"cpb-classic-1t"}))
+        hard, _ = build_prices.guard_against_previous(new, prev, "2026-12-03", frozenset({"cpb-classic-1t"}))
+        self.assertNotIn("cpb-classic-1t", self.ids(new))
+        self.assertEqual(hard, [])
+
+
 class GuardTests(unittest.TestCase):
     def setUp(self):
         rows = BuildTests().make()
