@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { amountInWords, financialYear, num, inr } from "../site/js/format.js";
 import { priceLine, quoteTotals, liftOptions, describe, redescribe } from "../site/js/pricing.js";
 import { buildIndex, search, parseQuery } from "../site/js/search.js";
-import { customerQuote, printSheetHTML, whatsappText } from "../site/js/quote.js";
+import { customerQuote, printSheetHTML, termsFor, whatsappText } from "../site/js/quote.js";
 
 const RULES = { gstPercent: 18, maxDiscountPercent: 30, packingPercent: 5 };
 const cpb = {
@@ -110,6 +110,21 @@ test("quote lines carry the exact model name and part number, also in WhatsApp a
   const draft = { quoteNo: "Q", date: "2026-12-03", packing: false, customer: {}, lines: [line] };
   assert.match(whatsappText(draft, RULES), /M2\/3TON - 9 Mtr \(Fixed Type\) \| Part No\. : AM203TEWHFB/);
   assert.match(printSheetHTML({ ...draft, customer: { name: "" }, terms: [] }, RULES), /AM203TEWHFB/);
+});
+
+test("the chosen plant sets the ex-works line and billing address, but keeps reworded terms", () => {
+  const draft = { quoteNo: "Q", date: "2026-12-03", packing: true, terms: null, plant: "bawana", customer: { name: "" }, lines: [] };
+  const text = (d, title) => termsFor(d).find((t) => t.title === title).text;
+  assert.match(text(draft, "PRICES"), /Bawana \(DELHI\)/);
+  assert.match(text(draft, "BILLING ADDRESS"), /F-76/);
+  assert.match(text(draft, "CORRESPONDENCE ADDRESS"), /Mangolpuri/);
+  assert.match(whatsappText(draft, RULES), /Ex-our Works, Bawana/);
+  assert.doesNotMatch(whatsappText(draft, RULES), /Sampla/);
+  const edited = { ...draft, terms: termsFor(draft).map((t) => (t.title === "DELIVERY" ? { ...t, text: "7 days" } : t)), plant: "sampla" };
+  assert.match(text(edited, "PRICES"), /Sampla/);
+  assert.equal(text(edited, "DELIVERY"), "7 days");
+  edited.terms[0] = { title: "PRICES", text: "FOR destination" };
+  assert.equal(text(edited, "PRICES"), "FOR destination");
 });
 
 const prices = { families: [{ id: "a", name: "Chain Pulley Blocks", items: [cpb] }, { id: "b", name: "Electric Wire Rope Hoists", items: [ewrh] }] };

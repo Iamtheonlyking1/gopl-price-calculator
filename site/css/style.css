@@ -164,3 +164,5 @@ footer.site button { background: none; border: 0; color: var(--focus); text-deco
   .bottomnav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.14); } .bottomnav a[aria-current="page"]::before { display: none; }
   .badge { position: static; } #toast { bottom: 24px; } .topbar { flex-wrap: nowrap; } .icon-btn { margin-left: 0; order: 3; }
 }
+.choice input:checked + .mark .i { opacity: 1; }
+#toast:not([hidden]) { width: max-content; }

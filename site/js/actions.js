@@ -3,6 +3,7 @@ import { inr } from "./format.js";
 import { describe, lineNet, quoteTotals, redescribe } from "./pricing.js";
 import { buildDocx, docxFileName, download, printSheetHTML, whatsappText, whatsappUrl } from "./quote.js";
 import { deleteFromHistory, emptyDraft, loadHistory, nextQuoteNo, saveToHistory, store, uid } from "./store.js";
+import { PLANTS } from "./terms.js";
 import { productName, selectionFromRoute, totalsHTML } from "./views.js";
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -12,6 +13,18 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 function current(ctx) {
   return selectionFromRoute(ctx, itemId(ctx), ctx.route.q);
+}
+
+/** Nothing goes to a customer until the supplying plant has been chosen. */
+function readyToSend(ctx) {
+  if (!PLANTS[ctx.draft.plant]) {
+    const box = document.getElementById("plant");
+    box?.scrollIntoView({ block: "center" });
+    box?.querySelector("button")?.focus({ preventScroll: true });
+    ctx.toast("Choose Plant 1 (Bawana) or Plant 2 (Sampla) first");
+    return false;
+  }
+  return saveQuote(ctx, true);
 }
 
 export function saveQuote(ctx, quiet = false) {
@@ -117,9 +130,10 @@ export const actions = {
   resetterms(ctx) { ctx.draft.terms = null; ctx.persist(); ctx.render(); },
 
   // ---- quote output
+  plant(ctx, el) { ctx.draft.plant = el.dataset.id; ctx.persist(); ctx.render(true); },
   savequote: (ctx) => { if (saveQuote(ctx)) ctx.render(); },
   pdf(ctx) {
-    if (!saveQuote(ctx, true)) return;
+    if (!readyToSend(ctx)) return;
     const sheet = document.getElementById("print-sheet");
     sheet.innerHTML = printSheetHTML(ctx.draft, ctx.rules);
     const title = document.title;
@@ -129,7 +143,7 @@ export const actions = {
     setTimeout(() => window.print(), 150);
   },
   async word(ctx, el) {
-    if (!saveQuote(ctx, true)) return;
+    if (!readyToSend(ctx)) return;
     el.disabled = true;
     try { download(await buildDocx(ctx.draft, ctx.rules), docxFileName(ctx.draft)); ctx.toast("Word file downloaded"); }
     catch (err) { ctx.toast(err.message || "Could not make the Word file"); }
@@ -137,12 +151,12 @@ export const actions = {
     ctx.render();
   },
   whatsapp(ctx) {
-    if (!saveQuote(ctx, true)) return;
+    if (!readyToSend(ctx)) return;
     window.open(whatsappUrl(ctx.draft.customer.phone, whatsappText(ctx.draft, ctx.rules)), "_blank", "noopener");
     ctx.render();
   },
   async sharefile(ctx) {
-    if (!saveQuote(ctx, true)) return;
+    if (!readyToSend(ctx)) return;
     try {
       const blob = await buildDocx(ctx.draft, ctx.rules);
       const file = new File([blob], docxFileName(ctx.draft), { type: blob.type });

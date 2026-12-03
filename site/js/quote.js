@@ -1,6 +1,6 @@
 // Quotation output: print sheet (PDF), Word file, WhatsApp text. No DOM reads; callers pass data.
 import { amountInWords, esc, formatDate, num } from "./format.js";
-import { COMPANY, DEFAULT_TERMS } from "./terms.js";
+import { COMPANY, DEFAULT_TERMS, PLANTS } from "./terms.js";
 import { lineNet, netUnit, quoteTotals } from "./pricing.js";
 
 const LIBS = [
@@ -8,10 +8,18 @@ const LIBS = [
   ["https://cdn.jsdelivr.net/npm/docxtemplater@3.47.4/build/docxtemplater.js", "sha384-9g1qA3JJ7daJkEwH5BRlTZ1pnDFmMuZ40lkDqrTKAkLeTMqEd956eUOmp2uZ5QVQ"],
 ];
 
-/** Terms for a quote. Untouched defaults follow the packing switch; edited terms are used as written. */
+/**
+ * Terms for a quote. Untouched defaults follow the packing switch and the chosen plant;
+ * anything the user has reworded is used as written.
+ */
 export function termsFor(draft) {
-  if (draft.terms) return draft.terms;
-  return DEFAULT_TERMS.map((t) => (t.title === "PACKING & FORWARDING" && !draft.packing ? { ...t, text: "Included in the price" } : t));
+  const base = draft.terms || DEFAULT_TERMS.map((t) => (t.title === "PACKING & FORWARDING" && !draft.packing ? { ...t, text: "Included in the price" } : t));
+  const plant = PLANTS[draft.plant];
+  if (!plant) return base;
+  return base.map((t) => {
+    const standard = Object.values(PLANTS).some((p) => p.terms[t.title] === t.text);
+    return standard ? { ...t, text: plant.terms[t.title] } : t;
+  });
 }
 
 const safeName = (no) => (no || "quotation").replace(/[^A-Za-z0-9-]+/g, "-");
@@ -107,7 +115,7 @@ export function whatsappText(draft, rules) {
     draft.customer.name ? `For: ${draft.customer.name}` : "", "", ...lines, "",
     draft.packing ? `Packing & forwarding ${rules.packingPercent}%: Rs. ${num(t.packing)}` : "",
     `GST ${rules.gstPercent}%: Rs. ${num(t.gst)}`, `*Total payable: Rs. ${num(t.grand)}*`, "",
-    "Prices are Ex-works, Sampla (Haryana). Offer valid for 30 days.",
+    `${termsFor(draft).find((x) => x.title === "PRICES")?.text || ""}. Offer valid for 30 days.`,
   ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
 }
 

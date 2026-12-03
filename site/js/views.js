@@ -3,6 +3,7 @@ import { esc, inr, num, tons, formatDate, amountInWords } from "./format.js";
 import { icon } from "./icons.js";
 import { addonsFor, choiceOf, defaultLift, fromPrice, lineNet, liftOptions, priceLine, quoteTotals } from "./pricing.js";
 import { termsFor } from "./quote.js";
+import { PLANTS } from "./terms.js";
 import { loadHistory } from "./store.js";
 
 export const findItem = (prices, id) => {
@@ -163,6 +164,9 @@ export function renderQuote(ctx) {
       <button class="btn sm" type="button" data-action="resetterms">Restore standard terms</button></div></details>
   </div><aside><div class="card totals"><div id="totals-body">${totalsHTML(ctx, t)}</div>
     <label class="choice check" style="margin-top:12px;min-height:48px"><input type="checkbox" class="sr-only" data-action-change="packing" ${d.packing ? "checked" : ""}><span class="mark" aria-hidden="true" style="${d.packing ? "background:var(--primary);border-color:var(--primary);color:var(--on-primary)" : ""}">${icon("check")}</span><span class="grow">Add packing and forwarding ${ctx.rules.packingPercent}%</span></label>
+    <div id="plant" style="margin-top:16px"><h3 id="plant-h">Prices are ex-works from <span class="muted small">(required)</span></h3>
+      <div class="choices" role="radiogroup" aria-labelledby="plant-h" style="margin-top:8px">${Object.entries(PLANTS).map(([id, p]) =>
+        `<button class="choice" type="button" role="radio" aria-checked="${d.plant === id}" data-action="plant" data-id="${id}"><span class="mark">${icon("check")}</span><span class="grow">${esc(p.label)}<br><span class="muted small">${esc(p.place)}</span></span></button>`).join("")}</div></div>
     <div class="actions" style="margin-top:16px;flex-direction:column">
       <button class="btn primary block" type="button" data-action="pdf">${icon("print")} Download PDF</button>
       <button class="btn block" type="button" data-action="word">${icon("word")} Download Word file</button>
