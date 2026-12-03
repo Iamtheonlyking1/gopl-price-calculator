@@ -68,6 +68,7 @@ jobs:
 
   deploy:
     needs: [build]
+    if: always() && needs.build.result == 'success'   # sync is skipped on push, which would otherwise skip this job too
     runs-on: ubuntu-latest
     environment:
       name: github-pages
