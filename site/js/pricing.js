@@ -9,7 +9,10 @@ export function liftOptions(item, choice) {
   if (!cfg || !choice) return { mode: "none" };
   if (cfg.mode === "tiers") {
     const tiers = cfg.tiers.map((t) => ({ value: t, available: choice.tiers?.[String(t)] != null }));
-    return { mode: "tiers", tiers };
+    const top = Math.max(...cfg.tiers);
+    // longer than the top tier: top-tier price plus the per-metre rate
+    const beyond = choice.extraPerM && choice.tiers?.[String(top)] != null ? { from: top, max: cfg.max, extraPerM: choice.extraPerM } : null;
+    return { mode: "tiers", tiers, beyond };
   }
   if (choice.extraPerM) {
     return { mode: "perMetre", included: choice.includedLift ?? cfg.included, min: cfg.min, max: cfg.max, presets: cfg.presets, extraPerM: choice.extraPerM };
@@ -45,8 +48,10 @@ export function priceLine(item, sel, rules) {
   let base, liftExtra = 0, lift = null;
   if (opts.mode === "tiers") {
     lift = Number(sel.lift ?? defaultLift(item, choice));
-    base = choice.tiers?.[String(lift)];
-    if (base == null) return { ok: false, reason: lift > 12 ? "Lift above 12 m: price on request" : `${lift} m lift: price on request` };
+    const long = opts.beyond && lift > opts.beyond.from;
+    base = choice.tiers?.[String(long ? opts.beyond.from : lift)];
+    if (base == null) return { ok: false, reason: `${lift} m lift: price on request` };
+    if (long) liftExtra = round2((lift - opts.beyond.from) * opts.beyond.extraPerM);
   } else {
     base = choice.price;
     if (base == null) return { ok: false, reason: "Price on request" };

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-03T06:41:33+00:00",
+ "updatedAt": "2026-12-03T07:39:24+00:00",
  "sourceModifiedAt": null,
  "rules": {
   "gstPercent": 18,
@@ -14,59 +14,6 @@
    "blurb": "Robo and Classic series, 1 to 25 Ton",
    "icon": "chain",
    "items": [
-    {
-     "id": "cpb-robo-1t",
-     "family": "chain-pulley-block",
-     "series": "Robo",
-     "model": "RB1",
-     "capacity": 1.0,
-     "name": "RB1, 1 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Series",
-       "Robo"
-      ]
-     ],
-     "lift": {
-      "mode": "per-metre",
-      "included": 3.0,
-      "min": 1,
-      "max": 30,
-      "presets": [
-       3,
-       4.5,
-       6,
-       9,
-       12
-      ]
-     },
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 7685,
-       "includedLift": 3.0,
-       "extraPerM": 370
-      },
-      {
-       "id": "spark",
-       "label": "Spark proof",
-       "price": 26878,
-       "includedLift": 3.0
-      },
-      {
-       "id": "bare",
-       "label": "Bare block (no chain)",
-       "price": 6541
-      }
-     ],
-     "addons": [],
-     "priceOnRequest": false
-    },
     {
      "id": "cpb-classic-1t",
      "family": "chain-pulley-block",
@@ -101,32 +48,37 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 5132,
+       "price": 7547,
        "includedLift": 3.0,
-       "extraPerM": 322
+       "extraPerM": 474
       },
       {
        "id": "isi",
        "label": "ISI marked",
-       "price": 6470,
+       "price": 9514,
        "includedLift": 3.0,
-       "extraPerM": 593
+       "extraPerM": 872
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 6063
       }
      ],
      "addons": [],
      "priceOnRequest": false
     },
     {
-     "id": "cpb-robo-2t",
+     "id": "cpb-robo-1t",
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB1",
-     "capacity": 2.0,
-     "name": "RB1, 2 Ton",
+     "capacity": 1.0,
+     "name": "RB1, 1 Ton",
      "specs": [
       [
        "Capacity",
-       "2 Ton"
+       "1 Ton"
       ],
       [
        "Series",
@@ -150,20 +102,21 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 8110,
+       "price": 11302,
        "includedLift": 3.0,
-       "extraPerM": 370
+       "extraPerM": 553
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 28601,
-       "includedLift": 3.0
+       "price": 39526,
+       "includedLift": 3.0,
+       "extraPerM": 553
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 6966
+       "price": 9603
       }
      ],
      "addons": [],
@@ -203,32 +156,37 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 7329,
+       "price": 10779,
        "includedLift": 3.0,
-       "extraPerM": 370
+       "extraPerM": 553
       },
       {
        "id": "isi",
        "label": "ISI marked",
-       "price": 9253,
+       "price": 13607,
        "includedLift": 3.0,
-       "extraPerM": 793
+       "extraPerM": 1166
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 9062
       }
      ],
      "addons": [],
      "priceOnRequest": false
     },
     {
-     "id": "cpb-robo-3t",
+     "id": "cpb-robo-2t",
      "family": "chain-pulley-block",
      "series": "Robo",
      "model": "RB1",
-     "capacity": 3.0,
-     "name": "RB1, 3 Ton",
+     "capacity": 2.0,
+     "name": "RB1, 2 Ton",
      "specs": [
       [
        "Capacity",
-       "3 Ton"
+       "2 Ton"
       ],
       [
        "Series",
@@ -252,20 +210,21 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 9855,
+       "price": 11927,
        "includedLift": 3.0,
-       "extraPerM": 582
+       "extraPerM": 553
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 31952,
-       "includedLift": 3.0
+       "price": 42060,
+       "includedLift": 3.0,
+       "extraPerM": 553
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 8029
+       "price": 11215
       }
      ],
      "addons": [],
@@ -305,16 +264,21 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 9257,
+       "price": 13613,
        "includedLift": 3.0,
-       "extraPerM": 582
+       "extraPerM": 855
       },
       {
        "id": "isi",
        "label": "ISI marked",
-       "price": 12584,
+       "price": 18506,
        "includedLift": 3.0,
-       "extraPerM": 1422
+       "extraPerM": 2091
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 10899
       }
      ],
      "addons": [],
@@ -354,25 +318,30 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 9794,
+       "price": 14403,
        "includedLift": 3.0,
-       "extraPerM": 488
+       "extraPerM": 717
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 12071
       }
      ],
      "addons": [],
      "priceOnRequest": false
     },
     {
-     "id": "cpb-robo-5t",
+     "id": "cpb-robo-3t",
      "family": "chain-pulley-block",
      "series": "Robo",
-     "model": "RB2",
-     "capacity": 5.0,
-     "name": "RB2, 5 Ton",
+     "model": "RB1",
+     "capacity": 3.0,
+     "name": "RB1, 3 Ton",
      "specs": [
       [
        "Capacity",
-       "5 Ton"
+       "3 Ton"
       ],
       [
        "Series",
@@ -396,20 +365,21 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 15989,
+       "price": 14492,
        "includedLift": 3.0,
-       "extraPerM": 891
+       "extraPerM": 855
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 55742,
-       "includedLift": 3.0
+       "price": 46988,
+       "includedLift": 3.0,
+       "extraPerM": 855
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 13189
+       "price": 11815
       }
      ],
      "addons": [],
@@ -449,9 +419,68 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 14631,
+       "price": 21516,
        "includedLift": 3.0,
-       "extraPerM": 818
+       "extraPerM": 1203
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 17179
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
+    },
+    {
+     "id": "cpb-robo-5t",
+     "family": "chain-pulley-block",
+     "series": "Robo",
+     "model": "RB2",
+     "capacity": 5.0,
+     "name": "RB2, 5 Ton",
+     "specs": [
+      [
+       "Capacity",
+       "5 Ton"
+      ],
+      [
+       "Series",
+       "Robo"
+      ]
+     ],
+     "lift": {
+      "mode": "per-metre",
+      "included": 3.0,
+      "min": 1,
+      "max": 30,
+      "presets": [
+       3,
+       4.5,
+       6,
+       9,
+       12
+      ]
+     },
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "price": 23513,
+       "includedLift": 3.0,
+       "extraPerM": 1311
+      },
+      {
+       "id": "spark",
+       "label": "Spark proof",
+       "price": 81974,
+       "includedLift": 3.0,
+       "extraPerM": 1311
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 18935
       }
      ],
      "addons": [],
@@ -491,73 +520,21 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 22417,
+       "price": 32966,
        "includedLift": 3.0,
-       "extraPerM": 1222
+       "extraPerM": 1797
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 70222,
-       "includedLift": 3.0
-      },
-      {
-       "id": "bare",
-       "label": "Bare block (no chain)",
-       "price": 18555
-      }
-     ],
-     "addons": [],
-     "priceOnRequest": false
-    },
-    {
-     "id": "cpb-robo-10t",
-     "family": "chain-pulley-block",
-     "series": "Robo",
-     "model": "RB2",
-     "capacity": 10.0,
-     "name": "RB2, 10 Ton",
-     "specs": [
-      [
-       "Capacity",
-       "10 Ton"
-      ],
-      [
-       "Series",
-       "Robo"
-      ]
-     ],
-     "lift": {
-      "mode": "per-metre",
-      "included": 3.0,
-      "min": 1,
-      "max": 30,
-      "presets": [
-       3,
-       4.5,
-       6,
-       9,
-       12
-      ]
-     },
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 25663,
+       "price": 103268,
        "includedLift": 3.0,
-       "extraPerM": 1552
-      },
-      {
-       "id": "spark",
-       "label": "Spark proof",
-       "price": 86328,
-       "includedLift": 3.0
+       "extraPerM": 1797
       },
       {
        "id": "bare",
        "label": "Bare block (no chain)",
-       "price": 20740
+       "price": 25826
       }
      ],
      "addons": [],
@@ -597,9 +574,68 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 23160,
+       "price": 34059,
        "includedLift": 3.0,
-       "extraPerM": 1479
+       "extraPerM": 2176
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 28147
+      }
+     ],
+     "addons": [],
+     "priceOnRequest": false
+    },
+    {
+     "id": "cpb-robo-10t",
+     "family": "chain-pulley-block",
+     "series": "Robo",
+     "model": "RB2",
+     "capacity": 10.0,
+     "name": "RB2, 10 Ton",
+     "specs": [
+      [
+       "Capacity",
+       "10 Ton"
+      ],
+      [
+       "Series",
+       "Robo"
+      ]
+     ],
+     "lift": {
+      "mode": "per-metre",
+      "included": 3.0,
+      "min": 1,
+      "max": 30,
+      "presets": [
+       3,
+       4.5,
+       6,
+       9,
+       12
+      ]
+     },
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "price": 37739,
+       "includedLift": 3.0,
+       "extraPerM": 2283
+      },
+      {
+       "id": "spark",
+       "label": "Spark proof",
+       "price": 126952,
+       "includedLift": 3.0,
+       "extraPerM": 2283
+      },
+      {
+       "id": "bare",
+       "label": "Bare block (no chain)",
+       "price": 28959
       }
      ],
      "addons": [],
@@ -639,21 +675,9 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 91408,
+       "price": 134424,
        "includedLift": 3.0,
-       "extraPerM": 2524
-      },
-      {
-       "id": "spark",
-       "label": "Spark proof",
-       "price": 207076,
-       "includedLift": 3.0,
-       "extraPerM": 2644
-      },
-      {
-       "id": "bare",
-       "label": "Bare block (no chain)",
-       "price": 89991
+       "extraPerM": 3711
       }
      ],
      "addons": [],
@@ -693,16 +717,9 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 107390,
+       "price": 143319,
        "includedLift": 3.0,
-       "extraPerM": 3206
-      },
-      {
-       "id": "spark",
-       "label": "Spark proof",
-       "price": 241956,
-       "includedLift": 3.0,
-       "extraPerM": 3359
+       "extraPerM": 4715
       }
      ],
      "addons": [],
@@ -742,9 +759,9 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 136805,
+       "price": 201184,
        "includedLift": 3.0,
-       "extraPerM": 3889
+       "extraPerM": 5719
       }
      ],
      "addons": [],
@@ -792,21 +809,21 @@
       {
        "id": "geared",
        "label": "Geared trolley",
-       "price": 4026,
+       "price": 5921,
        "includedLift": 3.0,
-       "extraPerM": 160
+       "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 2530,
-       "includedLift": 3.0
+       "price": 3720
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 14940,
-       "includedLift": 3.0
+       "price": 21971,
+       "includedLift": 3.0,
+       "extraPerM": 235
       }
      ],
      "addons": [],
@@ -846,21 +863,21 @@
       {
        "id": "geared",
        "label": "Geared trolley",
-       "price": 5059,
+       "price": 7440,
        "includedLift": 3.0,
-       "extraPerM": 160
+       "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 3549,
-       "includedLift": 3.0
+       "price": 5219
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 18146,
-       "includedLift": 3.0
+       "price": 26685,
+       "includedLift": 3.0,
+       "extraPerM": 235
       }
      ],
      "addons": [],
@@ -900,21 +917,21 @@
       {
        "id": "geared",
        "label": "Geared trolley",
-       "price": 6746,
+       "price": 9921,
        "includedLift": 3.0,
-       "extraPerM": 160
+       "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 4873,
-       "includedLift": 3.0
+       "price": 7166
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 24949,
-       "includedLift": 3.0
+       "price": 36690,
+       "includedLift": 3.0,
+       "extraPerM": 235
       }
      ],
      "addons": [],
@@ -954,21 +971,21 @@
       {
        "id": "geared",
        "label": "Geared trolley",
-       "price": 8984,
+       "price": 13211,
        "includedLift": 3.0,
-       "extraPerM": 160
+       "extraPerM": 235
       },
       {
        "id": "push-pull",
        "label": "Push-pull type",
-       "price": 6796,
-       "includedLift": 3.0
+       "price": 9995
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 33066,
-       "includedLift": 3.0
+       "price": 48626,
+       "includedLift": 3.0,
+       "extraPerM": 235
       }
      ],
      "addons": [],
@@ -1008,15 +1025,16 @@
       {
        "id": "geared",
        "label": "Geared trolley",
-       "price": 19609,
+       "price": 28837,
        "includedLift": 3.0,
-       "extraPerM": 160
+       "extraPerM": 235
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 69028,
-       "includedLift": 3.0
+       "price": 101511,
+       "includedLift": 3.0,
+       "extraPerM": 235
       }
      ],
      "addons": [],
@@ -1056,16 +1074,9 @@
       {
        "id": "geared",
        "label": "Geared trolley",
-       "price": 33733,
+       "price": 49608,
        "includedLift": 3.0,
-       "extraPerM": 234
-      },
-      {
-       "id": "spark",
-       "label": "Spark proof",
-       "price": 244639,
-       "includedLift": 3.0,
-       "extraPerM": 234
+       "extraPerM": 344
       }
      ],
      "addons": [],
@@ -1105,16 +1116,9 @@
       {
        "id": "geared",
        "label": "Geared trolley",
-       "price": 48080,
+       "price": 70705,
        "includedLift": 3.0,
-       "extraPerM": 468
-      },
-      {
-       "id": "spark",
-       "label": "Spark proof",
-       "price": 335594,
-       "includedLift": 3.0,
-       "extraPerM": 468
+       "extraPerM": 688
       }
      ],
      "addons": [],
@@ -1162,15 +1166,23 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
-       "price": 59338,
+       "price": 82414,
        "includedLift": 3.0,
-       "extraPerM": 340
+       "extraPerM": 472
+      },
+      {
+       "id": "aoe",
+       "label": "All operation electric",
+       "price": 131180,
+       "includedLift": 3.0,
+       "extraPerM": 472
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 149390,
-       "includedLift": 3.0
+       "price": 207486,
+       "includedLift": 3.0,
+       "extraPerM": 472
       }
      ],
      "addons": [],
@@ -1210,15 +1222,23 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
-       "price": 61109,
+       "price": 84873,
        "includedLift": 3.0,
-       "extraPerM": 562
+       "extraPerM": 780
+      },
+      {
+       "id": "aoe",
+       "label": "All operation electric",
+       "price": 133867,
+       "includedLift": 3.0,
+       "extraPerM": 780
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 155584,
-       "includedLift": 3.0
+       "price": 216089,
+       "includedLift": 3.0,
+       "extraPerM": 780
       }
      ],
      "addons": [],
@@ -1258,15 +1278,23 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
-       "price": 72249,
+       "price": 100346,
        "includedLift": 3.0,
-       "extraPerM": 809
+       "extraPerM": 1124
+      },
+      {
+       "id": "aoe",
+       "label": "All operation electric",
+       "price": 164675,
+       "includedLift": 3.0,
+       "extraPerM": 1124
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 174460,
-       "includedLift": 3.0
+       "price": 242306,
+       "includedLift": 3.0,
+       "extraPerM": 1124
       }
      ],
      "addons": [],
@@ -1306,15 +1334,23 @@
       {
        "id": "fix",
        "label": "Fixed (hook suspended)",
-       "price": 88960,
+       "price": 123556,
        "includedLift": 3.0,
-       "extraPerM": 809
+       "extraPerM": 1124
+      },
+      {
+       "id": "aoe",
+       "label": "All operation electric",
+       "price": 190987,
+       "includedLift": 3.0,
+       "extraPerM": 1124
       },
       {
        "id": "spark",
        "label": "Spark proof",
-       "price": 221853,
-       "includedLift": 3.0
+       "price": 308129,
+       "includedLift": 3.0,
+       "extraPerM": 1124
       }
      ],
      "addons": [],
@@ -1325,7 +1361,7 @@
   {
    "id": "wire-rope-hoist",
    "name": "Electric Wire Rope Hoists",
-   "blurb": "M series, 6 / 9 / 12 m lift",
+   "blurb": "M series",
    "icon": "rope",
    "items": [
     {
@@ -1369,10 +1405,6 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
      "lift": {
@@ -1382,42 +1414,45 @@
        9,
        12
       ],
-      "max": 12
+      "max": 30
      },
      "choices": [
       {
        "id": "fix",
        "label": "Fixed type",
        "tiers": {
-        "6": 78224,
-        "9": 92666,
-        "12": 96537
-       }
+        "6": 108644,
+        "9": 128703,
+        "12": 134079
+       },
+       "extraPerM": 1813
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "tiers": {
-        "6": 113335,
-        "9": 132030,
-        "12": 135946
-       }
+        "6": 157410,
+        "9": 183375,
+        "12": 188814
+       },
+       "extraPerM": 1813
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
        "tiers": {
-        "6": 252362,
-        "9": 302166,
-        "12": 306215
-       }
+        "6": 350503,
+        "9": 419675,
+        "12": 425299
+       },
+       "extraPerM": 1813
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 19743,
+       "price": 27421,
        "appliesTo": [
         "fix",
         "aoe",
@@ -1427,7 +1462,7 @@
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 36751,
+       "price": 51043,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1436,7 +1471,7 @@
       {
        "id": "ct-brake",
        "label": "CT brake",
-       "price": 5847,
+       "price": 8121,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1445,7 +1480,7 @@
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 14255,
+       "price": 19798,
        "appliesTo": [
         "fix"
        ]
@@ -1453,7 +1488,7 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 6311,
+       "price": 8765,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1462,7 +1497,7 @@
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 31242,
+       "price": 43391,
        "appliesTo": [
         "fix"
        ]
@@ -1470,7 +1505,7 @@
       {
        "id": "vfd-6way-aoe",
        "label": "6-way VFD in LT (all operation)",
-       "price": 23298,
+       "price": 32358,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1479,7 +1514,7 @@
       {
        "id": "ct-limit",
        "label": "CT limit switch",
-       "price": 1882,
+       "price": 2327,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1503,10 +1538,6 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
      "lift": {
@@ -1516,28 +1547,28 @@
        9,
        12
       ],
-      "max": 12
+      "max": 30
      },
      "choices": [
       {
        "id": "fix",
        "label": "Fixed type",
        "tiers": {
-        "6": 82430
+        "6": 114487
        }
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "tiers": {
-        "6": 117706
+        "6": 163481
        }
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
        "tiers": {
-        "6": 266899
+        "6": 370693
        }
       }
      ],
@@ -1559,10 +1590,6 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
      "lift": {
@@ -1572,42 +1599,45 @@
        9,
        12
       ],
-      "max": 12
+      "max": 30
      },
      "choices": [
       {
        "id": "fix",
        "label": "Fixed type",
        "tiers": {
-        "6": 111452,
-        "9": 123843,
-        "12": 127962
-       }
+        "6": 154794,
+        "9": 172004,
+        "12": 177725
+       },
+       "extraPerM": 1313
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "tiers": {
-        "6": 155275,
-        "9": 180024,
-        "12": 182861
-       }
+        "6": 215659,
+        "9": 250033,
+        "12": 253974
+       },
+       "extraPerM": 1313
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
        "tiers": {
-        "6": 313209,
-        "9": 377984,
-        "12": 382612
-       }
+        "6": 435013,
+        "9": 524978,
+        "12": 531405
+       },
+       "extraPerM": 1313
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 21495,
+       "price": 29854,
        "appliesTo": [
         "fix",
         "aoe",
@@ -1617,7 +1647,7 @@
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 38503,
+       "price": 53476,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1626,7 +1656,7 @@
       {
        "id": "ct-brake",
        "label": "CT brake",
-       "price": 5847,
+       "price": 8121,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1635,7 +1665,7 @@
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 14255,
+       "price": 19798,
        "appliesTo": [
         "fix"
        ]
@@ -1643,7 +1673,7 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 6311,
+       "price": 8765,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1652,7 +1682,7 @@
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 31242,
+       "price": 43391,
        "appliesTo": [
         "fix"
        ]
@@ -1660,7 +1690,7 @@
       {
        "id": "vfd-6way-aoe",
        "label": "6-way VFD in LT (all operation)",
-       "price": 23298,
+       "price": 32358,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1669,7 +1699,7 @@
       {
        "id": "ct-limit",
        "label": "CT limit switch",
-       "price": 1882,
+       "price": 2327,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1693,10 +1723,6 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
      "lift": {
@@ -1706,42 +1732,45 @@
        9,
        12
       ],
-      "max": 12
+      "max": 30
      },
      "choices": [
       {
        "id": "fix",
        "label": "Fixed type",
        "tiers": {
-        "6": 113926,
-        "9": 127442,
-        "12": 132334
-       }
+        "6": 158231,
+        "9": 177003,
+        "12": 183798
+       },
+       "extraPerM": 2268
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "tiers": {
-        "6": 160243,
-        "9": 183978,
-        "12": 188876
-       }
+        "6": 222560,
+        "9": 255525,
+        "12": 262327
+       },
+       "extraPerM": 2268
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
        "tiers": {
-        "6": 337211,
-        "9": 397894,
-        "12": 402881
-       }
+        "6": 468348,
+        "9": 552631,
+        "12": 559557
+       },
+       "extraPerM": 2268
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 21495,
+       "price": 29854,
        "appliesTo": [
         "fix",
         "aoe",
@@ -1751,7 +1780,7 @@
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 38503,
+       "price": 53476,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1760,7 +1789,7 @@
       {
        "id": "ct-brake",
        "label": "CT brake",
-       "price": 5847,
+       "price": 8121,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1769,7 +1798,7 @@
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 14255,
+       "price": 19798,
        "appliesTo": [
         "fix"
        ]
@@ -1777,7 +1806,7 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 6311,
+       "price": 8765,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1786,7 +1815,7 @@
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 31242,
+       "price": 43391,
        "appliesTo": [
         "fix"
        ]
@@ -1794,7 +1823,7 @@
       {
        "id": "vfd-6way-aoe",
        "label": "6-way VFD in LT (all operation)",
-       "price": 23298,
+       "price": 32358,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1803,7 +1832,7 @@
       {
        "id": "ct-limit",
        "label": "CT limit switch",
-       "price": 1882,
+       "price": 2327,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1827,10 +1856,6 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
      "lift": {
@@ -1840,42 +1865,45 @@
        9,
        12
       ],
-      "max": 12
+      "max": 30
      },
      "choices": [
       {
        "id": "fix",
        "label": "Fixed type",
        "tiers": {
-        "6": 161926,
-        "9": 176069,
-        "12": 179371
-       }
+        "6": 224897,
+        "9": 244541,
+        "12": 249127
+       },
+       "extraPerM": 8017
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "tiers": {
-        "6": 224676,
-        "9": 238856,
-        "12": 256173
-       }
+        "6": 312050,
+        "9": 331744,
+        "12": 355796
+       },
+       "extraPerM": 8017
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
        "tiers": {
-        "6": 453145,
-        "9": 493139,
-        "12": 522167
-       }
+        "6": 629368,
+        "9": 684915,
+        "12": 725231
+       },
+       "extraPerM": 8017
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 23923,
+       "price": 33227,
        "appliesTo": [
         "fix",
         "aoe",
@@ -1885,7 +1913,7 @@
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 40639,
+       "price": 56442,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1894,7 +1922,7 @@
       {
        "id": "ct-brake",
        "label": "CT brake",
-       "price": 5981,
+       "price": 8307,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1903,7 +1931,7 @@
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 14260,
+       "price": 19805,
        "appliesTo": [
         "fix"
        ]
@@ -1911,7 +1939,7 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 6311,
+       "price": 8765,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1920,7 +1948,7 @@
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 31328,
+       "price": 43510,
        "appliesTo": [
         "fix"
        ]
@@ -1928,7 +1956,7 @@
       {
        "id": "vfd-6way-aoe",
        "label": "6-way VFD in LT (all operation)",
-       "price": 23378,
+       "price": 32470,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1937,7 +1965,7 @@
       {
        "id": "ct-limit",
        "label": "CT limit switch",
-       "price": 1882,
+       "price": 2327,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -1961,10 +1989,6 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
      "lift": {
@@ -1974,42 +1998,45 @@
        9,
        12
       ],
-      "max": 12
+      "max": 30
      },
      "choices": [
       {
        "id": "fix",
        "label": "Fixed type",
        "tiers": {
-        "6": 185427,
-        "9": 209115,
-        "12": 218180
-       }
+        "6": 257537,
+        "9": 290438,
+        "12": 303028
+       },
+       "extraPerM": 3952
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "tiers": {
-        "6": 249503,
-        "9": 288035,
-        "12": 296571
-       }
+        "6": 346532,
+        "9": 400049,
+        "12": 411904
+       },
+       "extraPerM": 3952
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
        "tiers": {
-        "6": 505804,
-        "9": 570987,
-        "12": 579812
-       }
+        "6": 702506,
+        "9": 793037,
+        "12": 805295
+       },
+       "extraPerM": 3952
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 25586,
+       "price": 35537,
        "appliesTo": [
         "fix",
         "aoe",
@@ -2019,7 +2046,7 @@
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 42306,
+       "price": 58758,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2028,7 +2055,7 @@
       {
        "id": "ct-brake",
        "label": "CT brake",
-       "price": 5981,
+       "price": 8307,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2037,7 +2064,7 @@
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 14260,
+       "price": 19805,
        "appliesTo": [
         "fix"
        ]
@@ -2045,7 +2072,7 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 5396,
+       "price": 7495,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2054,7 +2081,7 @@
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 34446,
+       "price": 47842,
        "appliesTo": [
         "fix"
        ]
@@ -2062,7 +2089,7 @@
       {
        "id": "vfd-6way-aoe",
        "label": "6-way VFD in LT (all operation)",
-       "price": 25582,
+       "price": 35531,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2071,7 +2098,7 @@
       {
        "id": "ct-limit",
        "label": "CT limit switch",
-       "price": 1882,
+       "price": 2327,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2095,10 +2122,6 @@
       [
        "Series",
        "M series"
-      ],
-      [
-       "Lift options",
-       "6 / 9 / 12 m"
       ]
      ],
      "lift": {
@@ -2108,42 +2131,45 @@
        9,
        12
       ],
-      "max": 12
+      "max": 30
      },
      "choices": [
       {
        "id": "fix",
        "label": "Fixed type",
        "tiers": {
-        "6": 233179,
-        "9": 261979,
-        "12": 271833
-       }
+        "6": 323860,
+        "9": 363860,
+        "12": 377546
+       },
+       "extraPerM": 3442
       },
       {
        "id": "aoe",
        "label": "All operation electric",
        "tiers": {
-        "6": 300013,
-        "9": 344895,
-        "12": 352329
-       }
+        "6": 416685,
+        "9": 479020,
+        "12": 489345
+       },
+       "extraPerM": 3442
       },
       {
        "id": "aoe-fp",
        "label": "All operation electric, flameproof",
        "tiers": {
-        "6": 579313,
-        "9": 696639,
-        "12": 703317
-       }
+        "6": 804601,
+        "9": 967554,
+        "12": 976830
+       },
+       "extraPerM": 3442
       }
      ],
      "addons": [
       {
        "id": "vfd-mh",
        "label": "VFD drive in main hoist",
-       "price": 27040,
+       "price": 37555,
        "appliesTo": [
         "fix",
         "aoe",
@@ -2153,7 +2179,7 @@
       {
        "id": "vfd-aoe",
        "label": "VFD drive in all operations",
-       "price": 43607,
+       "price": 60565,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2162,7 +2188,7 @@
       {
        "id": "ct-brake",
        "label": "CT brake",
-       "price": 5981,
+       "price": 8307,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2171,7 +2197,7 @@
       {
        "id": "panel-2-6",
        "label": "Panel upgrade 2-way to 6-way",
-       "price": 14758,
+       "price": 20497,
        "appliesTo": [
         "fix"
        ]
@@ -2179,7 +2205,7 @@
       {
        "id": "panel-4-6",
        "label": "Panel upgrade 4-way to 6-way",
-       "price": 6797,
+       "price": 9440,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2188,7 +2214,7 @@
       {
        "id": "vfd-6way-fix",
        "label": "6-way VFD in LT (fixed type)",
-       "price": 34458,
+       "price": 47858,
        "appliesTo": [
         "fix"
        ]
@@ -2196,7 +2222,7 @@
       {
        "id": "vfd-6way-aoe",
        "label": "6-way VFD in LT (all operation)",
-       "price": 26497,
+       "price": 36801,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2205,7 +2231,7 @@
       {
        "id": "ct-limit",
        "label": "CT limit switch",
-       "price": 1882,
+       "price": 2327,
        "appliesTo": [
         "aoe",
         "aoe-fp"
@@ -2300,7 +2326,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 130327
+       "price": 181010
       }
      ],
      "addons": [],
@@ -2332,7 +2358,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 153449
+       "price": 213124
       }
      ],
      "addons": [],
@@ -2364,7 +2390,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 166180
+       "price": 230806
       }
      ],
      "addons": [],
@@ -2396,7 +2422,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 167244
+       "price": 232284
       }
      ],
      "addons": [],
@@ -2428,7 +2454,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 192648
+       "price": 267567
       }
      ],
      "addons": [],
@@ -2460,7 +2486,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 193775
+       "price": 269132
       }
      ],
      "addons": [],
@@ -2492,7 +2518,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 207834
+       "price": 288658
       }
      ],
      "addons": [],
@@ -2524,7 +2550,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 228796
+       "price": 317772
       }
      ],
      "addons": [],
@@ -2556,7 +2582,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 228033
+       "price": 316713
       }
      ],
      "addons": [],
@@ -2588,7 +2614,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 234615
+       "price": 325855
       }
      ],
      "addons": [],
@@ -2620,7 +2646,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 284990
+       "price": 395820
       }
      ],
      "addons": [],
@@ -2652,7 +2678,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 292144
+       "price": 405755
       }
      ],
      "addons": [],
@@ -2684,7 +2710,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 322207
+       "price": 447509
       }
      ],
      "addons": [],
@@ -2716,7 +2742,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 327121
+       "price": 454335
       }
      ],
      "addons": [],
@@ -2748,7 +2774,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 330626
+       "price": 459203
       }
      ],
      "addons": [],
@@ -2780,7 +2806,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 333528
+       "price": 463233
       }
      ],
      "addons": [],
@@ -2812,7 +2838,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 356766
+       "price": 495508
       }
      ],
      "addons": [],
@@ -2844,7 +2870,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 365859
+       "price": 508137
       }
      ],
      "addons": [],
@@ -2876,7 +2902,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 379971
+       "price": 527738
       }
      ],
      "addons": [],
@@ -2908,7 +2934,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 386102
+       "price": 536253
       }
      ],
      "addons": [],
@@ -2940,7 +2966,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 388927
+       "price": 540176
       }
      ],
      "addons": [],
@@ -2972,7 +2998,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 394547
+       "price": 547982
       }
      ],
      "addons": [],
@@ -3004,7 +3030,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 388019
+       "price": 538915
       }
      ],
      "addons": [],
@@ -3036,7 +3062,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 394242
+       "price": 547558
       }
      ],
      "addons": [],
@@ -3068,7 +3094,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 407822
+       "price": 566419
       }
      ],
      "addons": [],
@@ -3100,7 +3126,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 409862
+       "price": 569253
       }
      ],
      "addons": [],
@@ -3132,7 +3158,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 415555
+       "price": 577159
       }
      ],
      "addons": [],
@@ -3164,7 +3190,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 448858
+       "price": 623414
       }
      ],
      "addons": [],
@@ -3196,7 +3222,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 393997
+       "price": 547218
       }
      ],
      "addons": [],
@@ -3228,7 +3254,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 404102
+       "price": 561253
       }
      ],
      "addons": [],
@@ -3260,7 +3286,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 425378
+       "price": 590802
       }
      ],
      "addons": [],
@@ -3292,7 +3318,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 451349
+       "price": 626873
       }
      ],
      "addons": [],
@@ -3324,7 +3350,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 441806
+       "price": 613619
       }
      ],
      "addons": [],
@@ -3356,7 +3382,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 452223
+       "price": 628088
       }
      ],
      "addons": [],
@@ -3388,7 +3414,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 467176
+       "price": 648855
       }
      ],
      "addons": [],
@@ -3420,7 +3446,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 499751
+       "price": 694098
       }
      ],
      "addons": [],
@@ -3452,7 +3478,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 565875
+       "price": 785937
       }
      ],
      "addons": [],
@@ -3484,7 +3510,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 532029
+       "price": 738929
       }
      ],
      "addons": [],
@@ -3516,7 +3542,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 548648
+       "price": 762010
       }
      ],
      "addons": [],
@@ -3548,7 +3574,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 589397
+       "price": 818606
       }
      ],
      "addons": [],
@@ -3580,7 +3606,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 600375
+       "price": 833854
       }
      ],
      "addons": [],
@@ -3612,7 +3638,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 700344
+       "price": 972700
       }
      ],
      "addons": [],
@@ -3644,7 +3670,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 716909
+       "price": 995706
       }
      ],
      "addons": [],
@@ -3676,7 +3702,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 878378
+       "price": 1219969
       }
      ],
      "addons": [],
@@ -3708,7 +3734,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 883430
+       "price": 1226987
       }
      ],
      "addons": [],
@@ -3740,7 +3766,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 1112793
+       "price": 1545546
       }
      ],
      "addons": [],
@@ -3772,7 +3798,7 @@
       {
        "id": "standard",
        "label": "Standard",
-       "price": 1244024
+       "price": 1727812
       }
      ],
      "addons": [],
@@ -3800,15 +3826,9 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 853602
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
     },
     {
      "id": "ewm-30t-3a",
@@ -3832,15 +3852,9 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 1000006
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
     }
    ]
   },
@@ -3854,9 +3868,9 @@
      "id": "worm-0.5t",
      "family": "manual-winch",
      "series": "Worm gear winch",
-     "model": "HWF/KWW 0.5T",
+     "model": "HWF 0.5T",
      "capacity": 0.5,
-     "name": "HWF/KWW 0.5T",
+     "name": "HWF 0.5T",
      "specs": [
       [
        "Capacity",
@@ -3872,45 +3886,7 @@
       {
        "id": "hwf",
        "label": "HWF (standard)",
-       "price": 3545
-      },
-      {
-       "id": "kww",
-       "label": "KWW",
-       "price": 5043
-      }
-     ],
-     "addons": [],
-     "priceOnRequest": false
-    },
-    {
-     "id": "worm-1t",
-     "family": "manual-winch",
-     "series": "Worm gear winch",
-     "model": "HWF/KWW 1T",
-     "capacity": 1.0,
-     "name": "HWF/KWW 1T",
-     "specs": [
-      [
-       "Capacity",
-       "1 Ton"
-      ],
-      [
-       "Series",
-       "Worm gear winch"
-      ]
-     ],
-     "lift": null,
-     "choices": [
-      {
-       "id": "hwf",
-       "label": "HWF (standard)",
-       "price": 4602
-      },
-      {
-       "id": "kww",
-       "label": "KWW",
-       "price": 6369
+       "price": 5214
       }
      ],
      "addons": [],
@@ -3934,11 +3910,33 @@
       ]
      ],
      "lift": null,
+     "choices": [],
+     "addons": [],
+     "priceOnRequest": true
+    },
+    {
+     "id": "worm-1t",
+     "family": "manual-winch",
+     "series": "Worm gear winch",
+     "model": "HWF 1T",
+     "capacity": 1.0,
+     "name": "HWF 1T",
+     "specs": [
+      [
+       "Capacity",
+       "1 Ton"
+      ],
+      [
+       "Series",
+       "Worm gear winch"
+      ]
+     ],
+     "lift": null,
      "choices": [
       {
-       "id": "standard",
-       "label": "Standard",
-       "price": 16814
+       "id": "hwf",
+       "label": "HWF (standard)",
+       "price": 6768
       }
      ],
      "addons": [],
@@ -3948,9 +3946,9 @@
      "id": "worm-1.5t",
      "family": "manual-winch",
      "series": "Worm gear winch",
-     "model": "HWF/KWW 1.5T",
+     "model": "HWF 1.5T",
      "capacity": 1.5,
-     "name": "HWF/KWW 1.5T",
+     "name": "HWF 1.5T",
      "specs": [
       [
        "Capacity",
@@ -3966,40 +3964,7 @@
       {
        "id": "hwf",
        "label": "HWF (standard)",
-       "price": 6402
-      },
-      {
-       "id": "kww",
-       "label": "KWW",
-       "price": 8688
-      }
-     ],
-     "addons": [],
-     "priceOnRequest": false
-    },
-    {
-     "id": "kcw-2t",
-     "family": "manual-winch",
-     "series": "Crab winch",
-     "model": "KCW 2T",
-     "capacity": 2.0,
-     "name": "KCW 2T",
-     "specs": [
-      [
-       "Capacity",
-       "2 Ton"
-      ],
-      [
-       "Series",
-       "Crab winch"
-      ]
-     ],
-     "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 84244
+       "price": 9415
       }
      ],
      "addons": [],
@@ -4023,27 +3988,21 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 25656
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
     },
     {
-     "id": "kcw-3t",
+     "id": "kcw-2t",
      "family": "manual-winch",
      "series": "Crab winch",
-     "model": "KCW 3T",
-     "capacity": 3.0,
-     "name": "KCW 3T",
+     "model": "KCW 2T",
+     "capacity": 2.0,
+     "name": "KCW 2T",
      "specs": [
       [
        "Capacity",
-       "3 Ton"
+       "2 Ton"
       ],
       [
        "Series",
@@ -4051,15 +4010,9 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 106645
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
     },
     {
      "id": "hcw-3t",
@@ -4079,15 +4032,31 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 40776
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
+    },
+    {
+     "id": "kcw-3t",
+     "family": "manual-winch",
+     "series": "Crab winch",
+     "model": "KCW 3T",
+     "capacity": 3.0,
+     "name": "KCW 3T",
+     "specs": [
+      [
+       "Capacity",
+       "3 Ton"
+      ],
+      [
+       "Series",
+       "Crab winch"
+      ]
+     ],
+     "lift": null,
+     "choices": [],
+     "addons": [],
+     "priceOnRequest": true
     },
     {
      "id": "kcw-4t",
@@ -4107,15 +4076,9 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 152215
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
     },
     {
      "id": "hcw-5t",
@@ -4135,15 +4098,9 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 68577
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
     },
     {
      "id": "hcw-10t",
@@ -4163,15 +4120,53 @@
       ]
      ],
      "lift": null,
-     "choices": [
-      {
-       "id": "standard",
-       "label": "Standard",
-       "price": 76462
-      }
-     ],
+     "choices": [],
      "addons": [],
-     "priceOnRequest": false
+     "priceOnRequest": true
+    },
+    {
+     "id": "hcw-15t",
+     "family": "manual-winch",
+     "series": "Manual crab winch",
+     "model": "HCW 15T",
+     "capacity": 15.0,
+     "name": "HCW 15T",
+     "specs": [
+      [
+       "Capacity",
+       "15 Ton"
+      ],
+      [
+       "Series",
+       "Manual crab winch"
+      ]
+     ],
+     "lift": null,
+     "choices": [],
+     "addons": [],
+     "priceOnRequest": true
+    },
+    {
+     "id": "hcw-20t",
+     "family": "manual-winch",
+     "series": "Manual crab winch",
+     "model": "HCW 20T",
+     "capacity": 20.0,
+     "name": "HCW 20T",
+     "specs": [
+      [
+       "Capacity",
+       "20 Ton"
+      ],
+      [
+       "Series",
+       "Manual crab winch"
+      ]
+     ],
+     "lift": null,
+     "choices": [],
+     "addons": [],
+     "priceOnRequest": true
     }
    ]
   },
@@ -4203,7 +4198,7 @@
       {
        "id": "standard",
        "label": "With nylon wheel",
-       "price": 37062
+       "price": 46327
       }
      ],
      "addons": [],
@@ -4231,12 +4226,12 @@
       {
        "id": "hst",
        "label": "Single scissor",
-       "price": 42187
+       "price": 52734
       },
       {
        "id": "hds",
        "label": "Double scissor",
-       "price": 46442
+       "price": 58052
       }
      ],
      "addons": [],
@@ -4264,12 +4259,12 @@
       {
        "id": "hst",
        "label": "Single scissor",
-       "price": 47703
+       "price": 59628
       },
       {
        "id": "hds",
        "label": "Double scissor",
-       "price": 53961
+       "price": 67451
       }
      ],
      "addons": [],
@@ -4297,7 +4292,7 @@
       {
        "id": "standard",
        "label": "With nylon wheel",
-       "price": 44188
+       "price": 55235
       }
      ],
      "addons": [],
@@ -6595,7 +6590,8 @@
   }
  ],
  "warnings": [
-  "R7618C0: title has no complete part number: ELECTRIC WINCH MACHINE 3Ton (PART No. AM",
-  "R8811C0 AM575TEWM: part number not recognised (incomplete or new product type)"
+  "LP row 178: marked 'No Price list' (25 Ton electric winch)",
+  "LP row 179: marked 'No Price list' (30 Ton electric winch)",
+  "M1, 2 Ton: LP has no extra/metre price for this machine"
  ]
 }

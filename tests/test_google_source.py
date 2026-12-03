@@ -72,7 +72,7 @@ class GoogleSourceTests(unittest.TestCase):
             importlib.reload(sync_prices)
             return sync_prices.rows_from_google(), calls
 
-    def test_reads_fg_tab_of_newest_copy_in_the_folder(self):
+    def test_reads_lp_tab_of_newest_copy_in_the_folder(self):
         files = [{"id": "NEWEST", "name": "Copy of Cost Sheet ", "modifiedTime": "2026-12-02T10:00:00Z"}]
         (rows, modified), calls = self.run_source(files, ["Child Parts", "FG", "LP"], [["x", 1]])
         self.assertEqual(rows, [["x", 1]])
@@ -80,23 +80,24 @@ class GoogleSourceTests(unittest.TestCase):
         self.assertEqual(calls["sheet_id"], "NEWEST")
         self.assertIn("'FOLDER123' in parents", calls["drive_query"])
         self.assertEqual(calls["order"], "modifiedTime desc")
+        self.assertEqual(calls["values"]["range"], "LP")
         self.assertEqual(calls["values"]["valueRenderOption"], "UNFORMATTED_VALUE")
 
     def test_no_copy_in_folder_is_a_clear_error(self):
         with self.assertRaises(SystemExit) as cm:
-            self.run_source([], ["FG"])
+            self.run_source([], ["LP"])
         self.assertIn("shared with the service account", str(cm.exception))
 
-    def test_copy_without_fg_tab_is_a_clear_error(self):
+    def test_copy_without_lp_tab_is_a_clear_error(self):
         files = [{"id": "X", "name": "Copy of Cost Sheet", "modifiedTime": "t"}]
         with self.assertRaises(SystemExit) as cm:
             self.run_source(files, ["Sheet1"])
-        self.assertIn("no 'FG' tab", str(cm.exception))
+        self.assertIn("no 'LP' tab", str(cm.exception))
 
     def test_read_only_scopes_only(self):
         files = [{"id": "X", "name": "Copy of Cost Sheet", "modifiedTime": "t"}]
         import importlib
-        mods, _ = install_fakes(files, ["FG"], [["a"]])
+        mods, _ = install_fakes(files, ["LP"], [["a"]])
         seen = {}
         mods["google.oauth2.service_account"].Credentials.from_service_account_info = lambda info, scopes: seen.setdefault("scopes", scopes)
         with mock.patch.dict(sys.modules, mods), mock.patch.dict(os.environ, self.ENV):

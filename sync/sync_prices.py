@@ -6,7 +6,7 @@ Sources (pick one):
   --google             read the newest "Copy of Cost Sheet" in the Drive folder given
                        by DRIVE_FOLDER_ID, using the service account in GCP_SA_KEY
 
-Price = the Minimum Selling Price row of each product block in the FG tab (no markups).
+Price = the list price in the LP tab.
 
 Exit code 1 means a human should look: a price jumped >25%, a product vanished,
 or the sheet layout changed. In that case the previous prices are kept.
@@ -23,12 +23,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_prices
-from fg_parser import parse_fg
+from lp_parser import LayoutError, parse_lp
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "site" / "data"
 SHEET_NAME = "Copy of Cost Sheet"
-FG_TAB = "FG"
+PRICE_TAB = "LP"
 CHANGES_KEEP = 300
 
 
@@ -36,7 +36,7 @@ def rows_from_xlsx(path: str) -> tuple[list[list], str | None]:
     import openpyxl
 
     wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
-    return [list(r) for r in wb[FG_TAB].iter_rows(values_only=True)], None
+    return [list(r) for r in wb[PRICE_TAB].iter_rows(values_only=True)], None
 
 
 def rows_from_google() -> tuple[list[list], str | None]:
@@ -60,10 +60,10 @@ def rows_from_google() -> tuple[list[list], str | None]:
     newest = found[0]
     tabs = [s["properties"]["title"] for s in sheets.spreadsheets().get(
         spreadsheetId=newest["id"], fields="sheets.properties.title").execute()["sheets"]]
-    if FG_TAB not in tabs:
-        sys.exit(f"The newest copy has no '{FG_TAB}' tab (tabs: {tabs})")
+    if PRICE_TAB not in tabs:
+        sys.exit(f"The newest copy has no '{PRICE_TAB}' tab (tabs: {tabs})")
     values = sheets.spreadsheets().values().get(
-        spreadsheetId=newest["id"], range=FG_TAB, valueRenderOption="UNFORMATTED_VALUE").execute().get("values", [])
+        spreadsheetId=newest["id"], range=PRICE_TAB, valueRenderOption="UNFORMATTED_VALUE").execute().get("values", [])
     return values, newest["modifiedTime"]
 
 
@@ -80,13 +80,13 @@ def main() -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows, modified = rows_from_google() if args.google else rows_from_xlsx(args.xlsx)
-    parse = parse_fg(rows)
     static = json.loads((Path(__file__).with_name("static_unpriced.json")).read_text())
     discontinued = frozenset(json.loads(Path(__file__).with_name("discontinued.json").read_text())["items"])
 
     try:
+        parse = parse_lp(rows)
         doc, warnings = build_prices.build_document(parse, static, discontinued, source_modified=modified)
-    except build_prices.BuildError as exc:
+    except (build_prices.BuildError, LayoutError) as exc:
         print(f"SYNC FAILED: {exc}", file=sys.stderr)
         return 1
 

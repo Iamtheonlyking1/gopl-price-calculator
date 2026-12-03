@@ -12,17 +12,22 @@ Old copies can stay in the folder. The site always reads the newest one.
 
 ## What the website takes from the sheet
 
-Only the **FG** tab. For every product block it reads the **Minimum Selling Price (MSP)** row and shows that number, rounded to the rupee, as the price. Add-ons come from the block's "Add ons" rows, and extra lift per metre from its "Extra /Mtr" row. No markup is added. The site never reads the LP tab, part costs or margins, but the MSP itself is now public on the website.
+Only the **LP** (list price) tab. The site shows each list price rounded to the rupee.
+
+- A type with no extra/metre price of its own uses the standard extra/metre price of the same machine.
+- Wire rope hoists longer than 12 m cost the 12 m price plus the extra/metre price.
+- A product with no list price in LP shows **Price on request**.
+- Keep the table headers and columns where they are. If a column moves, the sync stops with an error instead of publishing wrong numbers.
 
 ## Safety checks (why a price may not change)
 
 - A price that moves **more than 25%** in one sync is held back at its old value, and the GitHub run fails so you get an email. Check the new number in the sheet, then run the workflow again after fixing it or tell the developer to raise the limit.
 - A product that disappears from the sheet keeps its last price.
-- The site's footer link **Data checks** lists anything the sync could not use (for example a block with a cut-off part number).
+- The site's footer link **Data checks** lists anything the sync could not use (for example a row marked 'No Price list').
 
-## New product types
+## New products
 
-Gantry cranes, shearleg tripods and hydraulic pallet trucks are listed as **Price on request** because the cost sheet has no costing for them yet. When you add their blocks to FG, the title format must be understood by `sync/catalog.py`. Ask the developer to add the rule (a few lines). A new capacity of an existing product needs nothing: it appears automatically.
+Add the row to the matching table in LP, using the same style of model label (for example `RB2`, `GBT5`, `MC1/1TON`, `M2/3TON` with `6 MTR`, or an electric winch part number). A new kind of table needs a few lines in `sync/lp_parser.py`. To stop selling a model, add its id to `sync/discontinued.json`.
 
 ## One-time setup (about 15 minutes)
 

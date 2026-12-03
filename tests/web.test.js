@@ -57,6 +57,12 @@ test("wire rope hoist price comes from the lift tier; missing tier is on request
   assert.equal(missing.ok, false);
   assert.match(missing.reason, /on request/);
 });
+test("wire rope hoist longer than 12 m adds the per-metre rate to the 12 m price", () => {
+  const item = { ...ewrh, choices: [{ id: "fix", label: "Fixed type", tiers: { 6: 100, 12: 1000 }, extraPerM: 50 }] };
+  const p = priceLine(item, { choiceId: "fix", lift: 15 }, RULES);
+  assert.deepEqual([p.base, p.liftExtra, p.unit], [1000, 150, 1150]);
+  assert.equal(priceLine(item, { choiceId: "fix", lift: 9 }, RULES).ok, false);
+});
 test("add-ons only apply to the choices they are listed for", () => {
   const fix = priceLine(ewrh, { choiceId: "fix", lift: 6, addons: ["ct", "vfd"] }, RULES);
   assert.deepEqual(fix.addons.map((a) => a.id), ["vfd"]);

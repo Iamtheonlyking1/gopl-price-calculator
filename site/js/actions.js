@@ -41,7 +41,7 @@ export const actions = {
     const s = current(ctx);
     const next = s.item.choices.find((c) => c.id === el.dataset.id);
     // keep the chosen lift when the new type offers it, otherwise fall back to that type's default
-    const keep = s.item.lift?.mode === "tiers" ? next.tiers?.[String(s.sel.lift)] != null : s.item.lift?.mode === "per-metre" ? !!next.extraPerM : false;
+    const keep = s.item.lift?.mode === "tiers" ? next.tiers?.[String(s.sel.lift)] != null || (s.sel.lift > 12 && !!next.extraPerM) : s.item.lift?.mode === "per-metre" ? !!next.extraPerM : false;
     ctx.setQuery({ c: next.id, lift: keep ? s.sel.lift : null });
   },
   lift: (ctx, el) => ctx.setQuery({ lift: el.dataset.val }),
@@ -52,8 +52,11 @@ export const actions = {
   },
   liftinput(ctx, el) {
     const s = current(ctx);
-    if (!s || s.opts.mode !== "perMetre") return;
     const v = Number(el.value);
+    if (s?.opts.beyond) {
+      return ctx.setQuery({ lift: v > s.opts.beyond.from ? clamp(Math.round(v * 2) / 2, s.opts.beyond.from, s.opts.beyond.max) : s.opts.beyond.from });
+    }
+    if (!s || s.opts.mode !== "perMetre") return;
     ctx.setQuery({ lift: Number.isFinite(v) && v > 0 ? clamp(Math.round(v * 2) / 2, s.opts.min, s.opts.max) : s.opts.included });
   },
   addon(ctx, el) {

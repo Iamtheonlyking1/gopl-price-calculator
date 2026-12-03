@@ -1,8 +1,6 @@
-"""Build the public prices.json from parsed FG blocks.
+"""Build the public prices.json from the parsed LP (list price) tab.
 
-The price of a product is the Minimum Selling Price (MSP) row of its FG block,
-rounded to whole rupees. Nothing else from the costing (part costs, margins) is
-read into the output.
+Every price is an LP list price rounded to whole rupees.
 """
 from __future__ import annotations
 
@@ -10,99 +8,105 @@ import copy
 import datetime as dt
 import json
 import math
-from collections import defaultdict
-from typing import Any
 
-import catalog
-from catalog import Entry, FAMILIES, INCLUDED_LIFT_M
-from fg_parser import ParseResult
+from lp_parser import Offer, ParseResult
 
 SCHEMA_VERSION = 1
 MAX_JUMP = 0.25  # a price moving more than 25% in one sync is held back for review
-PER_METRE_GROUPS = {"cpb", "trolley", "ech"}
+INCLUDED_LIFT_M = 3.0  # chain pulley blocks, trolleys and chain hoists include 3 m
+MAX_LIFT_M = 30
+PER_METRE_FAMILIES = {"chain-pulley-block", "monorail-trolley", "electric-chain-hoist"}
+NO_LIFT_CHOICES = {"bare", "push-pull"}  # no lifting chain, so no per-metre charge
+STANDARD_CHOICES = ("standard", "fix", "geared")
 LIFT_PRESETS = [3, 4.5, 6, 9, 12]
-CHOICE_ORDER = ["standard", "fix", "geared", "hwf", "hst", "aoe", "kww", "hds", "push-pull", "aoe-fp", "isi", "spark", "bare"]
+CHOICE_ORDER = ["standard", "fix", "geared", "hwf", "hst", "aoe", "hds", "push-pull", "aoe-fp", "isi", "spark", "bare"]
 RULES = {"gstPercent": 18, "maxDiscountPercent": 30, "packingPercent": 5}
+FAMILIES = [  # order of the cards on the site
+    ("chain-pulley-block", "Chain Pulley Blocks", "Robo and Classic series, 1 to 25 Ton", "chain"),
+    ("monorail-trolley", "Monorail Travelling Trolleys", "Geared and push-pull, 1 to 20 Ton", "trolley"),
+    ("electric-chain-hoist", "Electric Chain Hoists", "MC series, 1 to 5 Ton", "hoist"),
+    ("wire-rope-hoist", "Electric Wire Rope Hoists", "M series", "rope"),
+    ("electric-winch", "Electric Winch Machines", "1 to 30 Ton", "winch"),
+    ("manual-winch", "Manual and Crab Winches", "Worm gear and crab winches", "winch-manual"),
+    ("hydraulics", "Hydraulic Equipment", "Floor cranes and scissor tables", "hydraulic"),
+    ("gantry-crane", "Portable Gantry Cranes", "Fixed and adjustable height", "gantry"),
+    ("tripod", "Shearleg Tripods", "Chain pulley stands", "tripod"),
+    ("pallet-truck", "Hydraulic Pallet Trucks", "Hand pallet trucks", "pallet"),
+]
 
 
 class BuildError(Exception):
     """Raised when the sheet cannot be turned into a trustworthy price list."""
 
 
-def price_of(msp: float | None) -> int | None:
-    """The selling price for a block: its MSP in whole rupees (None when missing or zero)."""
-    if msp is None or msp <= 0:
+def price_of(value: float | None) -> int | None:
+    """A list price in whole rupees (None when missing or zero)."""
+    if value is None or value <= 0:
         return None
-    return math.floor(msp + 0.5)  # round half up (Python's round() would send 0.5 to the even rupee)
+    return math.floor(value + 0.5)  # round half up (Python's round() would send 0.5 to the even rupee)
 
 
-def _item_name(e: Entry) -> str:
-    c = f"{e.capacity:g}"
-    if e.group == "ewm":
-        return f"{c} Ton, {e.meta['speed']:g} m/min, model {e.meta['letter']}"
-    if e.group == "cpb":
-        return f"{e.model}, {c} Ton"
-    return f"{e.model}, {c} Ton" if f"{e.capacity:g}" not in e.model else e.model
+def _item_name(o: Offer) -> str:
+    c = f"{o.capacity:g}"
+    if o.family == "electric-winch":
+        return f"{c} Ton, {o.meta['speed']:g} m/min, model {o.meta['letter']}"
+    if o.family == "chain-pulley-block":
+        return f"{o.model}, {c} Ton"
+    return o.model if c in o.model else f"{o.model}, {c} Ton"
 
 
-def _specs(e: Entry) -> list[list[str]]:
-    specs = [["Capacity", f"{e.capacity:g} Ton"], ["Series", e.series]]
-    if e.group == "ewm":
-        specs.append(["Rope speed", f"{e.meta['speed']:g} m/min"])
-    if e.group == "ewrh":
-        specs.append(["Lift options", "6 / 9 / 12 m"])
-    return specs
+def _new_item(o: Offer) -> dict:
+    specs = [["Capacity", f"{o.capacity:g} Ton"], ["Series", o.series]]
+    if o.family == "electric-winch":
+        specs.append(["Rope speed", f"{o.meta['speed']:g} m/min"])
+    lift = None
+    if o.family in PER_METRE_FAMILIES:
+        lift = {"mode": "per-metre", "included": INCLUDED_LIFT_M, "min": 1, "max": MAX_LIFT_M, "presets": LIFT_PRESETS}
+    elif o.family == "wire-rope-hoist":
+        lift = {"mode": "tiers", "tiers": [6, 9, 12], "max": MAX_LIFT_M}
+    return {"id": o.item_id, "family": o.family, "series": o.series, "model": o.model, "capacity": o.capacity,
+            "name": _item_name(o), "specs": specs, "lift": lift, "choices": [], "addons": [], "priceOnRequest": False,
+            "_sort": (o.capacity, o.meta.get("speed", 0), o.meta.get("letter", ""), o.model)}
 
 
 def build_document(parse: ParseResult, static_items: list[dict] | None = None, discontinued: frozenset[str] = frozenset(),
                    now: dt.datetime | None = None, source_modified: str | None = None) -> tuple[dict, list[str]]:
     """Return (document, warnings). Raises BuildError when nothing usable was found."""
-    warnings: list[str] = [n for n in parse.notes if not n.startswith("INFO")]
+    warnings: list[str] = list(parse.notes)
     items: dict[str, dict] = {}
-    entries: list[tuple[Entry, Any]] = []
-
-    for block in parse.blocks:
-        entry, why = catalog.classify(block)
-        if entry is None:
-            warnings.append(why or f"{block.where}: skipped")
+    for o in parse.offers:
+        if o.item_id in discontinued:
             continue
-        entries.append((entry, block))
-
-    for entry, block in entries:
-        item = items.setdefault(entry.item_id, {
-            "id": entry.item_id, "family": entry.family, "series": entry.series, "model": entry.model,
-            "capacity": entry.capacity, "name": _item_name(entry), "specs": _specs(entry),
-            "lift": _lift_config(entry), "choices": [], "addons": [], "priceOnRequest": False,
-            "_sort": (entry.capacity, entry.meta.get("speed", 0), entry.meta.get("letter", "")),
-        })
-        price = price_of(block.msp)
-        if price is None:
-            warnings.append(f"{block.where} {block.part_no}: MSP is missing or zero, product left out")
-            continue
-        choice = _choice(item, entry)
-        if entry.tier is not None:
-            choice.setdefault("tiers", {})[f"{entry.tier:g}"] = price
+        item = items.setdefault(o.item_id, _new_item(o))
+        choice = next((c for c in item["choices"] if c["id"] == o.choice_id), None)
+        if choice is None:
+            choice = {"id": o.choice_id, "label": o.choice_label}
+            item["choices"].append(choice)
+        if o.tier is not None:
+            choice.setdefault("tiers", {})[f"{o.tier:g}"] = price_of(o.price)
         else:
-            choice["price"] = price
-            if entry.group in PER_METRE_GROUPS and entry.choice_id != "bare":
+            choice["price"] = price_of(o.price)
+            if o.family in PER_METRE_FAMILIES and o.choice_id not in NO_LIFT_CHOICES:
                 choice["includedLift"] = INCLUDED_LIFT_M
-                extra = price_of(block.extra_msp)
-                if extra:
-                    choice["extraPerM"] = extra
-
-    _add_ewrh_addons(items, entries, warnings)
-
-    for item in items.values():
-        item["choices"] = [c for c in item["choices"] if c.get("price") or c.get("tiers")]
-        item["choices"].sort(key=lambda c: CHOICE_ORDER.index(c["id"]) if c["id"] in CHOICE_ORDER else 99)
-    items = {k: v for k, v in items.items() if v["choices"] and k not in discontinued}
+        if o.extra and o.choice_id not in NO_LIFT_CHOICES:
+            choice["extraPerM"] = price_of(o.extra)
     if not items:
-        raise BuildError("No priced products were found in the FG tab")
+        raise BuildError("No list prices were found in the LP tab")
 
-    for extra in static_items or []:
-        if extra["id"] not in items and extra["id"] not in discontinued:
-            items[extra["id"]] = {**extra, "choices": [], "addons": [], "lift": None, "priceOnRequest": True,
-                                  "_sort": (extra.get("capacity", 0), 0, extra.get("name", ""))}
+    for a in parse.addons:
+        if a.item_id in items:
+            items[a.item_id]["addons"].append(
+                {"id": a.addon_id, "label": a.label, "price": price_of(a.price), "appliesTo": list(a.applies_to)})
+    for item in items.values():
+        warnings += _apply_standard_extra(item)
+        item["choices"].sort(key=lambda c: CHOICE_ORDER.index(c["id"]) if c["id"] in CHOICE_ORDER else 99)
+
+    on_request = [dict(_new_item(o), lift=None) for o in parse.unpriced]
+    on_request += [{**s, "choices": [], "addons": [], "lift": None, "_sort": (s.get("capacity", 0), 0, "", s.get("name", ""))}
+                   for s in static_items or []]
+    for item in on_request:
+        if item["id"] not in items and item["id"] not in discontinued:
+            items[item["id"]] = {**item, "priceOnRequest": True}
 
     families = []
     for fid, name, blurb, icon in FAMILIES:
@@ -112,51 +116,23 @@ def build_document(parse: ParseResult, static_items: list[dict] | None = None, d
         families.append({"id": fid, "name": name, "blurb": blurb, "icon": icon, "items": fam_items})
 
     now = now or dt.datetime.now(dt.timezone.utc)
-    doc = {
-        "schema": SCHEMA_VERSION,
-        "updatedAt": now.isoformat(timespec="seconds"),
-        "sourceModifiedAt": source_modified,
-        "rules": RULES,
-        "families": families,
-        "warnings": warnings,
-    }
+    doc = {"schema": SCHEMA_VERSION, "updatedAt": now.isoformat(timespec="seconds"), "sourceModifiedAt": source_modified,
+           "rules": RULES, "families": families, "warnings": warnings}
     return doc, warnings
 
 
-def _lift_config(e: Entry) -> dict | None:
-    if e.group in PER_METRE_GROUPS:
-        return {"mode": "per-metre", "included": INCLUDED_LIFT_M, "min": 1, "max": 30, "presets": LIFT_PRESETS}
-    if e.group == "ewrh":
-        return {"mode": "tiers", "tiers": [6, 9, 12], "max": 12}
-    return None
-
-
-def _choice(item: dict, e: Entry) -> dict:
+def _apply_standard_extra(item: dict) -> list[str]:
+    """A type with no extra-per-metre price of its own uses the machine's standard one."""
+    if not item["lift"]:
+        return []
+    ordered = sorted(item["choices"], key=lambda c: c["id"] not in STANDARD_CHOICES)
+    standard = next((c["extraPerM"] for c in ordered if c.get("extraPerM")), None)
+    if standard is None:
+        return [f"{item['name']}: LP has no extra/metre price for this machine"]
     for c in item["choices"]:
-        if c["id"] == e.choice_id:
-            return c
-    c = {"id": e.choice_id, "label": e.choice_label}
-    item["choices"].append(c)
-    return c
-
-
-def _add_ewrh_addons(items: dict, entries: list, warnings: list[str]) -> None:
-    by_cap: dict[tuple, list[float]] = {}
-    for entry, block in entries:
-        if entry.group == "ewrh" and block.addon_msps:
-            if len(block.addon_msps) == len(catalog.EWRH_ADDONS):
-                by_cap[(entry.model, entry.capacity)] = block.addon_msps
-            else:
-                warnings.append(f"{block.where} {block.part_no}: expected {len(catalog.EWRH_ADDONS)} add-on rows, "
-                                f"found {len(block.addon_msps)}; add-ons skipped")
-    for item in items.values():
-        values = by_cap.get((item["model"], item["capacity"]))
-        if item["family"] != "wire-rope-hoist" or not values:
-            continue
-        for (aid, label, applies), msp in zip(catalog.EWRH_ADDONS, values):
-            price = price_of(msp)
-            if price:
-                item["addons"].append({"id": aid, "label": label, "price": price, "appliesTo": list(applies)})
+        if c["id"] not in NO_LIFT_CHOICES:
+            c.setdefault("extraPerM", standard)
+    return []
 
 
 # --- Safety net: hold back suspicious changes, log real ones ------------------
@@ -183,15 +159,15 @@ def guard_against_previous(new: dict, prev: dict | None, today: str,
     hard: list[str] = []
     changes: list[dict] = []
     new_leaves = {k: (c, f) for k, c, f in _leaves(new)}
-    new_ids = {i["id"] for fam in new["families"] for i in fam["items"]}
+    priced_ids = {i["id"] for fam in new["families"] for i in fam["items"] if not i.get("priceOnRequest")}
     names = {i["id"]: i["name"] for fam in prev["families"] for i in fam["items"]}
     for fam in prev["families"]:
         for item in fam["items"]:
-            if item["id"] in new_ids or item.get("priceOnRequest") or item["id"] in discontinued:
+            if item["id"] in priced_ids or item.get("priceOnRequest") or item["id"] in discontinued:
                 continue
             target = next(f for f in new["families"] if f["id"] == fam["id"])
-            target["items"].append(copy.deepcopy(item))
-            hard.append(f"{item['name']}: missing from the sheet, previous price kept")
+            target["items"] = [i for i in target["items"] if i["id"] != item["id"]] + [copy.deepcopy(item)]
+            hard.append(f"{item['name']}: no price in the sheet any more, previous price kept")
     prev_leaves = {k: (c, f) for k, c, f in _leaves(prev)}
     for key, (container, field) in new_leaves.items():
         if key not in prev_leaves:

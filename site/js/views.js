@@ -51,7 +51,7 @@ export function renderFamily(ctx, fid, q) {
   const allPriced = family.items.every((i) => i.priceOnRequest);
   return `${crumbs([["Home", "#/"], [family.name]])}
   <h1>${esc(family.name)}</h1><p class="muted">${esc(family.blurb)}</p>
-  ${allPriced ? `<div class="note warn section">${icon("info")}<span>Costing for this range is not finished yet. Prices are on request: call ${esc("011-46802215 / 9811628456")}.</span></div>` : ""}
+  ${allPriced ? `<div class="note warn section">${icon("info")}<span>There is no list price for this range yet. Prices are on request: call ${esc("011-46802215 / 9811628456")}.</span></div>` : ""}
   ${seriesList.length > 1 ? `<div class="section"><div class="chips" role="group" aria-label="Series">${chip("All series", "s", "", !series)}${seriesList.map((s) => chip(s, "s", s, series === s)).join("")}</div></div>` : ""}
   ${caps.length > 1 ? `<div class="section"><h2>Capacity</h2><div class="chips" role="group" aria-label="Capacity">${chip("All", "cap", "", cap == null)}${caps.map((c) => chip(`${num(c)} T`, "cap", c, cap === c)).join("")}</div></div>` : ""}
   <div class="list section">${items.map((i) => itemCard(ctx, i)).join("") || `<p class="muted">No products match this filter.</p>`}</div>`;
@@ -73,7 +73,7 @@ export function selectionFromRoute(ctx, itemId, q) {
   const choice = choiceOf(item, q.get("c"));
   const opts = liftOptions(item, choice);
   let lift = q.get("lift") != null && q.get("lift") !== "" ? Number(q.get("lift")) : defaultLift(item, choice);
-  if (opts.mode === "tiers" && !opts.tiers.some((t) => t.value === lift)) lift = defaultLift(item, choice);
+  if (opts.mode === "tiers" && !opts.tiers.some((t) => t.value === lift) && !(opts.beyond && lift > opts.beyond.from && lift <= opts.beyond.max)) lift = defaultLift(item, choice);
   const valid = new Set(addonsFor(item, choice || {}).map((a) => a.id));
   const addons = (q.get("a") || "").split(",").filter((id) => valid.has(id));
   const sel = { choiceId: choice?.id, lift, addons, qty: Math.max(1, Number(q.get("n")) || 1), discountPct: Number(q.get("d")) || 0 };
@@ -90,7 +90,7 @@ export function renderItem(ctx, itemId, q) {
 
   if (item.priceOnRequest) {
     return `${head}<h1>${esc(item.name)}</h1><div class="section">${specs}</div>
-      <div class="card"><h2>Price on request</h2><p>Costing for this product is not finished yet, so there is no price yet. Call us for a quotation.</p>
+      <div class="card"><h2>Price on request</h2><p>There is no list price for this product yet. Call us for a quotation.</p>
       <a class="btn primary" href="tel:+911146802215">${icon("phone")} Call 011-46802215</a></div>`;
   }
 
@@ -103,7 +103,7 @@ export function renderItem(ctx, itemId, q) {
   if (opts.mode === "tiers") {
     lift = `<section class="section"><h2><span class="step">2</span> Lift height</h2><div class="chips" role="radiogroup" aria-label="Lift height">${opts.tiers.map((t) =>
       `<button class="chip" type="button" role="radio" aria-checked="${t.value === sel.lift}" aria-pressed="${t.value === sel.lift}" ${t.available ? "" : "disabled"} data-action="lift" data-val="${t.value}">${t.value} m${t.available ? "" : " (on request)"}</button>`).join("")}</div>
-      <p class="muted small" style="margin-top:8px">Need more than 12 m? Call us for a price.</p></section>`;
+      ${opts.beyond ? `<div class="field" style="margin-top:12px"><label for="lift">Longer lift (metres)</label><input id="lift" type="number" inputmode="decimal" min="${opts.beyond.from}" max="${opts.beyond.max}" step="0.5" value="${sel.lift > opts.beyond.from ? sel.lift : ""}" placeholder="above ${opts.beyond.from} m" data-action-change="liftinput" style="max-width:180px"><span class="hint">${opts.beyond.from} m price plus ${inr(opts.beyond.extraPerM)} for each extra metre.</span></div>` : `<p class="muted small" style="margin-top:8px">Need more than 12 m? Call us for a price.</p>`}</section>`;
   } else if (opts.mode === "perMetre") {
     lift = `<section class="section"><h2><span class="step">2</span> Lift height</h2>
       <div class="actions" style="align-items:center"><div class="stepper"><button type="button" aria-label="Reduce lift by half a metre" data-action="liftstep" data-d="-0.5">${icon("minus")}</button>
