@@ -1,5 +1,5 @@
 // Offline support: app files load from cache, price data is fetched fresh when online.
-const CACHE = "gopl-v1";
+const CACHE = "gopl-v2";
 const SHELL = ["./", "index.html", "css/style.css", "css/print.css", "js/app.js", "js/views.js", "js/actions.js", "js/pricing.js",
   "js/format.js", "js/search.js", "js/store.js", "js/quote.js", "js/icons.js", "js/terms.js", "assets/logo.jpg", "templates/quotation.docx"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));

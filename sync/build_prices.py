@@ -1,13 +1,15 @@
 """Build the public prices.json from parsed FG blocks.
 
-PRIVACY: MSP values and markups are read, used for arithmetic, and dropped. The
-returned document contains list prices only. Warning text never contains an MSP.
+The price of a product is the Minimum Selling Price (MSP) row of its FG block,
+rounded to whole rupees. Nothing else from the costing (part costs, margins) is
+read into the output.
 """
 from __future__ import annotations
 
 import copy
 import datetime as dt
 import json
+import math
 from collections import defaultdict
 from typing import Any
 
@@ -27,10 +29,11 @@ class BuildError(Exception):
     """Raised when the sheet cannot be turned into a trustworthy price list."""
 
 
-def list_price(msp: float | None, markup: float) -> int | None:
+def price_of(msp: float | None) -> int | None:
+    """The selling price for a block: its MSP in whole rupees (None when missing or zero)."""
     if msp is None or msp <= 0:
         return None
-    return round(msp / (1 - markup))
+    return math.floor(msp + 0.5)  # round half up (Python's round() would send 0.5 to the even rupee)
 
 
 def _item_name(e: Entry) -> str:
@@ -51,12 +54,11 @@ def _specs(e: Entry) -> list[list[str]]:
     return specs
 
 
-def build_document(parse: ParseResult, markups: dict[str, float], static_items: list[dict] | None = None,
+def build_document(parse: ParseResult, static_items: list[dict] | None = None,
                    now: dt.datetime | None = None, source_modified: str | None = None) -> tuple[dict, list[str]]:
     """Return (document, warnings). Raises BuildError when nothing usable was found."""
     warnings: list[str] = [n for n in parse.notes if not n.startswith("INFO")]
     items: dict[str, dict] = {}
-    msps: dict[tuple, float] = {}  # (series, cap, choice, tier) -> msp, for derived prices
     entries: list[tuple[Entry, Any]] = []
 
     for block in parse.blocks:
@@ -64,23 +66,19 @@ def build_document(parse: ParseResult, markups: dict[str, float], static_items: 
         if entry is None:
             warnings.append(why or f"{block.where}: skipped")
             continue
-        if entry.group not in markups:
-            raise BuildError(f"No markup configured for product group '{entry.group}'")
         entries.append((entry, block))
 
     for entry, block in entries:
-        markup = markups[entry.group]
         item = items.setdefault(entry.item_id, {
             "id": entry.item_id, "family": entry.family, "series": entry.series, "model": entry.model,
             "capacity": entry.capacity, "name": _item_name(entry), "specs": _specs(entry),
             "lift": _lift_config(entry), "choices": [], "addons": [], "priceOnRequest": False,
             "_sort": (entry.capacity, entry.meta.get("speed", 0), entry.meta.get("letter", "")),
         })
-        price = list_price(block.msp, markup)
+        price = price_of(block.msp)
         if price is None:
             warnings.append(f"{block.where} {block.part_no}: MSP is missing or zero, product left out")
             continue
-        msps[(entry.model, entry.capacity, entry.choice_id, entry.tier)] = block.msp
         choice = _choice(item, entry)
         if entry.tier is not None:
             choice.setdefault("tiers", {})[f"{entry.tier:g}"] = price
@@ -88,12 +86,11 @@ def build_document(parse: ParseResult, markups: dict[str, float], static_items: 
             choice["price"] = price
             if entry.group in PER_METRE_GROUPS and entry.choice_id != "bare":
                 choice["includedLift"] = INCLUDED_LIFT_M
-                extra = list_price(block.extra_msp, markup)
+                extra = price_of(block.extra_msp)
                 if extra:
                     choice["extraPerM"] = extra
 
-    _add_ech_all_operation(items, msps, markups, warnings)
-    _add_ewrh_addons(items, entries, markups, warnings)
+    _add_ewrh_addons(items, entries, warnings)
 
     for item in items.values():
         item["choices"] = [c for c in item["choices"] if c.get("price") or c.get("tiers")]
@@ -143,28 +140,7 @@ def _choice(item: dict, e: Entry) -> dict:
     return c
 
 
-def _add_ech_all_operation(items: dict, msps: dict, markups: dict, warnings: list[str]) -> None:
-    """ECH 'all operation electric' = fixed + (EWRH AOE - EWRH fixed at 6 m), as in the cost sheet's LP tab."""
-    markup = markups.get("ech")
-    for item in [i for i in items.values() if i["family"] == "electric-chain-hoist"]:
-        cap = item["capacity"]
-        ref = catalog.ECH_TROLLEY_REF.get(cap)
-        fixed = msps.get((item["model"], cap, "fix", None))
-        if not ref or fixed is None:
-            continue
-        aoe = msps.get((ref[0], ref[1], "aoe", 6.0))
-        fix_ref = msps.get((ref[0], ref[1], "fix", 6.0))
-        if aoe is None or fix_ref is None:
-            warnings.append(f"{item['id']}: all-operation-electric price skipped (wire rope hoist reference missing)")
-            continue
-        base = next(c for c in item["choices"] if c["id"] == "fix")
-        price = list_price(fixed + (aoe - fix_ref), markup)
-        item["choices"].append({"id": "aoe", "label": "All operation electric", "price": price,
-                                "includedLift": INCLUDED_LIFT_M, **({"extraPerM": base["extraPerM"]} if "extraPerM" in base else {})})
-
-
-def _add_ewrh_addons(items: dict, entries: list, markups: dict, warnings: list[str]) -> None:
-    markup = markups.get("ewrh")
+def _add_ewrh_addons(items: dict, entries: list, warnings: list[str]) -> None:
     by_cap: dict[tuple, list[float]] = {}
     for entry, block in entries:
         if entry.group == "ewrh" and block.addon_msps:
@@ -178,7 +154,7 @@ def _add_ewrh_addons(items: dict, entries: list, markups: dict, warnings: list[s
         if item["family"] != "wire-rope-hoist" or not values:
             continue
         for (aid, label, applies), msp in zip(catalog.EWRH_ADDONS, values):
-            price = list_price(msp, markup)
+            price = price_of(msp)
             if price:
                 item["addons"].append({"id": aid, "label": label, "price": price, "appliesTo": list(applies)})
 

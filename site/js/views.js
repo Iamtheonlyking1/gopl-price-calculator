@@ -90,7 +90,7 @@ export function renderItem(ctx, itemId, q) {
 
   if (item.priceOnRequest) {
     return `${head}<h1>${esc(item.name)}</h1><div class="section">${specs}</div>
-      <div class="card"><h2>Price on request</h2><p>Costing for this product is not finished yet, so there is no list price. Call us for a quotation.</p>
+      <div class="card"><h2>Price on request</h2><p>Costing for this product is not finished yet, so there is no price yet. Call us for a quotation.</p>
       <a class="btn primary" href="tel:+911146802215">${icon("phone")} Call 011-46802215</a></div>`;
   }
 
@@ -140,7 +140,7 @@ function summaryHTML(ctx, p, sel) {
     ${p.qty > 1 ? row(`Unit price`, inr(p.unit)) + row(`Quantity`, `× ${p.qty}`) : ""}
     ${p.discountAmt ? row(`Discount ${p.discountPct}%`, "- " + inr(p.discountAmt)) : ""}
     ${row("Price before GST", inr(p.net))}${row(`GST ${ctx.rules.gstPercent}%`, "+ " + inr(gst))}${row("Total payable", inr(p.net + gst), "total")}</dl>
-    <p class="muted small" style="margin:10px 0 0">List price, ex-works. Packing and forwarding is added on the quote.</p>`;
+    <p class="muted small" style="margin:10px 0 0">Ex-works price. Packing and forwarding is added on the quote.</p>`;
 }
 
 // ---------------------------------------------------------------- quote

@@ -12,11 +12,7 @@ Old copies can stay in the folder. The site always reads the newest one.
 
 ## What the website takes from the sheet
 
-Only the **FG** tab. For every product block it reads the *Minimum Selling Price (MSP)* row, adds the list-price markup, and publishes the list price. MSP, part costs and markups are never published. The markups live in a private GitHub secret (`MARKUPS_JSON`).
-
-The markup per product group is stored only in the private secret `MARKUPS_JSON` (keys: `cpb`, `trolley`, `worm`, `crab`, `hcw`, `hydraulic`, `ech`, `ewrh`, `ewm`; each a fraction such as `0.25`). Never put the real numbers in the repository, the docs or the tests: together with a published list price they reveal the MSP.
-
-Note: the cost sheet's LP tab has no list markup for the crab winches (`crab`, `hcw`), so those two were set to the same value as the chain pulley blocks. Change them if that is wrong.
+Only the **FG** tab. For every product block it reads the **Minimum Selling Price (MSP)** row and shows that number, rounded to the rupee, as the price. Add-ons come from the block's "Add ons" rows, and extra lift per metre from its "Extra /Mtr" row. No markup is added. The site never reads the LP tab, part costs or margins, but the MSP itself is now public on the website.
 
 ## Safety checks (why a price may not change)
 
@@ -36,7 +32,6 @@ Gantry cranes, shearleg tripods and hydraulic pallet trucks are listed as **Pric
 4. **GitHub** repo → *Settings → Secrets and variables → Actions → New repository secret*:
    - `GCP_SA_KEY`: the full contents of the JSON key file
    - `DRIVE_FOLDER_ID`: the folder ID
-   - `MARKUPS_JSON`: the JSON from `sync/markups.local.json` on the developer's machine (already set if the developer ran `gh secret set`)
 5. *Settings → Pages → Source* = **GitHub Actions**. Then run the workflow once.
 
 Delete the downloaded JSON key file afterwards. The service account can only read what you shared with it.

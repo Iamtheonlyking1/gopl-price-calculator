@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Sync list prices from the GOPL cost sheet into site/data/prices.json.
+"""Sync prices from the GOPL cost sheet into site/data/prices.json.
 
 Sources (pick one):
   --xlsx PATH          a downloaded copy of the cost sheet (local runs, testing)
   --google             read the newest "Copy of Cost Sheet" in the Drive folder given
                        by DRIVE_FOLDER_ID, using the service account in GCP_SA_KEY
 
-Private inputs (never committed):
-  MARKUPS_JSON env var, or sync/markups.local.json   {"cpb": <fraction>, ...} (see markups.example.json)
+Price = the Minimum Selling Price row of each product block in the FG tab (no markups).
 
 Exit code 1 means a human should look: a price jumped >25%, a product vanished,
 or the sheet layout changed. In that case the previous prices are kept.
@@ -31,20 +30,6 @@ DATA = ROOT / "site" / "data"
 SHEET_NAME = "Copy of Cost Sheet"
 FG_TAB = "FG"
 CHANGES_KEEP = 300
-
-
-def load_markups() -> dict[str, float]:
-    raw = os.environ.get("MARKUPS_JSON")
-    if not raw:
-        path = Path(__file__).with_name("markups.local.json")
-        if not path.exists():
-            sys.exit("No markups: set MARKUPS_JSON or create sync/markups.local.json (see markups.example.json)")
-        raw = path.read_text()
-    data = json.loads(raw)
-    bad = {k: v for k, v in data.items() if not isinstance(v, (int, float)) or not 0 <= v < 0.9}
-    if bad:
-        sys.exit(f"Invalid markups for: {sorted(bad)} (must be numbers between 0 and 0.9)")
-    return data
 
 
 def rows_from_xlsx(path: str) -> tuple[list[list], str | None]:
@@ -88,6 +73,8 @@ def main() -> int:
     src.add_argument("--xlsx")
     src.add_argument("--google", action="store_true")
     ap.add_argument("--out", default=str(DATA))
+    ap.add_argument("--reset", action="store_true",
+                    help="accept every price as-is and clear the change log (use only after the pricing rules changed)")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -97,13 +84,13 @@ def main() -> int:
     static = json.loads((Path(__file__).with_name("static_unpriced.json")).read_text())
 
     try:
-        doc, warnings = build_prices.build_document(parse, load_markups(), static, source_modified=modified)
+        doc, warnings = build_prices.build_document(parse, static, source_modified=modified)
     except build_prices.BuildError as exc:
         print(f"SYNC FAILED: {exc}", file=sys.stderr)
         return 1
 
     prices_path, changes_path = out / "prices.json", out / "changes.json"
-    prev = json.loads(prices_path.read_text()) if prices_path.exists() else None
+    prev = None if args.reset or not prices_path.exists() else json.loads(prices_path.read_text())
     today = dt.date.today().isoformat()
     hard, changes = build_prices.guard_against_previous(doc, prev, today)
     doc["warnings"] = warnings + [f"REVIEW: {h}" for h in hard]
@@ -112,7 +99,7 @@ def main() -> int:
         print("No price changes.")
         return 1 if hard else 0
     build_prices.write_json(str(prices_path), doc)
-    old_changes = json.loads(changes_path.read_text()) if changes_path.exists() else []
+    old_changes = [] if args.reset or not changes_path.exists() else json.loads(changes_path.read_text())
     build_prices.write_json(str(changes_path), (changes + old_changes)[:CHANGES_KEEP])
 
     n_items = sum(len(f["items"]) for f in doc["families"])

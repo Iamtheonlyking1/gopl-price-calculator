@@ -76,7 +76,7 @@ export function quoteTotals(lines, { packing }, rules) {
   return { subtotal, discount, net, packing: packingAmt, taxable, gst, grand: round2(taxable + gst) };
 }
 
-/** Cheapest list price shown on product cards ("from ₹…"). */
+/** Cheapest price shown on product cards ("from ₹…"). */
 export function fromPrice(item) {
   const prices = item.choices.flatMap((c) => (c.price != null ? [c.price] : Object.values(c.tiers || {})));
   return prices.length ? Math.min(...prices) : null;

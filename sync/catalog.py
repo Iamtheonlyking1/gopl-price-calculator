@@ -28,11 +28,8 @@ FAMILIES = [
 INCLUDED_LIFT_M = 3.0  # chain pulley blocks, trolleys and chain hoists include 3 m
 
 _CAP_RE = re.compile(r"(\d+(?:\.\d+)?)\s*t(?:on)?\b", re.I)
-_CLASSIC_MODEL = {1.0: "CL1S", 2.0: "CL2S", 3.0: "CL2D", 5.0: "CL3D", 10.0: "CL3F"}
-
-# ECH "all operation electric" = fixed price + (wire-rope-hoist AOE - Fix) at 6 m,
-# for the matching capacity. Copied from the cost sheet's own LP formulas.
-ECH_TROLLEY_REF = {1.0: ("M1", 1.0), 2.0: ("M1", 2.0), 3.0: ("M2", 3.0), 5.0: ("M3", 5.0)}
+_CLASSIC_MODEL = {"AM101TCPB": "CL1S", "AM202TCPB": "CL2S", "AM203TCPB": "CL2D", "AM303TCPB": "CL3S",
+                  "AM305TCPB": "CL3D", "AM310TCPB": "CL3F"}  # model names as on the GOPL price list
 
 EWRH_ADDONS = [  # order of the "Add ons" rows inside a 12 m AOE block
     ("vfd-mh", "VFD drive in main hoist", ("fix", "aoe", "aoe-fp")),
@@ -51,7 +48,7 @@ class Entry:
     """One priced block mapped onto the product it belongs to."""
 
     block_key: str
-    group: str  # markup group, e.g. "cpb", "ech"
+    group: str  # product group, e.g. "cpb", "ech"
     family: str
     item_id: str
     series: str
@@ -101,9 +98,10 @@ def classify(block: Block) -> tuple[Entry | None, str | None]:
             if dup:
                 choice = ("spark", "Spark proof")
         else:
-            model, series = _CLASSIC_MODEL.get(cap, f"CL-{c}T"), "Classic"
+            model, series = _CLASSIC_MODEL.get(pn, f"CL-{c}T"), "Classic"
             choice = ("isi", "ISI marked") if dup or "isi" in title.lower() else ("standard", "Standard")
-        return _entry(block, "cpb", "chain-pulley-block", f"cpb-{series.lower()}-{c}t", series, model, cap, choice), None
+        item_id = f"cpb-{series.lower()}-{c}t" + ("-1fall" if pn == "AM303TCPB" else "")
+        return _entry(block, "cpb", "chain-pulley-block", item_id, series, model, cap, choice), None
 
     m = re.fullmatch(r"AM[\d.]+T(GBT|PPT)(S)?", pn)
     if m:

@@ -10,7 +10,7 @@ the same internal layout relative to its title column:
 
 so the parser finds blocks by their *text labels*, never by absolute row numbers.
 The only prices it reads are the Minimum Selling Price (MSP) rows. MSP is private:
-it is used in memory to compute list prices and is never written to disk.
+only the MSP and add-on rows are read; all other costing rows are ignored.
 """
 from __future__ import annotations
 
@@ -23,6 +23,8 @@ MAX_BLOCK_ROWS = 420
 
 _TITLE_RE = re.compile(r"part\s*no\.?\s*[:\-]*\s*([A-Za-z0-9.]{6,})", re.I)
 _PART_WORD_RE = re.compile(r"part\s*no", re.I)
+# Some titles carry the part number in brackets without the words "Part No", e.g. "... Ton-1Fall (AM303TCPB)".
+_BRACKET_PART_RE = re.compile(r"\((AMC?[\d.]+T?[A-Z]{2,}[A-Z0-9.]*)\)")
 
 # Label patterns (compared after removing all whitespace, lower-cased).
 _MSP = "minimumsellingprice"
@@ -79,12 +81,17 @@ def find_titles(rows: list[list]) -> tuple[list[tuple[int, int, str, str]], list
     notes: list[str] = []
     for r, row in enumerate(rows):
         for c, value in enumerate(row):
-            if not isinstance(value, str) or len(value) < 12 or not _PART_WORD_RE.search(value):
+            if not isinstance(value, str) or len(value) < 12:
                 continue
-            match = _TITLE_RE.search(value)
-            if not match:
-                notes.append(f"R{r + 1}C{c}: title has no complete part number: {value.strip()[:60]}")
-                continue
+            if _PART_WORD_RE.search(value):
+                match = _TITLE_RE.search(value)
+                if not match:
+                    notes.append(f"R{r + 1}C{c}: title has no complete part number: {value.strip()[:60]}")
+                    continue
+            else:
+                match = _BRACKET_PART_RE.search(value)
+                if not match:
+                    continue
             titles.append((r, c, value.strip(), match.group(1).strip(".")))
     return titles, notes
 
@@ -110,6 +117,8 @@ def parse_fg(rows: list[list]) -> ParseResult:
                 block.msp = _num(_cell(rows, rr, c + VALUE_OFFSET))
                 break
         if msp_row is None:
+            if not _PART_WORD_RE.search(title):
+                continue  # bracket-only title with no price row: some other costing block, not a product
             notes.append(f"{block.where} {part_no}: no 'Minimum Selling Price (MSP)' row")
             continue
 
