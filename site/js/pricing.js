@@ -24,6 +24,10 @@ export const defaultLift = (item, choice) => {
   return null;
 };
 
+/** Unit price after the (internal) discount. This is the only price a customer ever sees. */
+export const netUnit = (unit, discountPct) => round2(unit * (1 - (discountPct || 0) / 100));
+export const lineNet = (l) => round2(netUnit(l.unit, l.discountPct) * l.qty);
+
 export const addonsFor = (item, choice) => item.addons.filter((a) => !a.appliesTo || a.appliesTo.includes(choice.id));
 
 /**
@@ -58,18 +62,18 @@ export function priceLine(item, sel, rules) {
   const addonTotal = chosen.reduce((s, a) => s + a.price, 0);
   const unit = round2(base + liftExtra + addonTotal);
   const gross = round2(unit * qty);
-  const discountAmt = round2((gross * discountPct) / 100);
+  const net = lineNet({ unit, qty, discountPct });
   return {
     ok: true, unit, base, liftExtra, lift, addons: chosen.map((a) => ({ id: a.id, label: a.label, price: a.price })),
-    qty, gross, discountPct, discountAmt, net: round2(gross - discountAmt), choice,
+    qty, gross, discountPct, discountAmt: round2(gross - net), net, choice,
   };
 }
 
 /** Quote totals from stored lines ({unit, qty, discountPct}). */
 export function quoteTotals(lines, { packing }, rules) {
   const subtotal = round2(lines.reduce((s, l) => s + l.unit * l.qty, 0));
-  const discount = round2(lines.reduce((s, l) => s + round2((l.unit * l.qty * (l.discountPct || 0)) / 100), 0));
-  const net = round2(subtotal - discount);
+  const net = round2(lines.reduce((s, l) => s + lineNet(l), 0));
+  const discount = round2(subtotal - net);
   const packingAmt = packing ? round2((net * rules.packingPercent) / 100) : 0;
   const taxable = round2(net + packingAmt);
   const gst = round2((taxable * rules.gstPercent) / 100);

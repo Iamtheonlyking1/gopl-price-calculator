@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { amountInWords, financialYear, num, inr } from "../site/js/format.js";
 import { priceLine, quoteTotals, liftOptions } from "../site/js/pricing.js";
 import { buildIndex, search, parseQuery } from "../site/js/search.js";
+import { customerQuote, printSheetHTML, whatsappText } from "../site/js/quote.js";
 
 const RULES = { gstPercent: 18, maxDiscountPercent: 30, packingPercent: 5 };
 const cpb = {
@@ -74,6 +75,21 @@ test("quote totals: discount, packing 5% then GST 18% on the taxable amount", ()
   const t = quoteTotals([{ unit: 10000, qty: 2, discountPct: 10 }, { unit: 5000, qty: 1, discountPct: 0 }], { packing: true }, RULES);
   assert.deepEqual(t, { subtotal: 25000, discount: 2000, net: 23000, packing: 1150, taxable: 24150, gst: 4347, grand: 28497 });
   assert.equal(quoteTotals([{ unit: 100, qty: 1 }], { packing: false }, RULES).packing, 0);
+});
+
+test("customer outputs never reveal a discount or the pre-discount price", () => {
+  const draft = {
+    quoteNo: "Q1", date: "2026-12-03", packing: true, terms: null, customer: { name: "A", attn: "", phone: "", email: "", ref: "" },
+    lines: [{ product: "Chain Pulley Block", desc: ["Model : RB1"], unit: 7685, qty: 3, discountPct: 7.5 }],
+  };
+  const c = customerQuote(draft, RULES);
+  assert.equal(c.lines[0].unitPrice, 7108.63);
+  assert.equal(c.lines[0].amount, 21325.89);
+  assert.equal(c.subtotal, 21325.89);
+  assert.equal(c.grand, quoteTotals(draft.lines, draft, RULES).grand);
+  for (const out of [printSheetHTML(draft, RULES), whatsappText(draft, RULES), JSON.stringify(c)]) {
+    assert.doesNotMatch(out, /discount|7\.5%|7,685|23,055|1,729/i);
+  }
 });
 
 const prices = { families: [{ id: "a", name: "Chain Pulley Blocks", items: [cpb] }, { id: "b", name: "Electric Wire Rope Hoists", items: [ewrh] }] };

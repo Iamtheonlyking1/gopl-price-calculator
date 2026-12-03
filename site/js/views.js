@@ -1,8 +1,8 @@
 // Screen renderers. Each returns an HTML string; app.js mounts it and actions.js handles the clicks.
 import { esc, inr, num, tons, formatDate, amountInWords } from "./format.js";
 import { icon } from "./icons.js";
-import { addonsFor, choiceOf, defaultLift, fromPrice, liftOptions, priceLine, quoteTotals } from "./pricing.js";
-import { lineNet, termsFor } from "./quote.js";
+import { addonsFor, choiceOf, defaultLift, fromPrice, lineNet, liftOptions, priceLine, quoteTotals } from "./pricing.js";
+import { termsFor } from "./quote.js";
 import { loadHistory } from "./store.js";
 
 export const findItem = (prices, id) => {
@@ -177,7 +177,7 @@ export function totalsHTML(ctx, t) {
   const r = (k, v, cls = "") => `<div class="row ${cls}"><span>${k}</span><span class="num">${v}</span></div>`;
   return `<h2>Totals</h2>${r("Sub total", inr(t.subtotal))}${t.discount ? r("Discount", "- " + inr(t.discount)) : ""}${r("Net amount", inr(t.net))}
     ${ctx.draft.packing ? r(`Packing and forwarding ${ctx.rules.packingPercent}%`, inr(t.packing)) : ""}${r(`GST ${ctx.rules.gstPercent}%`, inr(t.gst))}${r("Total payable", inr(t.grand), "grand")}
-    <p class="words">${esc(amountInWords(t.grand))}</p>`;
+    <p class="words">${esc(amountInWords(t.grand))}</p>${t.discount ? `<p class="words">Discount is for your reference only. The customer sees the prices after discount.</p>` : ""}`;
 }
 
 function lineCard(l, i) {

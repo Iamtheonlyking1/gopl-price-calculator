@@ -1,14 +1,12 @@
 // Quotation output: print sheet (PDF), Word file, WhatsApp text. No DOM reads; callers pass data.
 import { amountInWords, esc, formatDate, num } from "./format.js";
 import { COMPANY, DEFAULT_TERMS } from "./terms.js";
-import { quoteTotals } from "./pricing.js";
+import { lineNet, netUnit, quoteTotals } from "./pricing.js";
 
 const LIBS = [
   ["https://cdn.jsdelivr.net/npm/pizzip@3.1.7/dist/pizzip.min.js", "sha384-3mvYicTS7UKJFuQYjm4TLHd0AEsGqivIvpOz05D1WC6EY0wjrdMXxlwRAdckMW73"],
   ["https://cdn.jsdelivr.net/npm/docxtemplater@3.47.4/build/docxtemplater.js", "sha384-9g1qA3JJ7daJkEwH5BRlTZ1pnDFmMuZ40lkDqrTKAkLeTMqEd956eUOmp2uZ5QVQ"],
 ];
-
-export const lineNet = (l) => Math.round(l.unit * l.qty * (1 - (l.discountPct || 0) / 100) * 100) / 100;
 
 /** Terms for a quote. Untouched defaults follow the packing switch; edited terms are used as written. */
 export function termsFor(draft) {
@@ -16,15 +14,26 @@ export function termsFor(draft) {
   return DEFAULT_TERMS.map((t) => (t.title === "PACKING & FORWARDING" && !draft.packing ? { ...t, text: "Included in the price" } : t));
 }
 
-const descLines = (l) => [...l.desc, ...(l.discountPct ? [`Discount : ${l.discountPct}%`] : [])];
 const safeName = (no) => (no || "quotation").replace(/[^A-Za-z0-9-]+/g, "-");
 
+/**
+ * Everything a customer is allowed to see. All outputs (PDF, Word, WhatsApp) are built from this,
+ * and it deliberately carries no discount and no pre-discount price: those are internal.
+ */
+export function customerQuote(draft, rules) {
+  const { net, packing, gst, grand } = quoteTotals(draft.lines, draft, rules);
+  const lines = draft.lines.map((l) => ({
+    product: l.product, desc: l.desc, qty: l.qty, unitPrice: netUnit(l.unit, l.discountPct), amount: lineNet(l),
+  }));
+  return { lines, subtotal: net, packing, gst, grand };
+}
+
 export function printSheetHTML(draft, rules) {
-  const t = quoteTotals(draft.lines, draft, rules);
+  const t = customerQuote(draft, rules);
   const c = draft.customer;
-  const rows = draft.lines.map((l, i) => `<tr><td>${i + 1}</td><td><b>${esc(l.product)}</b></td>
-    <td>${descLines(l).map(esc).join("<br>")}</td><td class="r">${l.qty}</td><td class="r">${num(l.unit)}</td>
-    <td class="r">${num(lineNet(l))}</td></tr>`).join("");
+  const rows = t.lines.map((l, i) => `<tr><td>${i + 1}</td><td><b>${esc(l.product)}</b></td>
+    <td>${l.desc.map(esc).join("<br>")}</td><td class="r">${l.qty}</td><td class="r">${num(l.unitPrice)}</td>
+    <td class="r">${num(l.amount)}</td></tr>`).join("");
   const money = (label, v, cls = "") => `<tr class="${cls}"><td>${label}</td><td class="r">Rs. ${num(v)}</td></tr>`;
   return `
   <div class="ps-head"><img src="assets/logo.jpg" alt=""><div><h1>${esc(COMPANY.name)}</h1><p>Manufacturers of material handling equipment</p></div></div>
@@ -33,7 +42,7 @@ export function printSheetHTML(draft, rules) {
   ${c.ref ? `<p><b>REF:</b> ${esc(c.ref)}</p>` : ""}
   <div class="ps-title">QUOTATION SHEET</div>
   <table><thead><tr><th>Sr.</th><th>Product</th><th>Description</th><th class="r">Qty</th><th class="r">Price / Unit (Rs.)</th><th class="r">Amount (Rs.)</th></tr></thead><tbody>${rows}</tbody></table>
-  <table class="ps-totals"><tbody>${money("Sub total", t.subtotal)}${t.discount ? money("Discount", -t.discount) : ""}${money("Net amount", t.net)}
+  <table class="ps-totals"><tbody>${money("Sub total", t.subtotal)}
     ${draft.packing ? money("Packing &amp; forwarding @ " + rules.packingPercent + "%", t.packing) : ""}${money("GST @ " + rules.gstPercent + "%", t.gst)}${money("TOTAL PAYABLE", t.grand, "g")}</tbody></table>
   <p class="ps-words">${esc(amountInWords(t.grand))}</p>
   <div class="ps-terms"><h3>Terms and Conditions</h3><table><tbody>${termsFor(draft).map((x, i) => `<tr><td>${i + 1}.</td><td>${esc(x.title)}</td><td>${esc(x.text)}</td></tr>`).join("")}</tbody></table></div>
@@ -59,15 +68,15 @@ export async function buildDocx(draft, rules) {
   if (!res.ok) throw new Error("Word template not found");
   const zip = new window.PizZip(await res.arrayBuffer());
   const doc = new window.docxtemplater(zip, { paragraphLoop: true, linebreaks: true });
-  const t = quoteTotals(draft.lines, draft, rules);
+  const t = customerQuote(draft, rules);
   const c = draft.customer;
   doc.render({
     quoteNo: draft.quoteNo || "DRAFT", date: formatDate(draft.date), customer: c.name, email: c.email,
     attn: c.attn, ref: c.ref || "",
-    items: draft.lines.map((l) => ({
-      name: l.product, description: descLines(l).join("\n"), qty: l.qty, unitPrice: num(l.unit), amount: num(lineNet(l)),
+    items: t.lines.map((l) => ({
+      name: l.product, description: l.desc.join("\n"), qty: l.qty, unitPrice: num(l.unitPrice), amount: num(l.amount),
     })),
-    subtotal: num(t.subtotal), discount: num(t.discount), net: num(t.net),
+    subtotal: num(t.subtotal),
     packingLabel: draft.packing ? `Packing & forwarding @ ${rules.packingPercent}%` : "Packing & forwarding (included)",
     packing: num(t.packing), gst: num(t.gst), grandTotal: num(t.grand), words: amountInWords(t.grand),
     terms: termsFor(draft).map((x, i) => ({ n: i + 1, title: x.title, text: x.text })),
@@ -91,12 +100,11 @@ export function download(blob, name) {
 
 /** Plain-text summary for WhatsApp. */
 export function whatsappText(draft, rules) {
-  const t = quoteTotals(draft.lines, draft, rules);
-  const lines = draft.lines.map((l, i) => `${i + 1}. ${l.product}: ${l.desc.slice(0, 1).join("")} x ${l.qty} = Rs. ${num(lineNet(l))}`);
+  const t = customerQuote(draft, rules);
+  const lines = t.lines.map((l, i) => `${i + 1}. ${l.product}: ${l.desc.slice(0, 1).join("")} x ${l.qty} = Rs. ${num(l.amount)}`);
   return [
     `*${COMPANY.name}*`, `Quotation ${draft.quoteNo || ""} | ${formatDate(draft.date)}`,
     draft.customer.name ? `For: ${draft.customer.name}` : "", "", ...lines, "",
-    t.discount ? `Discount: -Rs. ${num(t.discount)}` : "",
     draft.packing ? `Packing & forwarding ${rules.packingPercent}%: Rs. ${num(t.packing)}` : "",
     `GST ${rules.gstPercent}%: Rs. ${num(t.gst)}`, `*Total payable: Rs. ${num(t.grand)}*`, "",
     "Prices are Ex-works, Sampla (Haryana). Offer valid for 30 days.",

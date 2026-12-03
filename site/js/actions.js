@@ -1,7 +1,7 @@
 // Click and change handlers. Each receives (ctx, element, event). State changes go through ctx.persist().
 import { inr, num } from "./format.js";
-import { quoteTotals } from "./pricing.js";
-import { buildDocx, docxFileName, download, lineNet, printSheetHTML, whatsappText, whatsappUrl } from "./quote.js";
+import { lineNet, quoteTotals } from "./pricing.js";
+import { buildDocx, docxFileName, download, printSheetHTML, whatsappText, whatsappUrl } from "./quote.js";
 import { deleteFromHistory, emptyDraft, loadHistory, nextQuoteNo, saveToHistory, store, uid } from "./store.js";
 import { productName, selectionFromRoute, totalsHTML } from "./views.js";
 
