@@ -101,14 +101,16 @@ test("customer outputs never reveal a discount or the pre-discount price", () =>
 test("quote lines carry the exact model name and part number, also in WhatsApp and old quotes", () => {
   const item = { id: "x", model: "M2", capacity: 3, lift: { mode: "tiers" }, addons: [],
     choices: [{ id: "fix", label: "Fixed type", listName: "M2/3TON", listSuffix: " (Fixed Type)", partNos: { 9: "AM203TEWHFB" } }] };
-  const desc = describe(item, item.choices[0], { lift: 9 });
+  const family = { id: "wire-rope-hoist", name: "Electric Wire Rope Hoists", items: [item] };
+  const desc = describe(family, item, item.choices[0], { lift: 9 });
+  assert.deepEqual(desc.slice(2), ["Capacity : 3 Ton", "Type : Electric Wire Rope Hoist (Fixed type)", "Lift : 9 Mtr."]);
   assert.deepEqual(desc.slice(0, 2), ["Model : M2/3TON - 9 Mtr (Fixed Type)", "Part No. : AM203TEWHFB"]);
-  assert.ok(!describe(item, item.choices[0], { lift: 15 }).some((d) => d.startsWith("Part No.")));
+  assert.ok(!describe(family, item, item.choices[0], { lift: 15 }).some((d) => d.startsWith("Part No.")));
   const [line] = redescribe([{ itemId: "x", desc: ["Model : M2"], sel: { c: "fix", lift: 9, a: "" }, unit: 5, qty: 1, product: "Hoist" }],
-    { families: [{ items: [item] }] });
+    { families: [family] });
   assert.equal(line.unit, 5);
   const draft = { quoteNo: "Q", date: "2026-12-03", packing: false, customer: {}, lines: [line] };
-  assert.match(whatsappText(draft, RULES), /M2\/3TON - 9 Mtr \(Fixed Type\) \| Part No\. : AM203TEWHFB/);
+  for (const want of [/M2\/3TON - 9 Mtr \(Fixed Type\)/, /Part No\. : AM203TEWHFB/, /Capacity : 3 Ton/, /Type : Electric Wire Rope Hoist/, /Lift : 9 Mtr/]) assert.match(whatsappText(draft, RULES), want);
   assert.match(printSheetHTML({ ...draft, customer: { name: "" }, terms: [] }, RULES), /AM203TEWHFB/);
 });
 

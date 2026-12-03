@@ -86,8 +86,12 @@ export function quoteTotals(lines, { packing, shipping }, rules) {
   return { subtotal, discount, net, packing: packingAmt, shipping: shippingAmt, taxable, gst, grand: round2(taxable + gst) };
 }
 
-/** Description printed on a quote line: exact price-list model name and part number first. */
-export function describe(item, choice, { lift, addons = [] }) {
+/** The kind of machine, in the singular: "Electric Chain Hoist", "Worm gear winch". */
+export const productName = (family, item) =>
+  family.id === "manual-winch" || family.id === "hydraulics" ? item.series : family.name.replace(/s$/, "");
+
+/** Description printed on a quote line. Model, capacity, machine type and lift (where it lifts by chain or rope). */
+export function describe(family, item, choice, { lift, addons = [] }) {
   const tiered = item.lift?.mode === "tiers";
   const model = choice.listName
     ? `${choice.listName}${tiered && lift ? ` - ${lift} Mtr` : ""}${choice.listSuffix || ""}`
@@ -98,7 +102,7 @@ export function describe(item, choice, { lift, addons = [] }) {
     `Model : ${model}`,
     part && part !== model ? `Part No. : ${part}` : null,
     `Capacity : ${num(item.capacity)} Ton`,
-    item.choices.length > 1 ? `Type : ${choice.label}` : null,
+    `Type : ${productName(family, item)}${choice.label === "Standard" ? "" : ` (${choice.label})`}`,
     lift ? `Lift : ${lift} Mtr.` : null,
     extras.length ? `Add-ons : ${extras.join(", ")}` : null,
   ].filter(Boolean);
@@ -106,11 +110,11 @@ export function describe(item, choice, { lift, addons = [] }) {
 
 /** Bring the descriptions of saved quote lines up to date (prices are left exactly as quoted). */
 export function redescribe(lines, prices) {
-  const items = new Map(prices.families.flatMap((f) => f.items).map((i) => [i.id, i]));
+  const items = new Map(prices.families.flatMap((f) => f.items.map((i) => [i.id, [f, i]])));
   for (const line of lines) {
-    const item = items.get(line.itemId);
+    const [family, item] = items.get(line.itemId) || [];
     const choice = item?.choices.find((c) => c.id === line.sel?.c);
-    if (choice) line.desc = describe(item, choice, { lift: Number(line.sel.lift) || null, addons: String(line.sel.a || "").split(",") });
+    if (choice) line.desc = describe(family, item, choice, { lift: Number(line.sel.lift) || null, addons: String(line.sel.a || "").split(",") });
   }
   return lines;
 }

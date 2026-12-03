@@ -13,8 +13,6 @@ export const findItem = (prices, id) => {
   }
   return null;
 };
-export const productName = (family, item) =>
-  family.id === "manual-winch" || family.id === "hydraulics" ? item.series : family.name.replace(/s$/, "");
 
 const crumbs = (parts) => `<nav class="crumbs" aria-label="Breadcrumb">${parts
   .map(([label, href], i) => (href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`) + (i < parts.length - 1 ? icon("right") : ""))

@@ -1,10 +1,10 @@
 // Click and change handlers. Each receives (ctx, element, event). State changes go through ctx.persist().
 import { inr } from "./format.js";
-import { describe, lineNet, quoteTotals, redescribe } from "./pricing.js";
+import { describe, lineNet, productName, quoteTotals, redescribe } from "./pricing.js";
 import { buildDocx, docxFileName, download, printSheetHTML, whatsappText, whatsappUrl } from "./quote.js";
 import { deleteFromHistory, emptyDraft, loadHistory, nextQuoteNo, saveToHistory, store, uid } from "./store.js";
 import { PLANTS } from "./terms.js";
-import { productName, selectionFromRoute, totalsHTML } from "./views.js";
+import { selectionFromRoute, totalsHTML } from "./views.js";
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const itemId = (ctx) => ctx.route.seg[1];
@@ -88,7 +88,7 @@ export const actions = {
     const s = current(ctx);
     if (!s?.price.ok) return;
     const { item, family, choice, sel, price } = s;
-    const desc = describe(item, choice, { lift: price.lift, addons: price.addons.map((a) => a.id) });
+    const desc = describe(family, item, choice, { lift: price.lift, addons: price.addons.map((a) => a.id) });
     const line = {
       id: ctx.route.q.get("edit") || uid(), itemId: item.id, product: productName(family, item), desc, unit: price.unit,
       qty: sel.qty, discountPct: sel.discountPct, sel: { c: choice.id, lift: sel.lift, a: sel.addons.join(","), n: sel.qty, d: sel.discountPct },

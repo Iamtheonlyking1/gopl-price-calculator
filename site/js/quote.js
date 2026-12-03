@@ -109,15 +109,15 @@ export function download(blob, name) {
 /** Plain-text summary for WhatsApp. */
 export function whatsappText(draft, rules) {
   const t = customerQuote(draft, rules);
-  const lines = t.lines.map((l, i) => `${i + 1}. ${l.product}: ${l.desc.filter((d) => /^(Model|Part No\.) :/.test(d)).join(" | ")} x ${l.qty} = Rs. ${num(l.amount)}`);
+  const lines = t.lines.map((l, i) => [`${i + 1}. *${l.product}* x ${l.qty} = Rs. ${num(l.amount)}`, ...l.desc.map((d) => `   ${d}`)].join("\n"));
   return [
     `*${COMPANY.name}*`, `Quotation ${draft.quoteNo || ""} | ${formatDate(draft.date)}`,
-    draft.customer.name ? `For: ${draft.customer.name}` : "", "", ...lines, "",
-    draft.packing ? `Packing ${rules.packingPercent}%: Rs. ${num(t.packing)}` : "",
-    t.shipping ? `Shipping: Rs. ${num(t.shipping)}` : "",
+    draft.customer.name ? `For: ${draft.customer.name}` : null, "", ...lines, "",
+    draft.packing ? `Packing ${rules.packingPercent}%: Rs. ${num(t.packing)}` : null,
+    t.shipping ? `Shipping: Rs. ${num(t.shipping)}` : null,
     `GST ${rules.gstPercent}%: Rs. ${num(t.gst)}`, `*Total payable: Rs. ${num(t.grand)}*`, "",
     `${termsFor(draft).find((x) => x.title === "PRICES")?.text || ""}. Offer valid for 30 days.`,
-  ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");
+  ].filter((x) => x !== null).join("\n"); // "" is a deliberate blank line, null a line that does not apply
 }
 
 export function whatsappUrl(phone, text) {
