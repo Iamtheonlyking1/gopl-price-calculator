@@ -153,7 +153,7 @@ export function renderQuote(ctx) {
   const t = quoteTotals(d.lines, d, ctx.rules);
   const f = (id, label, key, type = "text", ph = "") => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(c[key])}" placeholder="${ph}" data-bind="${key}" autocomplete="off"${type === "tel" ? ' inputmode="tel"' : ""}></div>`;
   return `<h1>Quotation ${d.quoteNo ? esc(d.quoteNo) : `<span class="tag">Draft</span>`}</h1>
-  <p class="muted">${formatDate(d.date)} · ${d.lines.length} item${d.lines.length === 1 ? "" : "s"} · <strong class="num" style="color:var(--price)">${inr(t.grand)}</strong> incl. GST</p>
+  <p class="muted">${formatDate(d.date)} · ${d.lines.length} item${d.lines.length === 1 ? "" : "s"} · <strong id="headtotal" class="num" style="color:var(--price)">${inr(t.grand)}</strong> incl. GST</p>
   <div class="layout"><div>
     <section class="section"><h2>Items</h2><div class="list">${d.lines.map((l, i) => lineCard(l, i)).join("")}</div>
       <div class="actions" style="margin-top:12px"><a class="btn" href="#/">${icon("plus")} Add another product</a>
@@ -163,7 +163,8 @@ export function renderQuote(ctx) {
     <details class="card terms section"><summary>Terms and conditions (editable)</summary><div style="margin-top:12px">${termsFor(d).map((x, i) => `<div class="term"><div class="field"><label for="t${i}">${i + 1}. ${esc(x.title)}</label><textarea id="t${i}" data-term="${i}">${esc(x.text)}</textarea></div></div>`).join("")}
       <button class="btn sm" type="button" data-action="resetterms">Restore standard terms</button></div></details>
   </div><aside><div class="card totals"><div id="totals-body">${totalsHTML(ctx, t)}</div>
-    <label class="choice check" style="margin-top:12px;min-height:48px"><input type="checkbox" class="sr-only" data-action-change="packing" ${d.packing ? "checked" : ""}><span class="mark" aria-hidden="true" style="${d.packing ? "background:var(--primary);border-color:var(--primary);color:var(--on-primary)" : ""}">${icon("check")}</span><span class="grow">Add packing and forwarding ${ctx.rules.packingPercent}%</span></label>
+    <label class="choice check" style="margin-top:12px;min-height:48px"><input type="checkbox" class="sr-only" data-action-change="packing" ${d.packing ? "checked" : ""}><span class="mark" aria-hidden="true" style="${d.packing ? "background:var(--primary);border-color:var(--primary);color:var(--on-primary)" : ""}">${icon("check")}</span><span class="grow">Add packing ${ctx.rules.packingPercent}%</span></label>
+    <div class="field" style="margin-top:12px"><label for="shipping">Shipping charges (₹)</label><input id="shipping" type="number" inputmode="decimal" min="0" step="any" value="${esc(d.shipping ?? "")}" data-action-change="shipping"><span class="hint">Leave blank if none. GST ${ctx.rules.gstPercent}% applies to it.</span></div>
     <div id="plant" style="margin-top:16px"><h3 id="plant-h">Prices are ex-works from <span class="muted small">(required)</span></h3>
       <div class="choices" role="radiogroup" aria-labelledby="plant-h" style="margin-top:8px">${Object.entries(PLANTS).map(([id, p]) =>
         `<button class="choice" type="button" role="radio" aria-checked="${d.plant === id}" data-action="plant" data-id="${id}"><span class="mark">${icon("check")}</span><span class="grow">${esc(p.label)}<br><span class="muted small">${esc(p.place)}</span></span></button>`).join("")}</div></div>
@@ -180,7 +181,7 @@ export function renderQuote(ctx) {
 export function totalsHTML(ctx, t) {
   const r = (k, v, cls = "") => `<div class="row ${cls}"><span>${k}</span><span class="num">${v}</span></div>`;
   return `<h2>Totals</h2>${r("Sub total", inr(t.subtotal))}${t.discount ? r("Discount", "- " + inr(t.discount)) : ""}${r("Net amount", inr(t.net))}
-    ${ctx.draft.packing ? r(`Packing and forwarding ${ctx.rules.packingPercent}%`, inr(t.packing)) : ""}${r(`GST ${ctx.rules.gstPercent}%`, inr(t.gst))}${r("Total payable", inr(t.grand), "grand")}
+    ${ctx.draft.packing ? r(`Packing ${ctx.rules.packingPercent}%`, inr(t.packing)) : ""}${t.shipping ? r("Shipping", inr(t.shipping)) : ""}${r(`GST ${ctx.rules.gstPercent}%`, inr(t.gst))}${r("Total payable", inr(t.grand), "grand")}
     <p class="words">${esc(amountInWords(t.grand))}</p>${t.discount ? `<p class="words">Discount is for your reference only. The customer sees the prices after discount.</p>` : ""}`;
 }
 

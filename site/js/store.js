@@ -28,7 +28,7 @@ export function nextQuoteNo(date = new Date()) {
 
 export const emptyDraft = () => ({
   id: uid(), quoteNo: null, date: new Date().toISOString(), customer: { name: "", attn: "", phone: "", email: "", ref: "" },
-  packing: true, lines: [], terms: null,
+  packing: true, shipping: "", lines: [], terms: null,
 });
 
 export const loadDraft = () => store.get("gopl.draft", null) || emptyDraft();

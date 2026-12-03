@@ -79,7 +79,7 @@ test("price on request items cannot be priced", () => {
 });
 test("quote totals: discount, packing 5% then GST 18% on the taxable amount", () => {
   const t = quoteTotals([{ unit: 10000, qty: 2, discountPct: 10 }, { unit: 5000, qty: 1, discountPct: 0 }], { packing: true }, RULES);
-  assert.deepEqual(t, { subtotal: 25000, discount: 2000, net: 23000, packing: 1150, taxable: 24150, gst: 4347, grand: 28497 });
+  assert.deepEqual(t, { subtotal: 25000, discount: 2000, net: 23000, packing: 1150, shipping: 0, taxable: 24150, gst: 4347, grand: 28497 });
   assert.equal(quoteTotals([{ unit: 100, qty: 1 }], { packing: false }, RULES).packing, 0);
 });
 
@@ -125,6 +125,18 @@ test("the chosen plant sets the ex-works line and billing address, but keeps rew
   assert.equal(text(edited, "DELIVERY"), "7 days");
   edited.terms[0] = { title: "PRICES", text: "FOR destination" };
   assert.equal(text(edited, "PRICES"), "FOR destination");
+});
+
+test("shipping is a typed amount, separate from packing, and GST applies to it", () => {
+  const lines = [{ product: "Hoist", desc: ["Model : X"], unit: 1000, qty: 1, discountPct: 0 }];
+  const t = quoteTotals(lines, { packing: true, shipping: "500" }, RULES);
+  assert.deepEqual([t.packing, t.shipping, t.taxable, t.gst, t.grand], [50, 500, 1550, 279, 1829]);
+  assert.equal(quoteTotals(lines, { packing: false, shipping: "" }, RULES).grand, 1180);
+  const draft = { quoteNo: "Q", date: "2026-12-03", packing: false, shipping: 500, terms: null, customer: { name: "" }, lines };
+  assert.match(whatsappText(draft, RULES), /Shipping: Rs\. 500/);
+  assert.doesNotMatch(whatsappText(draft, RULES), /Packing/);
+  assert.match(printSheetHTML(draft, RULES), />Shipping</);
+  assert.doesNotMatch(printSheetHTML({ ...draft, shipping: "" }, RULES), />Shipping</);
 });
 
 const prices = { families: [{ id: "a", name: "Chain Pulley Blocks", items: [cpb] }, { id: "b", name: "Electric Wire Rope Hoists", items: [ewrh] }] };

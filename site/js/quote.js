@@ -13,7 +13,7 @@ const LIBS = [
  * anything the user has reworded is used as written.
  */
 export function termsFor(draft) {
-  const base = draft.terms || DEFAULT_TERMS.map((t) => (t.title === "PACKING & FORWARDING" && !draft.packing ? { ...t, text: "Included in the price" } : t));
+  const base = draft.terms || DEFAULT_TERMS.map((t) => (t.title === "PACKING" && !draft.packing ? { ...t, text: "No packing charges" } : t));
   const plant = PLANTS[draft.plant];
   if (!plant) return base;
   return base.map((t) => {
@@ -29,11 +29,11 @@ const safeName = (no) => (no || "quotation").replace(/[^A-Za-z0-9-]+/g, "-");
  * and it deliberately carries no discount and no pre-discount price: those are internal.
  */
 export function customerQuote(draft, rules) {
-  const { net, packing, gst, grand } = quoteTotals(draft.lines, draft, rules);
+  const { net, packing, shipping, gst, grand } = quoteTotals(draft.lines, draft, rules);
   const lines = draft.lines.map((l) => ({
     product: l.product, desc: l.desc, qty: l.qty, unitPrice: netUnit(l.unit, l.discountPct), amount: lineNet(l),
   }));
-  return { lines, subtotal: net, packing, gst, grand };
+  return { lines, subtotal: net, packing, shipping, gst, grand };
 }
 
 export function printSheetHTML(draft, rules) {
@@ -51,7 +51,7 @@ export function printSheetHTML(draft, rules) {
   <div class="ps-title">QUOTATION SHEET</div>
   <table><thead><tr><th>Sr.</th><th>Product</th><th>Description</th><th class="r">Qty</th><th class="r">Price / Unit (Rs.)</th><th class="r">Amount (Rs.)</th></tr></thead><tbody>${rows}</tbody></table>
   <table class="ps-totals"><tbody>${money("Sub total", t.subtotal)}
-    ${draft.packing ? money("Packing &amp; forwarding @ " + rules.packingPercent + "%", t.packing) : ""}${money("GST @ " + rules.gstPercent + "%", t.gst)}${money("TOTAL PAYABLE", t.grand, "g")}</tbody></table>
+    ${draft.packing ? money("Packing @ " + rules.packingPercent + "%", t.packing) : ""}${t.shipping ? money("Shipping", t.shipping) : ""}${money("GST @ " + rules.gstPercent + "%", t.gst)}${money("TOTAL PAYABLE", t.grand, "g")}</tbody></table>
   <p class="ps-words">${esc(amountInWords(t.grand))}</p>
   <div class="ps-terms"><h3>Terms and Conditions</h3><table><tbody>${termsFor(draft).map((x, i) => `<tr><td>${i + 1}.</td><td>${esc(x.title)}</td><td>${esc(x.text)}</td></tr>`).join("")}</tbody></table></div>
   <div class="ps-sign"><p>Thanking you,</p><p>Yours faithfully,</p><p><b>${esc(COMPANY.signFor)}</b></p><div class="gap"></div><p>${esc(COMPANY.signatory)}</p></div>
@@ -85,8 +85,8 @@ export async function buildDocx(draft, rules) {
       name: l.product, description: l.desc.join("\n"), qty: l.qty, unitPrice: num(l.unitPrice), amount: num(l.amount),
     })),
     subtotal: num(t.subtotal),
-    packingLabel: draft.packing ? `Packing & forwarding @ ${rules.packingPercent}%` : "Packing & forwarding (included)",
-    packing: num(t.packing), gst: num(t.gst), grandTotal: num(t.grand), words: amountInWords(t.grand),
+    hasPacking: draft.packing, packingPercent: rules.packingPercent, packing: num(t.packing),
+    hasShipping: t.shipping > 0, shipping: num(t.shipping), gst: num(t.gst), grandTotal: num(t.grand), words: amountInWords(t.grand),
     terms: termsFor(draft).map((x, i) => ({ n: i + 1, title: x.title, text: x.text })),
   });
   return doc.getZip().generate({
@@ -113,7 +113,8 @@ export function whatsappText(draft, rules) {
   return [
     `*${COMPANY.name}*`, `Quotation ${draft.quoteNo || ""} | ${formatDate(draft.date)}`,
     draft.customer.name ? `For: ${draft.customer.name}` : "", "", ...lines, "",
-    draft.packing ? `Packing & forwarding ${rules.packingPercent}%: Rs. ${num(t.packing)}` : "",
+    draft.packing ? `Packing ${rules.packingPercent}%: Rs. ${num(t.packing)}` : "",
+    t.shipping ? `Shipping: Rs. ${num(t.shipping)}` : "",
     `GST ${rules.gstPercent}%: Rs. ${num(t.gst)}`, `*Total payable: Rs. ${num(t.grand)}*`, "",
     `${termsFor(draft).find((x) => x.title === "PRICES")?.text || ""}. Offer valid for 30 days.`,
   ].filter((x, i, a) => x !== "" || a[i - 1] !== "").join("\n");

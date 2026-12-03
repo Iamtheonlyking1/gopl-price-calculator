@@ -39,6 +39,8 @@ export function saveQuote(ctx, quiet = false) {
 
 function refreshQuoteNumbers(ctx) {
   const t = quoteTotals(ctx.draft.lines, ctx.draft, ctx.rules);
+  const head = document.getElementById("headtotal");
+  if (head) head.textContent = inr(t.grand);
   const body = document.getElementById("totals-body");
   if (body) body.innerHTML = totalsHTML(ctx, t);
   for (const l of ctx.draft.lines) {
@@ -125,6 +127,12 @@ export const actions = {
     ctx.draft.lines.splice(at, 1);
     ctx.persist(); ctx.render(); ctx.refreshNav();
     ctx.toast("Item removed", { label: "Undo", run: () => { ctx.draft.lines.splice(at, 0, l); ctx.persist(); ctx.render(); ctx.refreshNav(); } });
+  },
+  shipping(ctx, el) {
+    const v = Math.max(0, Number(el.value) || 0);
+    ctx.draft.shipping = v || "";
+    el.value = ctx.draft.shipping;
+    ctx.persist(); refreshQuoteNumbers(ctx);
   },
   packing(ctx, el) { ctx.draft.packing = el.checked; ctx.persist(); ctx.render(); },
   resetterms(ctx) { ctx.draft.terms = null; ctx.persist(); ctx.render(); },

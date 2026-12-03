@@ -75,14 +75,15 @@ export function priceLine(item, sel, rules) {
 }
 
 /** Quote totals from stored lines ({unit, qty, discountPct}). */
-export function quoteTotals(lines, { packing }, rules) {
+export function quoteTotals(lines, { packing, shipping }, rules) {
   const subtotal = round2(lines.reduce((s, l) => s + l.unit * l.qty, 0));
   const net = round2(lines.reduce((s, l) => s + lineNet(l), 0));
   const discount = round2(subtotal - net);
   const packingAmt = packing ? round2((net * rules.packingPercent) / 100) : 0;
-  const taxable = round2(net + packingAmt);
+  const shippingAmt = round2(Math.max(0, Number(shipping) || 0)); // typed in per quote
+  const taxable = round2(net + packingAmt + shippingAmt);
   const gst = round2((taxable * rules.gstPercent) / 100);
-  return { subtotal, discount, net, packing: packingAmt, taxable, gst, grand: round2(taxable + gst) };
+  return { subtotal, discount, net, packing: packingAmt, shipping: shippingAmt, taxable, gst, grand: round2(taxable + gst) };
 }
 
 /** Description printed on a quote line: exact price-list model name and part number first. */
